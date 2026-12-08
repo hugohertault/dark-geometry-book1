@@ -427,55 +427,115 @@ density it is larger by a factor
 \]
 This is established here for a free scalar field in flat spacetime, numerically.
 We do not have a proof. In de Sitter space the bound $f\le5/4$ holds exactly
-(next subsection); whether it is saturated there has not been computed.
+and the lattice shows the same saturation up to a diamond of Hubble size (next
+subsection).
 \end{keyresult}
 
-\subsection{In an expanding universe: the bound survives exactly}
+\subsection{In an expanding universe}
 
 \emph{This subsection is new.} The bound~\eqref{eq:K-bound} used the half-spaces
-of flat spacetime. In de Sitter space of radius $L = 1/H$ the same argument can
-be made without approximation, because the regions with an exactly thermal
-vacuum are known: they are the static patches. In the Bunch--Davies state the
-modular Hamiltonian of a static patch is $2\pi$ times its Killing
-energy~\cite{GibbonsHawking1977}, for any quantum field theory. A static patch
-is the wedge $\{X\!\cdot\!(a+b)>0,\ X\!\cdot\!(a-b)>0\}$ of the hyperboloid
-$X\!\cdot\!X = L^2$ in five-dimensional Minkowski space, with $a$ spacelike, $b$
-timelike, $a\!\cdot\!b = 0$. A particle of mass $m$ at $X$ with velocity $U$ has
-Killing energy
+of flat spacetime, and the lattice computation was done in flat spacetime. Both
+can be repeated in de Sitter space of radius $L = 1/H$, up to a diamond of
+Hubble size.
+
+\paragraph{The bound, exactly.} In de Sitter space the regions with an exactly
+thermal vacuum are the static patches: in the Bunch--Davies state the modular
+Hamiltonian of a static patch is $2\pi L$ times its Killing
+energy~\cite{GibbonsHawking1977}, for any quantum field theory. Use conformal
+coordinates, $ds^2 = (L/\eta)^2(-d\eta^2+d\mathbf{x}^2)$, in which the slices of
+the clock are $\eta = {\rm const}$; take the slice $\eta = -L$, on which
+$\mathbf{x}$ is proper distance. A static patch is labelled by two points
+$\mathbf{x}_1$, $\mathbf{x}_2$ of the future boundary $\eta = 0$: it is the
+interior of the past light cone of $\mathbf{x}_1$ outside the past light cone
+of $\mathbf{x}_2$. Its Killing vector is the conformal transformation of the
+boundary that contracts towards $\mathbf{x}_1$ and expands from $\mathbf{x}_2$.
+For dust at rest with respect to the clock only the $\eta$ component of that
+vector matters, and one finds for a particle of mass $m$ at $\mathbf{x}$ on
+the slice
 \begin{equation}
-  E_P = m\left[(X\!\cdot\!a)(-U\!\cdot\!b)+(U\!\cdot\!a)(X\!\cdot\!b)\right].
+  L\,E_P(\mathbf{x}) = m\,L\,
+  \frac{(\mathbf{x}_m-\mathbf{x})\cdot\mathbf{d}}{|\mathbf{d}|^2},
+  \qquad
+  \mathbf{x}_m = \frac{\mathbf{x}_1+\mathbf{x}_2}{2},\quad
+  \mathbf{d} = \frac{\mathbf{x}_2-\mathbf{x}_1}{2} .
+  \label{eq:dS-affine}
 \end{equation}
-Take a diamond whose edge is a sphere of proper radius $R<L$ on a slice of the
-clock, and dust at rest with respect to the clock. Monotonicity of relative
-entropy gives $\Delta K\le2\pi E_P$ for every static patch $P$ that contains the
-diamond. Two results follow, checked numerically by minimising over all patches
-(script \texttt{b1\_ch6\_desitter\_bound.py}).
-\begin{enumerate}
-\item For the patch centred on the diamond, $E_P = mL$ for every particle of
-the dust, wherever it sits. The weight is uniform. This is the weight of the
-maximal slice of Section~\ref{sec:dS}.
-\item The minimum over all patches containing the diamond is
+\emph{The weight of every static patch is an affine function on the slice of the
+clock.} For the patch centred on the origin ($\mathbf{x}_1 = 0$,
+$\mathbf{x}_2\to\infty$) it is the constant $mL$: this is the uniform weight
+of the maximal slice of Section~\ref{sec:dS}.
+
+Now take the diamond whose edge is the sphere $|\mathbf{x}| = R<L$ on the
+slice. Its tips are at $\eta = -L\pm R$ on the axis, and the patch contains the
+diamond exactly when $|\mathbf{x}_1|\le L-R$ and $|\mathbf{x}_2|\ge L+R$.
+Monotonicity of relative entropy gives $\Delta K\le2\pi L\,E_P$ for each such
+patch. Write $p = |\mathbf{x}_1|$, $q = |\mathbf{x}_2|$, $D = |\mathbf{d}|$,
+$r = |\mathbf{x}|$. Since
+$4\,\mathbf{x}_m\!\cdot\!\mathbf{d} = q^2-p^2$,
+$\mathbf{x}\!\cdot\!\mathbf{d}\le rD$ and $D\le(p+q)/2$,
+\begin{align*}
+  \frac{L\,E_P}{m}-(R-r)
+  &\ge\frac{1}{D^2}\left[\frac{L(q^2-p^2)}{4}-L\,r\,D-(R-r)D^2\right] \\
+  &\ge\frac{p+q}{4D^2}\Big[q\,(L-R+r)-p\,(L+R-r)-2Lr\Big]\ \ge\ 0 ,
+\end{align*}
+the last bracket being smallest at $q = L+R$, $p = L-R$, where it vanishes.
+Hence
 \begin{equation}
-  \min_P E_P = m\,(R-r),
+  \min_P\,L\,E_P = m\,(R-r),
   \label{eq:dS-bound}
 \end{equation}
-with $r$ the proper distance to the centre on the slice of the clock. This is
-the flat result~\eqref{eq:K-bound}, with no correction in $R/L$, for every
-$R<L$.
-\end{enumerate}
-The bound $f\le5/4$ therefore holds for the dust of the clock in de Sitter
-space up to the Hubble radius. A numerical value: the script returns
-$f_{\rm bound} = 1.248$ for $R/L$ between $0.05$ and $0.99$, the difference
-from $5/4$ being the error of the quadrature. For small diamonds the bound is
-saturated, by the lattice result above. For a diamond of Hubble size we have
-the bound only. The coefficient of cold matter on the Hubble diamond is thus
-constrained to
-\[
-  f\le\frac54 ,
-\]
-with $f = 5/4$ if the saturation found in flat spacetime persists. A value
-above $5/4$ is excluded for the slice of the clock; the value $f = 5$ of the
-central static patch belongs to a different, larger region.
+reached for $\mathbf{x}_1 = -(L-R)\,\hat{\mathbf{x}}$,
+$\mathbf{x}_2 = (L+R)\,\hat{\mathbf{x}}$, the patch whose horizon touches the
+edge of the diamond in the direction of the particle. This is the flat
+result~\eqref{eq:K-bound} with no correction in $R/L$. A numerical minimisation
+over all patches in the embedding space confirms it
+(\texttt{b1\_ch6\_desitter\_bound.py}). The bound $f\le5/4$ holds for the dust
+of the clock up to the Hubble radius.
+
+\paragraph{The saturation, on a lattice.} For a free massive scalar in the
+Bunch--Davies state, each mode of a comoving lattice is a Hankel function of
+imaginary order, and the state on a slice of the clock is Gaussian. The slice
+is not a moment of time symmetry, so the correlator of the field with its
+momentum does not vanish and the modular Hamiltonian has mixed terms; the
+general Gaussian formula handles them
+(\texttt{b1\_ch6\_modular\_desitter.py}). The table gives $\beta/2\pi R$ for
+shells at rest with respect to the clock, in a ball of radius $R$ on the slice.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$r/R$ & $0.30$ & $0.44$ & $0.59$ & $0.74$ \\
+\midrule
+conformal weight & $0.456$ & $0.401$ & $0.324$ & $0.226$ \\
+bound, $(R-r)/R$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
+\midrule
+flat spacetime, $mR = 24$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
+de Sitter, $R = L/2$, $mR = 24$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
+de Sitter, $R = 0.9\,L$, $mR = 24$ & $0.688$ & $0.546$ & $0.399$ & $0.254$ \\
+de Sitter, $R = L$ (Hubble), $mR = 24$ & $0.687$ & $0.546$ & $0.400$ & $0.254$ \\
+de Sitter, $R = L$ (Hubble), $mR = 12$ & $0.642$ & $0.538$ & $0.403$ & $0.258$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The saturation persists up to the Hubble radius: for $mL = 24$ the weight of
+the Hubble diamond agrees with the flat one to better than one per cent, far
+from the conformal weight and far from the uniform weight of the static patch
+(which would read $1$ in every column). For the lighter field, $mL = 12$, the
+weight falls below the bound towards the centre; the deficit decreases as the
+mass grows. For any particle proposed as cold dark matter, $mL$ exceeds
+$10^{10}$ today.
+
+The limits of this result are the following. The computation is for a free
+scalar, for spherical shells, and in de Sitter space; the bound, by contrast,
+holds for any field theory. In a universe dominated by matter there is no
+static patch and neither argument applies as it stands. What can be said is
+that curvature of the order of the Hubble rate does not move the coefficient
+of cold matter away from $5/4$ in the one expanding spacetime where it can be
+computed.
 
 \subsection{Consequences for the trace law}
 
@@ -555,8 +615,9 @@ $I = (1-3w_{\rm tot})/10$ for the Hubble diamond, with $0\le I\le2/5$ exactly wh
 that diamond fits in the spacetime.\\
 \textbf{Matter coefficient} & for cold matter in a large diamond the modular
 energy follows the nearest horizon: $f = 5/4$ (lattice, free scalar, flat
-spacetime), within the rigorous bound~\eqref{eq:K-bound}, which holds unchanged
-in de Sitter space up to the Hubble radius~\eqref{eq:dS-bound}; the matter era
+spacetime and de Sitter space up to the Hubble radius), within the rigorous
+bound~\eqref{eq:K-bound}, which holds unchanged in de Sitter
+space~\eqref{eq:dS-bound}; the matter era
 then has $I = 1/8$.\\
 \textbf{Alternative} & the maximal slice: closed form~\eqref{eq:Phi-dS}, the
 function $I_{\rm max}(x)$, a unique stable equilibrium inside the horizon,
