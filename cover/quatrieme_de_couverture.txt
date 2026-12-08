@@ -1,0 +1,13 @@
+DARK GEOMETRY: INFORMATIONAL RELATIVITY
+Book One · The Conformal Mode and Information
+
+Einstein's theory has ten equations. Nine of them govern the shape of spacetime: its light cones, its gravitational waves. The tenth governs its size. When gravity is derived from the entropy of horizons, the nine come out and the tenth does not. This book is about the tenth equation.
+
+Its variable is the conformal mode of the metric. Released by a constant, it gives a vacuum energy; released by a function, a cold and invisible dust; and each is conjugate to a time. Together they form the dark clock of Book Zero. Here the question is what fixes it. The proposal is a condition of equilibrium on the entanglement of causal diamonds, which yields a trace law† and a number, the saturation of the horizon, whose history the data on the expansion can test.
+
+The book follows the idea through the problem of time, the Schrödinger equation of the universe, Lorentz invariance, inflation, the origin of dark matter and the fate of singularities, and it reports what fails: a pointwise law between volume and entropy, a universal second law, the hope that a constrained conformal mode would tame quantum gravity. It does not predict the amount of dark matter or the cosmological constant. If dark energy is constant, the dark clock is the standard model under another name; if it varies, there is a law to test. Every new result is checked by open code.
+
+"Nine equations for the shape of spacetime. One for its size. The darkness is in the one."
+
+Book One of the Dark Geometry series
+Hugo Hertault, Tahiti, French Polynesia, 2026

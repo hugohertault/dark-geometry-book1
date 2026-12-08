@@ -1,0 +1,359 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 14: Limiting Curvature and the Bounce^\dag
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: 8\pi G = c = 1 unless stated.
+% =============================================================================
+
+\chapter{Limiting Curvature and the Bounce$^\dag$}\label{ch:bounce}
+
+\begin{flushright}\itshape
+``A clock that stops at the singularity\\
+is a clock that asks what comes before.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The clock of this book runs for a finite time. Followed backwards, it reaches the
+big bang after 13.8 billion years; followed inwards, it reaches the centre of a
+stellar black hole less than a millisecond after crossing the horizon. In both cases general
+relativity ends there. This chapter is about the proposals to continue, and in
+particular about one of them which is formulated with the clock itself: the idea
+of a limiting curvature. The whole chapter carries a dagger. We present what has
+been proposed, what works, and the obstacle that has not been overcome.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The singularity theorems are established. The bounce by limiting curvature and
+its relation to loop quantum cosmology are
+published~\cite{CM2017,Bodendorfer2018,Langlois2017lqc}; so is the instability of
+its perturbations~\cite{Ijjas2016,Firouzjahi2017}. No stable, complete model of a
+bounce built on the clock is known. The observation that the quantum universe of
+Chapter~\ref{ch:schrodinger} follows the same curve as the limiting-curvature
+bounce, and the remark on the minimal entropy of the horizon, are elementary and
+ours. Dark matter as remnants of black holes formed in the scalaron phase
+(Section~\ref{sec:remnants}) is a scenario$^\dag$ that cannot be evaluated at
+present. The universe born inside a black hole is a speculation$^\dag$ on which
+nothing in this series depends.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{The clock always reaches a singularity}\label{sec:focusing}
+
+The flow lines of the clock are timelike geodesics without rotation. Their
+expansion $\theta = -\Box\varphi$ obeys the Raychaudhuri equation
+\begin{equation}
+  \frac{d\theta}{d\varphi} = -\frac{\theta^2}{3} - \sigma_{\mu\nu}\sigma^{\mu\nu}
+  - R_{\mu\nu}u^\mu u^\nu ,
+\end{equation}
+in which the derivative is taken with respect to clock time, and no term can
+oppose the focusing: rotation, the only one that could, is absent because
+$u_\mu$ is a gradient. If matter satisfies the strong energy condition, the last
+term is negative as well, and
+\begin{equation}
+  \frac{1}{\theta}\ \text{changes by at least}\ \frac{\Delta\varphi}{3}:
+  \qquad \theta\to-\infty\ \text{within a clock time}\ \frac{3}{|\theta_0|}.
+\end{equation}
+This is the mechanism of the singularity theorems~\cite{HawkingPenrose1970}, and
+the clock is the congruence to which it applies most directly. Two different
+things can happen when $\theta$ diverges.
+
+\begin{itemize}
+\item \textbf{A caustic.} The flow lines cross, the density of the dust diverges,
+  and spacetime remains regular. This is a failure of the clock and not of the
+  geometry; it happens in every halo (Section~\ref{sec:limits-time}).
+\item \textbf{A singularity.} The curvature itself diverges. In cosmology
+  $\theta = 3H$ and the time available is $1/H$: the age of the universe. Inside a
+  black hole the clock, which is the Painlev\'e--Gullstrand time
+  (Section~\ref{sec:clock-horizon}), measures $\tfrac23\,r_s/c$ from the horizon
+  to the centre: 66 microseconds for ten solar masses, 28 seconds for the black
+  hole at the centre of the Galaxy.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{Limiting curvature}\label{sec:limiting}
+
+The idea that curvature might have an upper bound, as velocity does, is
+old~\cite{Markov1982,BMS1993}. Its difficulty is to implement it covariantly: a
+bound on a curvature invariant in the action generally brings higher derivatives
+and ghosts.
+
+The clock offers a way. The quantity $\chi = \Box\varphi$ is a scalar, it
+contains second derivatives of $\varphi$, and it measures a curvature: minus the
+expansion of the clock slices, that is, $-3H$ in cosmology. Because of the
+constraint, a function $f(\chi)$ added to the Lagrangian does not introduce a new
+degree of freedom. Chamseddine and Mukhanov chose $f$ of Born--Infeld type so
+that $\chi$ cannot exceed a limiting value $\chi_m$~\cite{CM2017}. The Friedmann
+equation becomes
+\begin{equation}
+  3H^2 = \varepsilon\,\Big(1 - \frac{\varepsilon}{\varepsilon_m}\Big),
+  \qquad \varepsilon_m = 2\chi_m^2 ,
+  \label{eq:LC-friedmann}
+\end{equation}
+where $\varepsilon$ is the total energy density. At low density this is general
+relativity. At $\varepsilon = \varepsilon_m$ the expansion stops. For matter of
+equation of state $w$ the solution is
+\begin{equation}
+  a(t) = \Big[1 + \tfrac34(1+w)^2\,\varepsilon_m\,t^2\Big]^{\frac{1}{3(1+w)}} :
+  \label{eq:LC-bounce}
+\end{equation}
+a contraction, a bounce of duration $\varepsilon_m^{-1/2}$ at a finite density,
+and an expansion. The Hubble rate never exceeds $H_{\max}^2 = \varepsilon_m/12$,
+reached at half the limiting density. The same construction applied to the
+interior of a black hole replaces the singularity by a region of limiting
+curvature~\cite{CM2017bh}.
+
+\subsection{The same equation as loop quantum cosmology}
+
+Equation~\eqref{eq:LC-friedmann} was not new. It is the effective Friedmann
+equation of loop quantum cosmology~\cite{APS2006}, with
+$\varepsilon_m = \rho_c\simeq0.41\,\rho_{\rm Pl}$. The correspondence has been
+made precise: in the homogeneous and isotropic sector, gravity with a limiting
+curvature of the clock reproduces the effective dynamics of loop quantum
+cosmology exactly~\cite{Bodendorfer2018,Langlois2017lqc}. Outside this sector the
+two differ. The clock theory is the more economical of the two descriptions,
+being a covariant action; it is not thereby a derivation of the other.
+
+\subsection{And the same curve as the quantum universe of Chapter~\ref{ch:schrodinger}}
+
+For dust, \eqref{eq:LC-bounce} gives a proper volume
+$v = v_{\min}\,[1+\tfrac34\varepsilon_m t^2]$. Writing
+$M = \varepsilon_m v_{\min}$ for the mass of dust,
+\begin{equation}
+  v(t) = \frac{3M}{4}\,t^2 + v_{\min}.
+\end{equation}
+This is, term for term, the exact parabola~\eqref{eq:parabola} obeyed by the
+expectation value of the volume in the Schr\"odinger equation of the dust-filled
+universe.
+
+\begin{keyresult}
+\textbf{Three routes, one curve.} For a flat universe of dust, the quantisation
+in clock time (with a reflecting boundary), loop quantum cosmology, and the
+classical theory with a limiting curvature give the same history
+$v(t) = \tfrac34Mt^2 + v_{\min}$: a symmetric bounce in clock time.
+\end{keyresult}
+
+\noindent
+The agreement should not be over-interpreted, and the difference between the
+three is instructive. In the limiting-curvature theory and in loop quantum
+cosmology the density at the bounce, $M/v_{\min}$, is a universal constant. In the
+Schr\"odinger equation of Chapter~\ref{ch:schrodinger} it is not: $v_{\min}$
+depends on the state, and the bound on it depends on the size of the cell that
+was quantised. The first two contain a new scale of nature; the third contains
+only the uncertainty principle.
+
+% -----------------------------------------------------------------------------
+\section{The obstacle}\label{sec:obstacle}
+
+A bounce requires $\dot H>0$ while $H = 0$. In terms of an effective fluid this is
+$\rho_{\rm eff}+p_{\rm eff} = -2\dot H<0$: a violation of the null energy
+condition. In~\eqref{eq:LC-bounce} one finds $\dot H = \varepsilon_m/2$ at the
+bounce. Violations of the null energy condition are almost always accompanied by
+instabilities, and this case is not an exception.
+
+\begin{itemize}
+\item With a term $f(\Box\varphi)$ the perturbations of the clock acquire a speed
+  of sound, and they then have either a ghost or a gradient instability; the
+  problem is present even where the background satisfies the energy
+  conditions~\cite{Ijjas2016,Firouzjahi2017}.
+\item The instability can be removed by further couplings of $\varphi$ to the
+  curvature~\cite{Langlois2018}, at the price of new functions, and of the
+  constraints of Chapter~\ref{ch:lorentz} on the speed of gravitational waves.
+\item The property that made the pure clock harmless, the absence of quanta
+  (Section~\ref{sec:noquanta}), is lost as soon as $f\neq0$.
+\end{itemize}
+
+\noindent
+There is therefore, at present, no bounce built on the clock that is known to be
+stable. The background solution~\eqref{eq:LC-bounce} is elegant and exact; whether
+a universe can pass through it is an open question.
+
+A second obstacle is specific to this book. Inflation
+(Chapter~\ref{ch:inflation}) takes place at $H\simeq10^{-5}M_P$ and erases what
+preceded it. If the bounce occurs near the Planck density, nothing of it is
+observable. If $\varepsilon_m$ is low enough for the bounce to replace inflation,
+the primordial perturbations must be produced in the contracting phase, and a
+dust-dominated contraction does give a scale-invariant spectrum, but with a
+tensor-to-scalar ratio and an anisotropic instability that are difficult to
+reconcile with the data~\cite{BrandenbergerPeter2017}. The two scenarios should not be combined casually.
+
+% -----------------------------------------------------------------------------
+\section{The information at the bounce}\label{sec:info-bounce}
+
+Two remarks connect the bounce to the quantities of this book.
+
+\paragraph{The saturation is not defined there.} The saturation of
+Chapter~\ref{ch:tracelaw} is $I = R/30H^2$, defined on the Hubble diamond. At the
+bounce $H = 0$ while $R = 3\varepsilon_m$: the Hubble radius is infinite, no
+Hubble diamond exists, and $I$ diverges. The trace law is a statement about an
+expanding universe in equilibrium; it has nothing to say at a bounce. Whoever
+wishes to describe the bounce in informational terms needs a different quantity.
+
+\paragraph{A limiting curvature is a minimal horizon entropy.} The entropy of
+the cosmological horizon is $S = \pi/GH^2$ (Chapter~\ref{ch:horizons}). With
+$H^2\le H_{\max}^2$, and restoring $G$,
+\begin{equation}
+  S\;\ge\;S_{\min} = \frac32\,\frac{\rho_{\rm Pl}}{\varepsilon_m},
+  \qquad \rho_{\rm Pl} = \frac{c^5}{\hbar G^2}.
+\end{equation}
+For the value of loop quantum cosmology, $S_{\min}\simeq3.7$: the horizon never
+encodes fewer than a few units of entropy. In the opposite direction, general
+relativity allows $S\to0$ at the big bang, a horizon with no states at all. Read
+in this way, the hypothesis of a limiting curvature is the statement that
+\emph{a causal patch always contains at least a few bits}. We find this the most
+natural formulation of the idea within this book, and we stress that it is a
+reformulation, not an argument for it.
+
+% -----------------------------------------------------------------------------
+\section{Black holes, white holes, and other universes$^\dag$}\label{sec:whitehole}
+
+If the singularity inside a black hole is replaced by a region of limiting
+curvature, the clock continues beyond it, and the question of what lies there
+becomes legitimate. Two answers have been proposed.
+
+\begin{itemize}
+\item \textbf{A new universe.} The region of limiting curvature is close to de
+  Sitter space, and it can inflate into a closed universe causally disconnected
+  from the exterior~\cite{FMM1990}. From inside, this is a big bang. The idea that
+  our universe is such an interior has been entertained many
+  times~\cite{Smolin1992}.
+\item \textbf{A white hole or a remnant.} The collapsing matter bounces and
+  re-emerges in the same universe, after a time which for a distant observer is
+  extremely long, or the evaporation ends in a stable object of the limiting
+  mass~\cite{CM2017bh}.
+\end{itemize}
+
+\noindent
+Neither is supported by any observation. Echoes in the gravitational-wave signal
+after a merger, which a modified horizon could produce, have been claimed and not
+confirmed; the searches by the detector collaborations find no evidence for
+them~\cite{LVKGWTC3}. The inheritance of cosmological parameters from a parent
+black hole cannot be computed in any existing theory, since the map through the
+bounce is exactly what the instability of Section~\ref{sec:obstacle} leaves
+undetermined. We record the idea because the clock makes it expressible, with
+one clock time running from the collapse through the bounce into the expansion,
+and for no other reason. No result of this book uses it.
+
+% -----------------------------------------------------------------------------
+\section{Remnants as dust$^\dag$}\label{sec:remnants}
+
+The second answer has a consequence for the question left open in
+Chapter~\ref{ch:inflation}, the origin of the dust.
+
+Hawking evaporation itself cannot create the dust of the clock. The clock has no
+quanta (Section~\ref{sec:noquanta}), so a black hole does not radiate it, and the
+conservation law~\eqref{eq:no-creation} holds through the evaporation as through
+everything else. But if the evaporation stops at a remnant, the remnants are
+themselves a pressureless, collisionless component that interacts only through
+gravity: a dust, in every observable respect. That relics of primordial black
+holes could be the dark matter is an old
+proposal~\cite{MacGibbon1987,BarrowCopelandLiddle1992}. What the present
+framework adds is a setting in which each ingredient already exists.
+\begin{itemize}
+\item \textbf{A phase that favours collapse.} Between the end of inflation and
+  reheating the universe is dominated by the oscillating scalaron, which has no
+  pressure. Perturbations grow during this phase, and black holes can form from
+  it~\cite{MartinPapanikolaouVennin2020}. Their masses are of the order of the
+  mass inside the horizon, between about ten grams and $10^{13}$~g for the
+  scalaron phase.
+\item \textbf{An end to the evaporation.} With a limiting curvature the black
+  hole does not evaporate completely; a remnant of mass set by
+  $\varepsilon_m$ is left~\cite{CM2017bh}. Its core is a region where the clock
+  field is at the limiting curvature.
+\item \textbf{The numbers.} For remnants of one Planck mass, the observed
+  abundance $\rho_{\rm dm}/s = 0.44$~eV is obtained if the black holes come to
+  dominate the universe before evaporating and have an initial mass
+  \begin{equation}
+    M_i\simeq10^{6}~{\rm g},
+  \end{equation}
+  for which the horizon mass is reached at $H\simeq10^{8}$~GeV, inside the
+  scalaron phase. They evaporate at a temperature of about 30~GeV, well before
+  nucleosynthesis. If they never dominate, a fraction
+  $\beta\simeq10^{-8}\,(M_i/10^6~{\rm g})$ of the energy at reheating must be in
+  black holes.
+\end{itemize}
+
+\subsection{How many black holes?}
+
+Everything depends on the fraction $\beta$ of the scalaron condensate that
+collapses. For the parameters of Chapter~\ref{ch:inflation} the scalaron phase
+lasts 18 e-folds of expansion; the density contrast of the modes that left the
+horizon last is $\sigma\simeq6\times10^{-7}$ and grows in proportion to the scale
+factor, so these modes become non-linear three e-folds before reheating. Bound
+structures of scalaron certainly form~\cite{Eggemeier2021}. Whether they become
+black holes is another matter, and the two criteria available in the literature
+give answers that could hardly be further apart.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}p{0.5\linewidth}ll@{}}
+\toprule
+\textbf{Criterion} & $\beta$ & \textbf{Consequence for relics} \\
+\midrule
+needed for relics to be the dark matter & $10^{-13}$ to $10^{-8}$ & --- \\
+every overdensity that has time to collapse forms a black
+hole~\cite{MartinPapanikolaouVennin2020} & $0.1$ to $0.5$ & over-production by
+more than seven orders of magnitude \\
+only nearly spherical overdensities do,
+$\beta\simeq0.056\,\sigma^5$~\cite{Harada2016} & $10^{-33}$ & none: twenty orders of
+magnitude too few \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The first criterion, applied by its authors to an inflationary scale close to
+that of the scalaron, excludes reheating temperatures below a few $10^9$~GeV if
+relics exist, and finds a narrow boundary at which the relics have the abundance
+of dark matter. The gravitational reheating of the scalaron
+(Section~\ref{sec:reheating}) lies within an order of magnitude of that boundary.
+The second criterion would require $\sigma\simeq10^{-2}$ and leaves nothing.
+
+\begin{keyresult}
+\textbf{The scenario is neither supported nor excluded.} The fraction required
+lies between two published estimates that differ by more than thirty orders of
+magnitude. Only a simulation of the collapse of scalaron structures in general
+relativity can decide. If the true answer is near the first estimate, the
+existence of relics, and with it the limiting curvature of
+Section~\ref{sec:limiting}, is in conflict with the reheating of the scalaron
+through the Higgs field, unless the abundance falls exactly on the boundary.
+\end{keyresult}
+
+\noindent
+Two further reservations. The existence of remnants rests on the limiting
+curvature, with the instability of Section~\ref{sec:obstacle}. And the scenario
+changes the thesis of the series: the dark matter would no longer be the smooth
+dust density $\varepsilon$ of the clock, but a gas of compact objects whose cores
+are made of the clock. Whether such a gas is described, on large scales, by the
+dust of the clock is a question that we can state and cannot answer. We record
+the scenario as the one concrete alternative to the potential of
+Section~\ref{sec:origin-dust}.
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch14-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & the clock congruence focuses in finite clock time; clock
+time from horizon to centre is $\tfrac23r_s/c$; the limiting-curvature Friedmann
+equation, its bounce solution and its identity with effective loop quantum
+cosmology in the isotropic sector; the instability of the perturbations.\\
+\textbf{Elementary remarks} & the quantum parabola of
+Chapter~\ref{ch:schrodinger} is the limiting-curvature bounce with a
+state-dependent density; a limiting curvature is a minimal horizon entropy
+$S_{\min} = \tfrac32\rho_{\rm Pl}/\varepsilon_m$; $I$ is undefined at a bounce.\\
+\textbf{Conjecture$^\dag$} & that a stable bounce exists; that it is relevant to
+our universe.\\
+\textbf{Speculation$^\dag$} & universes inside black holes, white holes.\\
+\textbf{Scenario$^\dag$} & dark matter as Planck-mass remnants of black holes
+formed in the scalaron phase; the fraction formed is uncertain by thirty orders
+of magnitude.\\
+\textbf{Not claimed} & gravitational-wave echoes; any inherited parameter.\\
+\bottomrule
+\end{tabular}}
+\end{center}

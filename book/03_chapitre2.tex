@@ -1,0 +1,358 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 2: Constraints and the Clock
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: signature (-,+,+,+), c = \hbar = 1, \kappa = 8\pi G.
+% =============================================================================
+
+\chapter{Constraints and the Clock}\label{ch:constraints}
+
+\begin{flushright}\itshape
+``To know what a theory contains,\\
+count what you are free to choose.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Chapter~\ref{ch:trace} showed that the conformal mode carries the trace equation
+and has a kinetic term of the wrong sign. This chapter asks the question that
+decides whether a theory built on that mode makes sense: how many degrees of
+freedom does it really have, and are they healthy? The tool is Dirac's analysis of
+constrained systems. Applied to general relativity it shows why the conformal mode
+is harmless. Applied to the dark clock it shows that the theory has exactly one
+degree of freedom more than general relativity, that this degree of freedom is a
+pressureless dust, and that the clock field is literally a time variable: when
+time is measured by the clock, the Hamiltonian constraint of gravity turns into an
+ordinary Hamiltonian.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+All the results of this chapter are established and published: the canonical form
+of general relativity~\cite{ADM1962,DeWitt1967}, the conformal treatment of the
+constraints~\cite{York1972}, the canonical analysis of mimetic
+gravity~\cite{Chaichian2014,Malaeb2015}, and the use of dust as a
+clock~\cite{BrownKuchar1995,HusainPawlowski2012}. The contribution of the chapter
+is to put them side by side and to verify each step.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Counting degrees of freedom}\label{sec:counting}
+
+A degree of freedom is a pair of functions, a configuration and a momentum, that
+can be chosen freely on an initial surface. A theory written with redundant
+variables has \emph{constraints}: relations among the canonical variables that hold
+at all times. Dirac's classification~\cite{Dirac1964} distinguishes two kinds.
+\begin{itemize}
+\item \textbf{First-class} constraints commute with all the others on the
+  constraint surface. Each one generates a gauge symmetry, and removes two
+  phase-space functions: itself, and the gauge choice that fixes it.
+\item \textbf{Second-class} constraints do not commute among themselves. They
+  come in pairs and each pair removes one canonical pair: the variables concerned
+  are simply solved for.
+\end{itemize}
+The count is then
+\begin{equation}
+  \#\,\text{d.o.f.}
+  = \tfrac12\Big[\#\,\text{variables} - 2\,\#\,\text{first class}
+    - \#\,\text{second class}\Big].
+  \label{eq:count}
+\end{equation}
+
+% -----------------------------------------------------------------------------
+\section{General relativity in canonical form}\label{sec:adm}
+
+\subsection{The constraints}
+
+Slice spacetime into spatial surfaces with metric $h_{ij}$, lapse $N$ and shift
+$N^i$,
+\begin{equation}
+  ds^2 = -N^2dt^2 + h_{ij}(dx^i + N^idt)(dx^j + N^jdt).
+\end{equation}
+The Einstein--Hilbert action becomes~\cite{ADM1962}
+\begin{equation}
+  S = \int dt\,d^3x\,\Big[\pi^{ij}\dot h_{ij} - N\,\mathcal H^G - N^i\mathcal H^G_i\Big],
+\end{equation}
+with
+\begin{equation}
+  \mathcal H^G = \frac{2\kappa}{\sqrt h}\Big(\pi^{ij}\pi_{ij} - \tfrac12\pi^2\Big)
+  - \frac{\sqrt h}{2\kappa}\,{}^{(3)}\!R,
+  \qquad
+  \mathcal H^G_i = -2\,D_j\pi^j{}_i .
+  \label{eq:HG}
+\end{equation}
+The lapse and the shift have no momenta. They are multipliers, and they enforce the
+Hamiltonian and momentum constraints $\mathcal H^G\approx0$, $\mathcal H^G_i\approx0$
+(plus matter contributions). The four constraints are first class. With the six
+pairs $(h_{ij},\pi^{ij})$, the count~\eqref{eq:count} gives
+$\tfrac12[12 - 2\times4] = 2$: the two polarisations of the graviton.
+
+\subsection{Where the conformal mode went}
+
+The kinetic part of~\eqref{eq:HG} is a quadratic form in the momenta, the DeWitt
+supermetric~\cite{DeWitt1967}. It is not positive. On the five trace-free
+directions it is positive; on the pure-trace direction $\pi^{ij}\propto h^{ij}$,
+which is the momentum of the local volume, $\pi^{ij}\pi_{ij} - \tfrac12\pi^2 =
+-\tfrac16\pi^2 < 0$. This is the Hamiltonian form of the negative kinetic term
+\eqref{eq:L-sigma} of the conformal mode.
+
+The mode does not propagate, because the Hamiltonian constraint fixes it. York's
+construction makes this explicit~\cite{York1972}. Write
+$h_{ij} = \psi^4\tilde h_{ij}$ and split the extrinsic curvature into its trace
+$K$ and a trace-free part $\tilde A_{ij}$. The constraint $\mathcal H^G +
+\sqrt h\,\rho = 0$ becomes an \emph{elliptic} equation for the conformal factor,
+\begin{equation}
+  8\,\tilde D^2\psi - \tilde R\,\psi - \tfrac23K^2\psi^5
+  + \tilde A_{ij}\tilde A^{ij}\,\psi^{-7} = -2\kappa\,\rho\,\psi^5 .
+  \label{eq:LY}
+\end{equation}
+There are no time derivatives of $\psi$: once the conformal shape, its momentum
+and the matter density are given on a slice, the conformal factor is determined on
+that slice, as the Newtonian potential is determined by the mass distribution.
+
+\begin{keyresult}
+\textbf{In general relativity the conformal mode is a constrained variable.} Its
+negative kinetic energy is real, but it is not the energy of a free field: the
+Hamiltonian constraint ties it, point by point, to the energy of everything else.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{The canonical analysis of the dark clock}\label{sec:clock-dirac}
+
+\subsection{The action}
+
+The dark clock of \emph{Book Zero} is the mimetic scalar~\cite{CM2013} with a
+potential. Written with a Lagrange multiplier~\cite{Golovnev2014,Barvinsky2014},
+\begin{equation}
+  S = \int d^4x\,\sqrt{-g}\,\Big[\frac{R}{2\kappa}
+  - \frac{\lambda}{2}\big(g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi + 1\big)
+  - V(\varphi)\Big] + S_{\rm m}.
+  \label{eq:clock-action}
+\end{equation}
+The multiplier enforces the unit-gradient condition, and on the solutions
+$\lambda = \varepsilon$ is the energy density of the dust.
+
+\subsection{Momenta and the primary constraint}
+
+Let $\partial_n\varphi \equiv (\dot\varphi - N^i\partial_i\varphi)/N$ be the
+derivative of the clock along the normal to the slices. The clock sector of
+\eqref{eq:clock-action} is
+\begin{equation}
+  \mathcal L_\varphi = N\sqrt h\,\Big[\frac\lambda2\Big((\partial_n\varphi)^2
+  - h^{ij}\partial_i\varphi\,\partial_j\varphi - 1\Big) - V(\varphi)\Big],
+\end{equation}
+so that
+\begin{equation}
+  p_\varphi = \sqrt h\,\lambda\,\partial_n\varphi,\qquad p_\lambda \approx 0 .
+\end{equation}
+The momentum of the multiplier vanishes: this is the primary constraint. The
+Hamiltonian density of the clock sector is
+\begin{equation}
+  N\Big[\frac{p_\varphi^2}{2\sqrt h\,\lambda}
+  + \frac{\sqrt h\,\lambda}{2}\big(1 + h^{ij}\partial_i\varphi\,\partial_j\varphi\big)
+  + \sqrt h\,V\Big] + N^i\,p_\varphi\,\partial_i\varphi .
+\end{equation}
+
+\subsection{The secondary constraint, and its solution}
+
+The primary constraint must hold at all times. Its time derivative is the
+derivative of the Hamiltonian with respect to $\lambda$, which gives the secondary
+constraint
+\begin{equation}
+  -\frac{p_\varphi^2}{2\sqrt h\,\lambda^2}
+  + \frac{\sqrt h}{2}\big(1 + h^{ij}\partial_i\varphi\,\partial_j\varphi\big)\approx 0 .
+\end{equation}
+This is the unit-gradient condition in canonical variables. It does not commute
+with $p_\lambda$: the two form a second-class pair, and they are solved together,
+\begin{equation}
+  \lambda = \frac{p_\varphi}{\sqrt h\,\sqrt{1 + h^{ij}\partial_i\varphi\,\partial_j\varphi}} ,
+  \label{eq:lambda-sol}
+\end{equation}
+taking the branch of positive density. Inserting~\eqref{eq:lambda-sol}, the
+multiplier disappears and the constraints of the full theory
+are~\cite{Chaichian2014,Malaeb2015}
+\begin{align}
+  \mathcal H &= \mathcal H^G
+  + p_\varphi\sqrt{1 + h^{ij}\partial_i\varphi\,\partial_j\varphi}
+  + \sqrt h\,V(\varphi) + \mathcal H^{\rm m}\approx 0,
+  \label{eq:H-clock}\\
+  \mathcal H_i &= \mathcal H^G_i + p_\varphi\,\partial_i\varphi + \mathcal H^{\rm m}_i\approx 0 .
+  \label{eq:Hi-clock}
+\end{align}
+These four constraints remain first class: their Poisson brackets
+close~\cite{Malaeb2015}, with the same algebra as in general relativity.
+
+\subsection{The count}
+
+Leaving ordinary matter aside, the phase space is $(h_{ij},\pi^{ij})$ and
+$(\varphi,p_\varphi)$: fourteen functions, once $\lambda$ has been eliminated. With
+four first-class constraints,
+\begin{equation}
+  \tfrac12\,[14 - 2\times4] = 3 = 2 + 1 .
+\end{equation}
+
+\begin{keyresult}
+\textbf{The dark clock has three degrees of freedom:} the two polarisations of the
+graviton, and one scalar. The scalar is not the conformal mode set free as a wave.
+Its Hamiltonian is linear in the momentum $p_\varphi$, not quadratic: it is a
+dust, with no pressure and no sound.
+\end{keyresult}
+
+\noindent
+The initial data of the extra degree of freedom are two functions on the initial
+slice, $\varphi(\mathbf x)$ and $p_\varphi(\mathbf x)$: where the clock surfaces
+are, and how much dust there is. The Hamiltonian constraint no longer fixes the
+conformal factor in terms of the visible matter alone. In~\eqref{eq:LY} the
+density $\rho$ now contains the dust, whose amount is free. This is the canonical
+form of the statement of Chapter~\ref{ch:trace}: releasing the conformal mode
+returns the trace equation with an integration function.
+
+% -----------------------------------------------------------------------------
+\section{Positivity}\label{sec:positivity}
+
+A Hamiltonian linear in a momentum is not bounded below, and this deserves a
+plain statement. By~\eqref{eq:lambda-sol}, $p_\varphi$ has the sign of the dust
+density. If $p_\varphi<0$ somewhere, the dust there has negative energy and the
+theory is unstable~\cite{Chaichian2014}. The condition
+\begin{equation}
+  p_\varphi \ge 0 \quad\text{on the initial slice}
+\end{equation}
+is therefore part of the definition of the theory. Hamilton's equation for
+$p_\varphi$ is a continuity equation, the conservation of the dust current (with a
+source when $V'\neq0$), and it preserves the sign of the density along each flow
+line as long as the flow is regular. It is not preserved in
+general: Chaichian \emph{et al.} exhibit configurations in which the density
+reaches zero and changes sign. The dark clock is thus a consistent theory on the
+set of data with positive density and regular flow, and needs a completion beyond
+it. This is the canonical face of the caustic problem treated in \emph{Book Zero},
+Chapters~6 and~7.
+
+% -----------------------------------------------------------------------------
+\section{The clock is a dust: Brown and Kucha\v{r}}\label{sec:BK}
+
+Long before mimetic gravity, Brown and Kucha\v{r} introduced a dust coupled to
+gravity in order to give canonical gravity a standard of time and
+space~\cite{BrownKuchar1995}. Their dust carries a proper-time field $T$ and three
+comoving labels; its four-velocity is built from them. If the labels are dropped,
+the dust is irrotational, with four-velocity $U_\mu = -\partial_\mu T$, and its
+action is
+\begin{equation}
+  S_{\rm dust} = -\frac12\int d^4x\,\sqrt{-g}\;M\,
+  \big(g^{\mu\nu}\partial_\mu T\,\partial_\nu T + 1\big),
+\end{equation}
+where $M$ is the rest-mass density. This is the clock sector
+of~\eqref{eq:clock-action} with $T = \varphi$, $M = \lambda$ and $V = 0$. The
+mimetic scalar \emph{is} the irrotational dust of Brown and Kucha\v{r}, a point
+made explicitly in~\cite{Chaichian2014}, and the same action is the starting point
+of Husain and Paw\l{}owski~\cite{HusainPawlowski2012}.
+
+The two lines of work asked different questions of the same object. The mimetic
+literature asked what the dust does to cosmology: it is dark matter. The canonical
+literature asked what the dust does to the problem of time: it is a clock. The
+dark clock of this series is both at once, which is why its name is meant
+literally.
+
+% -----------------------------------------------------------------------------
+\section{Clock time: a constraint becomes a Hamiltonian}\label{sec:clock-gauge}
+
+\subsection{The gauge}
+
+Choose the slices to be the surfaces of constant clock field,
+\begin{equation}
+  \varphi = t .
+\end{equation}
+Then $\partial_i\varphi = 0$, and Hamilton's equation
+$\dot\varphi = N\sqrt{1 + h^{ij}\partial_i\varphi\partial_j\varphi} + N^i\partial_i\varphi$
+gives $N = 1$: coordinate time is the proper time of the dust. The shift remains
+free.
+
+\subsection{The physical Hamiltonian}
+
+In this gauge the square root in~\eqref{eq:H-clock} is equal to one, and the
+Hamiltonian constraint is solved for the momentum of the clock:
+\begin{equation}
+  -p_\varphi = \mathcal H^G + \sqrt h\,V(t) + \mathcal H^{\rm m} .
+\end{equation}
+Substituting in the action, the term $p_\varphi\dot\varphi = p_\varphi$ becomes
+minus a Hamiltonian density:
+\begin{equation}
+  S = \int dt\,d^3x\,\Big[\pi^{ij}\dot h_{ij} + \dots
+  - \mathcal H_{\rm phys} - N^i\big(\mathcal H^G_i + \mathcal H^{\rm m}_i\big)\Big],
+\end{equation}
+with
+\begin{equation}
+  \boxed{\;\mathcal H_{\rm phys} = \mathcal H^G + \sqrt h\,V(t) + \mathcal H^{\rm m}\;}
+  \label{eq:Hphys}
+\end{equation}
+For $V = 0$ this is the result of Husain and
+Paw\l{}owski~\cite{HusainPawlowski2012}: with dust time, the physical Hamiltonian
+is the gravitational Hamiltonian constraint function itself, with no square root.
+Three features should be noted.
+\begin{enumerate}
+\item \textbf{There is no Hamiltonian constraint any more.} The function
+  $\mathcal H^G + \dots$ is not required to vanish. Its value at each point is
+  minus the dust density, $\mathcal H_{\rm phys} = -\sqrt h\,\varepsilon$. The
+  momentum constraint survives. This is how the canonical theory expresses the
+  fact that the dust is an integration function: general relativity in dust time
+  is general relativity without its Hamiltonian constraint, the structure also
+  found in the infrared limit of projectable Ho\v{r}ava
+  gravity~\cite{Mukohyama2009}.
+\item \textbf{The potential makes the Hamiltonian depend on time.} With
+  $V(\varphi)\to V(t)$ the Hamiltonian is explicitly time dependent, and its value
+  is not conserved: energy flows between the dust and the potential. This is the
+  exchange equation of \emph{Book Zero}.
+\item \textbf{The gauge is valid only while the clock is good.} It requires the
+  surfaces of constant $\varphi$ to be regular spacelike slices. It fails where the
+  dust flow forms caustics.
+\end{enumerate}
+
+\subsection{A check: cosmology}
+
+For a homogeneous and isotropic universe, $h_{ij} = a^2(t)\delta_{ij}$, in units
+$\kappa = 1$ and without ordinary matter, \eqref{eq:Hphys} reduces to
+\begin{equation}
+  H_{\rm phys} = -\frac{p_a^2}{12\,a} + a^3\,V(t),
+\end{equation}
+per unit comoving volume. Hamilton's equations give $p_a = -6a\dot a$ and
+\begin{equation}
+  2\frac{\ddot a}{a} + \frac{\dot a^2}{a^2} = V,\qquad
+  3\,\frac{\dot a^2}{a^2} = \varepsilon + V,\qquad
+  \dot\varepsilon + 3\,\frac{\dot a}{a}\,\varepsilon = -\dot V ,
+\end{equation}
+where $\varepsilon\equiv -H_{\rm phys}/a^3$ is the dust density.
+These are exactly the background equations of the dark clock
+(\emph{Book Zero}, Chapter~2). The Friedmann equation is not imposed: it is the
+definition of the dust density. The negative sign of the kinetic term is the
+conformal-factor sign of Chapter~\ref{ch:trace}; here it does no harm, because it
+is balanced point by point by a positive dust density.
+
+% -----------------------------------------------------------------------------
+\section{What the analysis establishes}\label{sec:ch2-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & general relativity has two degrees of freedom and a
+constrained conformal mode; the dark clock has three; the third is an irrotational
+dust, identical to the Brown--Kucha\v{r} dust without labels; in clock time the
+Hamiltonian constraint becomes the physical Hamiltonian~\eqref{eq:Hphys}; the
+cosmological equations follow.\\
+\textbf{Condition} & positive dust density on the initial data, and regular
+flow.\\
+\textbf{Limits} & positivity is not preserved for all configurations; the clock
+gauge fails at caustics; a completion is needed there.\\
+\textbf{Not claimed} & that the conformal mode has ``zero degrees of freedom'' by
+virtue of an information law. No law relating the clock to information has been
+used in this chapter.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The next two chapters turn to information itself: what is
+known about entropy, area and their bounds, and why the simplest way of tying
+them to the conformal mode does not work. The clock time found here returns in
+Part~III, where~\eqref{eq:Hphys} becomes the Hamiltonian of a Schr\"odinger
+equation.

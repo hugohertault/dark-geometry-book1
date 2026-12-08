@@ -1,0 +1,251 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 4: Why a Pointwise Law Fails
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit.
+% =============================================================================
+
+\chapter{Why a Pointwise Law Fails}\label{ch:pointwise}
+
+\begin{flushright}\itshape
+``A beautiful equation is a hypothesis.\\
+It still has to pass the tests.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The most direct law that one can write between the conformal mode and
+information is a single equation. It says that the volume
+element of spacetime, at each point, is the fraction of the Bekenstein bound that
+entanglement actually uses:
+\begin{equation}
+  e^{4\sigma(x)} \stackrel{?}{=} \mathcal I(x) \equiv \frac{S_{\rm ent}(x)}{S_{\rm Bek}(x)} .
+  \label{eq:axiom}
+\end{equation}
+The idea is attractive. It ties the one component of the metric that general
+relativity treats differently from the others (Chapter~\ref{ch:trace}) to the one
+quantity that black holes tell us is geometric (Chapter~\ref{ch:entropy}). This
+chapter puts it through the tests that the first three chapters have prepared.
+It does not pass them. But each failure is instructive, and together they say
+precisely what a correct law would have to look like.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The five objections of Sections~\ref{sec:fail-covariance}--\ref{sec:fail-overdet}
+are established: each follows from a result of Chapters~1--3. The observation of
+Section~\ref{sec:grain} is an elementary consequence of the conservation of dust.
+No new principle is proposed here; that is the task of Part~II.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{The argument for uniqueness}\label{sec:uniqueness}
+
+The equation~\eqref{eq:axiom} can be supported by an argument that makes it look
+inevitable. It runs as follows.
+\begin{enumerate}
+\item The volume factor should depend only on the dimensionless ratio,
+  $e^{4\sigma} = F(\mathcal I)$, with $F(1) = 1$ at saturation.
+\item Two independent regions $A$ and $B$ are described by a product state. If the
+  ratio of the pair is the product of the ratios, and the volume factor of the pair
+  is the product of the volume factors, then
+  \begin{equation}
+    F(\mathcal I_A\,\mathcal I_B) = F(\mathcal I_A)\,F(\mathcal I_B).
+    \label{eq:cauchy}
+  \end{equation}
+\item The continuous solutions of the multiplicative Cauchy
+  equation~\eqref{eq:cauchy} are the power laws $F(\mathcal I) =
+  \mathcal I^{\,n}$~\cite{Aczel1966}.
+\item Matching to the Bekenstein--Hawking entropy at saturation selects $n = 1$.
+\end{enumerate}
+Step 3 is a correct theorem. The argument fails at step 2, and the other steps
+have difficulties of their own. We take the objections in order of depth.
+
+% -----------------------------------------------------------------------------
+\section{First failure: covariance}\label{sec:fail-covariance}
+
+The left-hand side of~\eqref{eq:axiom} is $\sqrt{-g}$ in coordinates where
+$\det\hat g = -1$. It is a density, and under a change of coordinates $\sigma$ is
+shifted by $\tfrac14\partial_\mu\xi^\mu$ (equation~\eqref{eq:sigma-diffeo}). The
+right-hand side is meant to be a scalar. An equation between a density and a scalar
+holds in one class of coordinate systems only: those related by volume-preserving
+transformations.
+
+This is not fatal in itself. It means that~\eqref{eq:axiom} cannot be a law
+\emph{within} general relativity. It has the structure of unimodular gravity, in
+which a volume form is prescribed, and to make it covariant one needs a second
+object that defines that volume form. The law does not say what this object is.
+
+% -----------------------------------------------------------------------------
+\section{Second failure: the numerator}\label{sec:fail-numerator}
+
+The entanglement entropy of a region in the vacuum is the area
+law~\eqref{eq:arealaw}. It diverges when the cutoff is removed, and its coefficient
+depends on the regulator and on the field content. The bound in the denominator
+does not apply to it: by Casini's theorem (Section~\ref{sec:casini}), the
+Bekenstein bound limits the entropy of a state \emph{in excess of} the vacuum,
+\begin{equation}
+  \Delta S\le\Delta\langle K\rangle ,
+\end{equation}
+and says nothing about the entropy of the vacuum itself. In the vacuum the energy
+is zero, the bound is zero, and the entanglement entropy is not. The ratio
+$\mathcal I$ is therefore not confined to the interval $(0,1]$; for the vacuum it
+is not defined at all.
+
+One may try to repair this by using the finite quantities,
+$\mathcal I\to\Delta S/\Delta\langle K\rangle$. This ratio does lie between $0$ and
+$1$. But it is a property of an excitation in a region, it tends to $1$ for any
+small perturbation (the first law of entanglement, $\delta S =
+\delta\langle K\rangle$), and it is undefined in empty space, where the volume
+element is perfectly well defined.
+
+% -----------------------------------------------------------------------------
+\section{Third failure: the weights}\label{sec:fail-weights}
+
+Under a change of scale $g\to e^{2\omega}g$, the left-hand side
+of~\eqref{eq:axiom} is multiplied by $e^{4\omega}$. By the table of
+Section~\ref{sec:weights}, an area-law entropy has weight $2$ and the Bekenstein
+bound of a fluid of equation of state $w$ has weight $1-3w$, so the right-hand
+side is multiplied by $e^{(1+3w)\omega}$. The two sides agree only if
+\begin{equation}
+  1 + 3w = 4 \quad\Longleftrightarrow\quad w = 1 .
+\end{equation}
+For dust ($w=0$), radiation ($w = 1/3$) and vacuum energy ($w=-1$) the weights
+are $1$, $2$ and $-2$. The relation can be imposed at one scale; it cannot hold at
+all scales. It is not a law.
+
+% -----------------------------------------------------------------------------
+\section{Fourth failure: composition}\label{sec:fail-composition}
+
+Step 2 of the uniqueness argument assumes that the ratio of a pair of independent
+regions is the product of their ratios. It is not.
+
+For independent regions in a product state, entropies add:
+$S_{A\cup B} = S_A + S_B$. Energies add, and so do the bounds of the two regions
+taken separately. The ratio of the pair is then
+\begin{equation}
+  \mathcal I_{A\cup B} = \frac{S_A + S_B}{S_{{\rm Bek},A} + S_{{\rm Bek},B}}
+  = \frac{S_{{\rm Bek},A}\,\mathcal I_A + S_{{\rm Bek},B}\,\mathcal I_B}
+         {S_{{\rm Bek},A} + S_{{\rm Bek},B}} ,
+\end{equation}
+a weighted \emph{mean} of $\mathcal I_A$ and $\mathcal I_B$. It lies between the
+two. The product $\mathcal I_A\mathcal I_B$ is smaller than both. Volumes behave
+in the same way: the spacetime volumes of disjoint regions add, and the local
+factor $e^{4\sigma}$ of the union is not the product of two local factors.
+
+What does multiply for independent systems are probabilities and the dimensions
+of Hilbert spaces. The dimension is the exponential of the maximal entropy, so the
+quantities that multiply are exponentials of entropies, never ratios of
+entropies. The cleanest example is the relative entropy of
+Chapter~\ref{ch:entropy}. It is additive on product states,
+\begin{equation}
+  S(\rho_A\otimes\rho_B\,\|\,\sigma_A\otimes\sigma_B)
+  = S(\rho_A\|\sigma_A) + S(\rho_B\|\sigma_B),
+\end{equation}
+and $e^{-S(\rho\|\sigma)}$, which does factorise, is the asymptotic probability,
+per copy, of mistaking one state for the other in an optimal
+test~\cite{HiaiPetz1991}. The intuition behind
+step 2 is sound for such a probability. It does not apply to
+$S_{\rm ent}/S_{\rm Bek}$.
+
+Without the factorisation~\eqref{eq:cauchy}, Acz\'el's theorem has nothing to act
+on, and the function $F$ is not determined.
+
+% -----------------------------------------------------------------------------
+\section{Fifth failure: over-determination}\label{sec:fail-overdet}
+
+Suppose all the previous difficulties were solved, and a well-defined scalar
+$\mathcal I(x)$ were available. A local equation $\sigma(x) = \tfrac14\ln\mathcal
+I(x)$ would be an eleventh equation for the ten components of the metric, in
+addition to Einstein's ten. The conformal mode already has its equation: the
+trace~\eqref{eq:trace-eq}. Either the new law is a consequence of the trace
+equation, and then it is not new; or it is independent, and then the system is
+over-determined unless the trace equation is given up.
+
+Giving up the trace equation is possible, and Chapter~\ref{ch:constraints} showed
+exactly what it costs: the Bianchi identity returns it with an integration
+constant (unimodular gravity) or an integration function (the dust of the dark
+clock). There is no third option in which the trace equation is kept and a second
+local law for $\sigma$ is added.
+
+\begin{keyresult}
+\textbf{The five failures.} The pointwise law~\eqref{eq:axiom} equates a density
+to a scalar; its numerator is divergent and is not what the Bekenstein bound
+bounds; its two sides scale differently; the composition rule used to make it
+unique is false; and a local law for $\sigma$ over-determines Einstein's
+equations.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{The grain of truth}\label{sec:grain}
+
+In cosmology, the pointwise law takes the form
+\begin{equation}
+  e^{4\sigma} = \frac{\rho_{\rm c}}{\rho},
+  \label{eq:rho-form}
+\end{equation}
+with $\rho$ the local density and $\rho_{\rm c}$ a reference density. In this form
+it contains something true, and it is worth isolating.
+
+Consider the dark clock in the coordinates of Chapter~\ref{ch:constraints}: time
+is the clock field, $\varphi = t$, and the spatial coordinates are carried by the
+dust, so that $N = 1$ and $N^i = 0$. The dust current $\varepsilon u^\mu$ obeys
+$\nabla_\mu(\varepsilon u^\mu) = -V'(\varphi)$. Since
+$\nabla_\mu J^\mu = \partial_\mu(\sqrt{-g}\,J^\mu)/\sqrt{-g}$ and
+$u^\mu = (1,0,0,0)$,
+\begin{equation}
+  \partial_t\big(\sqrt{-g}\;\varepsilon\big) = -\sqrt{-g}\;V'(t).
+\end{equation}
+For $V' = 0$,
+\begin{equation}
+  \sqrt{-g} = e^{4\sigma} = \frac{m(\mathbf x)}{\varepsilon(t,\mathbf x)},
+  \label{eq:grain}
+\end{equation}
+where $m(\mathbf x)$ does not depend on time. \emph{In clock coordinates the volume
+element is the inverse of the dust density.} This is~\eqref{eq:rho-form}. It is
+exact, and it has nothing to do with entropy: it is the conservation of the dust.
+
+Read in this way, the form~\eqref{eq:rho-form} illustrates each of the five
+points instead of contradicting them.
+\begin{itemize}
+\item It holds in a special class of coordinates, and the function $m(\mathbf x)$
+  changes under a relabelling of the dust: it is a relation between densities.
+\item It needs a second object to define those coordinates: the clock field.
+\item It holds for dust, which dilutes as the inverse volume, and not for
+  radiation, for which $\sqrt{-g}\,\rho$ is not conserved.
+\item It is not an additional law: it is the conservation equation, which is the
+  form that the released trace equation takes for the clock.
+\end{itemize}
+
+\noindent
+So the pointwise equation points at the right variable
+and at the right kind of matter. What it lacked was the clock.
+
+% -----------------------------------------------------------------------------
+\section{What a correct law must look like}\label{sec:requirements}
+
+The five failures translate into five requirements for any principle relating the
+conformal mode to information.
+\begin{enumerate}
+\item \textbf{Covariance.} The volume form must be defined by a field. In this
+  series that field is the clock.
+\item \textbf{Finite quantities.} The principle must be written with quantities
+  that are finite and well defined: relative entropies and modular energies, or
+  the scale-invariant number $I = S_{\rm ent}/S_{\rm BH}$ of
+  equation~\eqref{eq:I-def}.
+\item \textbf{Consistent weights.} The two sides must scale in the same way.
+\item \textbf{Additivity.} What is extremised or compared must be additive over
+  independent regions, as entropies and energies are.
+\item \textbf{The trace, and only the trace.} The principle must act on the
+  direction that general relativity and its thermodynamic derivations leave free:
+  the trace, that is $\Lambda$ or its local generalisation, the potential of the
+  clock. It must therefore be a statement about regions, not about points.
+\end{enumerate}
+
+\noindent
+Part~II builds on these requirements. It starts from the thermodynamic
+derivations of Einstein's equations, identifies the direction they leave free, and
+states an equilibrium principle for causal diamonds$^\dag$ that satisfies all
+five. Its outcome is a relation of the same family as~\eqref{eq:axiom}, with a
+different exponent, a different ratio and a different domain of validity:
+$e^{2\sigma} = I$, for a causal diamond as a whole (Section~\ref{sec:flat}).

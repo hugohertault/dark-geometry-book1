@@ -1,0 +1,279 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 10: Schr\"odinger from Wheeler--DeWitt
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: units 8\pi G = \hbar = c = 1 in the example, restored where stated.
+% =============================================================================
+
+\chapter{Schr\"odinger from Wheeler--DeWitt}\label{ch:schrodinger}
+
+\begin{flushright}\itshape
+``Give the universe a clock,\\
+and its wave function begins to move.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The Wheeler--DeWitt equation has no time in it. Chapter~\ref{ch:time} explained
+why, and why a clock made of dust cures the problem classically. This chapter
+takes the step to the quantum theory. With the clock, the Wheeler--DeWitt
+equation \emph{is} a Schr\"odinger equation. We write it down, solve it for the
+simplest universe, and say plainly how much of the result can be trusted. The
+chapter ends with the other place where a Schr\"odinger equation meets the clock:
+the Madelung form of quantum mechanics, of which the dust is the classical
+limit.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The Schr\"odinger equation in dust time, the reduction of flat cosmology to a
+particle on a half-line, and the role of boundary conditions are
+published~\cite{HusainPawlowski2012,HusainPawlowski2011,Maeda2015}. The exact
+parabola~\eqref{eq:parabola} is an elementary illustration computed for this
+book. This is quantum cosmology in a truncation with one degree of freedom; it is
+not a theory of quantum gravity.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{From the constraint to the Schr\"odinger equation}\label{sec:wdw-to-s}
+
+The Hamiltonian constraint of the dark clock~\eqref{eq:H-clock} is linear in the
+momentum of the clock. On slices of constant clock field it reads
+\begin{equation}
+  p_\varphi + \mathcal H_{\rm phys} = 0,\qquad
+  \mathcal H_{\rm phys} = \mathcal H^G + \sqrt h\,V(\varphi) + \mathcal H^{\rm m}.
+\end{equation}
+In the quantum theory $p_\varphi\to-i\,\delta/\delta\varphi$, and the constraint
+imposed on the state becomes, for a homogeneous clock $\varphi = t$,
+\begin{equation}
+  i\,\frac{\partial\Psi}{\partial t} = \hat H_{\rm phys}\,\Psi,
+  \qquad \hat H_{\rm phys} = \int d^3x\,\hat{\mathcal H}_{\rm phys}.
+  \label{eq:schrodinger}
+\end{equation}
+This is the Wheeler--DeWitt equation of the theory, and it is a Schr\"odinger
+equation. The time is the clock field; the Hamiltonian is the gravitational
+Hamiltonian, which no longer has to annihilate the state. The momentum constraint
+remains as a condition of invariance under spatial diffeomorphisms.
+
+Two properties distinguish~\eqref{eq:schrodinger} from the equations obtained with
+other clocks. The Hamiltonian is not a square root, because the constraint is
+linear in $p_\varphi$ and not quadratic~\cite{HusainPawlowski2012}. And it is not
+positive: its expectation value is minus the mass of the dust.
+
+% -----------------------------------------------------------------------------
+\section{A universe in clock time}\label{sec:minisuperspace}
+
+\subsection{The classical model}
+
+Take a spatially flat, homogeneous and isotropic universe containing only the
+clock, with a constant potential $V = \rho_\Lambda$. For a comoving cell of
+coordinate volume $V_0$, the physical Hamiltonian of
+Chapter~\ref{ch:constraints} is
+\begin{equation}
+  H_{\rm phys} = -\frac{p_a^2}{12\,a\,V_0} + V_0\,a^3\rho_\Lambda .
+\end{equation}
+The change of variable
+\begin{equation}
+  x = \frac{2\sqrt6}{3}\,\sqrt{V_0}\;a^{3/2},
+  \qquad x^2 = \frac83\,v,
+\end{equation}
+where $v = V_0a^3$ is the proper volume of the cell, brings it to
+\begin{equation}
+  H_{\rm phys} = -\Big(\frac{p^2}{2} - \frac{3\rho_\Lambda}{8}\,x^2\Big),
+  \qquad x>0 .
+  \label{eq:H-x}
+\end{equation}
+
+\begin{keyresult}
+\textbf{In clock time, a flat universe is a particle on a half-line.} Without
+vacuum energy it is a free particle; with positive vacuum energy, an inverted
+oscillator; with negative vacuum energy, an ordinary oscillator. The overall sign
+is negative, and $-H_{\rm phys} = M$ is the mass of dust in the cell.
+\end{keyresult}
+
+\noindent
+The classical solutions are the familiar ones. For $\rho_\Lambda = 0$, $x$ is
+linear in $t$, so $a\propto t^{2/3}$: the matter era. For $\rho_\Lambda>0$,
+$x\propto\sinh(\sqrt{3\rho_\Lambda}\,t/2)$, so
+$a^3\propto\sinh^2(\sqrt{3\rho_\Lambda}\,t/2)$: the exact $\Lambda$CDM solution. In
+both cases the trajectory reaches $x = 0$, the big bang, at a finite clock time.
+
+\subsection{The quantum model}
+
+The Schr\"odinger equation~\eqref{eq:schrodinger} is, for $\rho_\Lambda = 0$,
+\begin{equation}
+  i\,\frac{\partial\psi}{\partial t} = \frac12\,\frac{\partial^2\psi}{\partial x^2},
+  \qquad x>0 .
+\end{equation}
+The half-line has a boundary, and the operator $\partial_x^2$ on it is not
+self-adjoint until a boundary condition is chosen at $x = 0$. The admissible
+conditions form a one-parameter family, $\psi'(0) = \beta\,\psi(0)$, of which
+$\psi(0) = 0$ is one member. Each gives a unitary evolution; different choices
+give different quantum theories~\cite{HusainPawlowski2011}. The theory does not
+select one.
+
+Take $\psi(0) = 0$. The solutions are the odd free wave packets, and for any
+normalised state
+\begin{equation}
+  \langle x^2\rangle(t) = \langle p^2\rangle\,(t-t_b)^2 + x_{\min}^2,
+  \qquad
+  x_{\min}^2\ge\frac{9}{4\,\langle p^2\rangle},
+  \label{eq:parabola}
+\end{equation}
+exactly. The inequality is the uncertainty relation for odd wave functions. In
+terms of the volume and of the mass $M = \langle p^2\rangle/2$ of the dust,
+\begin{equation}
+  \langle v\rangle(t) = \frac{3M}{4}\,(t-t_b)^2 + v_{\min},
+  \qquad
+  v_{\min}\ge\frac{27}{64\,M}.
+\end{equation}
+The first term is the classical matter era, $v\propto t^2$. The second is quantum.
+The expectation value of the volume never vanishes: the universe contracts,
+reaches a minimal volume at the clock time $t_b$, and expands again. The big bang
+is replaced by a symmetric bounce~\cite{Maeda2015}.
+
+\subsection{How much of this is physics}
+
+Three cautions are necessary, and they are not small.
+\begin{enumerate}
+\item \textbf{The bounce is put in by the boundary condition.} Any self-adjoint
+  extension gives a unitary evolution, and a unitary evolution on the half-line
+  cannot let the wave packet disappear at $x=0$: it reflects. The avoidance of the
+  singularity is the unitarity of evolution in the chosen
+  time~\cite{GotayDemaret1983}. It is a property of the quantisation, not a
+  prediction.
+\item \textbf{It depends on the clock.} The same classical model quantised with a
+  different time variable may or may not resolve the
+  singularity~\cite{GielenMenendez2020}. In this series the clock is a physical
+  field, which removes the arbitrariness of the choice but not the dependence of
+  the result on it.
+\item \textbf{The scale is absurd.} Restoring units,
+  \begin{equation}
+    v_{\min}\ge\frac{27\pi}{8}\,\frac{\ell_P^4}{GM/c^2}.
+  \end{equation}
+  For a cell containing the mass of the observable universe this is
+  $10^{-60}$ Planck volumes. The bound is satisfied by a wide margin for any
+  reasonable state, and it tells nothing about the real minimal volume, which
+  depends on the width of the wave packet. More to the point, a model with one
+  degree of freedom has no right to be believed at such scales: the clock itself
+  fails at caustics long before.
+\end{enumerate}
+
+\noindent
+What the example does establish is structural. With the clock, quantum cosmology
+has an ordinary Hilbert space, $L^2$ of the half-line, an ordinary Schr\"odinger
+equation, and a conserved probability. The fourth face of the problem of time
+(Section~\ref{sec:problem-time}) has an answer in this truncation.
+
+\subsection{Volume time}
+
+The global release of the conformal mode gives the same structure with a
+different clock. In unimodular gravity the conjugate of $\Lambda$ is the
+four-volume, and the Wheeler--DeWitt equation becomes a Schr\"odinger equation in
+that time~\cite{Unruh1989,UnruhWald1989}: states are superpositions of universes
+with different cosmological constants, and $\Lambda$ plays the role of the
+energy. For the dark clock with a potential, the two structures are combined: the
+potential makes $H_{\rm phys}$ depend explicitly on clock time, as
+in~\eqref{eq:H-x} with $\rho_\Lambda\to V(t)$.
+
+% -----------------------------------------------------------------------------
+\section{The other Schr\"odinger equation: Madelung}\label{sec:madelung}
+
+A Schr\"odinger equation is related to the clock in a second and quite different
+way, which concerns not the universe but the dust itself.
+
+\subsection{Quantum mechanics as a fluid}
+
+Write a wave function as $\psi = \sqrt{n}\,e^{iS/\hbar}$. The Schr\"odinger equation
+for a particle of mass $m$ in a potential $U$ is then equivalent to two real
+equations~\cite{Madelung1927},
+\begin{align}
+  &\partial_tn + \nabla\!\cdot\!\Big(n\,\frac{\nabla S}{m}\Big) = 0,
+  \label{eq:mad-cont}\\
+  &\partial_tS + \frac{(\nabla S)^2}{2m} + U + Q = 0,
+  \qquad Q = -\frac{\hbar^2}{2m}\,\frac{\nabla^2\sqrt n}{\sqrt n}.
+  \label{eq:mad-hj}
+\end{align}
+The first is the conservation of a fluid of density $n$ and velocity
+$\nabla S/m$. The second is the Hamilton--Jacobi equation of classical mechanics,
+with one additional term, the ``quantum pressure'' $Q$.
+
+This is a reformulation, not a derivation. Going from the fluid equations back to
+the Schr\"odinger equation requires an extra condition, the quantisation of the
+circulation of $\nabla S$, which the fluid equations do not
+contain~\cite{Wallstrom1994}. Quantum mechanics cannot be obtained from a
+continuity equation and a Hamilton--Jacobi equation alone.
+
+\subsection{The dust is the classical limit}
+
+Now compare with the clock. Its two equations are
+\begin{equation}
+  g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1,
+  \qquad
+  \nabla_\mu(\varepsilon\,\partial^\mu\varphi) = V'(\varphi) .
+\end{equation}
+The first is the relativistic Hamilton--Jacobi equation of a free particle of
+unit mass, with $\varphi = -S/m$ (\emph{Book Zero}, Primer~2). The second is a
+continuity equation. They are the relativistic form
+of~\eqref{eq:mad-cont}--\eqref{eq:mad-hj} \emph{with the quantum pressure removed}.
+
+\begin{keyresult}
+\textbf{The dark clock is the classical limit of a matter wave.} A massive scalar
+field, written in Madelung form, obeys the equations of the clock plus a quantum
+pressure of order $\hbar^2/m^2$. The clock is the limit $\hbar/m\to0$: a wave whose
+phase is the clock field and whose amplitude squared is the dust density.
+\end{keyresult}
+
+\noindent
+This is well known in cosmology in the other direction: a Schr\"odinger field is
+used as a numerical device to simulate cold dust~\cite{WidrowKaiser1993}, and a
+very light scalar is a candidate for dark matter whose quantum pressure removes
+the cusps of haloes. It is also the basis of the caustic-free completion of
+mimetic dust by a complex scalar~\cite{BabichevRamazanov2017}: where the dust
+would form a caustic, the quantum pressure diverges and takes over. \emph{Book
+Zero}, Chapter~7, compared such completions with the data on galactic cores and
+found that the simplest ones do not fit.
+
+\subsection{Two equations, two meanings}
+
+The two Schr\"odinger equations of this chapter should be kept apart.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Wheeler--DeWitt in clock time} & \textbf{Madelung completion} \\
+\midrule
+wave function of & the geometry of the universe & the clock itself \\
+time variable & the clock field $\varphi$ & a coordinate time \\
+role of the clock & supplies the time & is the phase of the wave \\
+status & consequence of dust time & one possible completion$^\dag$ \\
+needed where & quantum cosmology & caustics, halo centres \\
+\bottomrule
+\end{tabular}}
+\end{center}
+In the first, the clock is classical and the geometry is quantum. In the second,
+the clock is the classical shadow of something quantum. Nothing known forbids
+both from being true at once; nothing known requires either.
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch10-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & with the clock, the Wheeler--DeWitt equation is the
+Schr\"odinger equation~\eqref{eq:schrodinger}; flat cosmology is a particle on a
+half-line with Hamiltonian~\eqref{eq:H-x}; unitary evolution reflects at the
+singularity; the Madelung form; the dust as its classical limit.\\
+\textbf{Illustration} & the exact parabola~\eqref{eq:parabola} for
+$\langle v\rangle(t)$.\\
+\textbf{Not predictions} & the bounce (it follows from the boundary condition and
+from the choice of clock); the minimal volume.\\
+\textbf{Not claimed} & that quantum mechanics is derived from fluid equations or
+from information.\\
+\bottomrule
+\end{tabular}}
+\end{center}

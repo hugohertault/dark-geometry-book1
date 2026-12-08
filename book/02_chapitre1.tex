@@ -1,0 +1,317 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 1: Volume, Shape and the Trace
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit, D = spacetime dimension.
+% =============================================================================
+
+\chapter{Volume, Shape and the Trace}\label{ch:trace}
+
+\begin{flushright}\itshape
+``Light cones tell you what can happen.\\
+The volume tells you how much of it there is.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+This book is about one link: the link between the conformal mode of spacetime
+--- the field which, in \emph{Book Zero}, became the dark clock --- and
+information. Before any entropy appears, we need to know exactly what the
+conformal mode is, what it couples to, and which of Einstein's equations it
+carries. The answer is simple and it organises everything that follows: the
+conformal mode carries \emph{volume}, it couples only to the \emph{trace} of the
+stress tensor, and its equation of motion \emph{is} the trace of Einstein's
+equations. Every route from information to geometry that we will meet in this
+book --- the area law, the Bekenstein bound, the thermodynamic derivations of
+gravity --- either ignores this direction or leaves it free. That is where the
+dark sector lives, and that is where an information principle can act.
+
+Nothing in this chapter is new physics. Its purpose is to set up the language
+precisely, with every claim checked, because it is exactly at this level that an
+attractive idea can go wrong.
+
+% -----------------------------------------------------------------------------
+\section{Splitting volume from shape}\label{sec:split}
+
+In $D$ spacetime dimensions, any Lorentzian metric can be written as
+\begin{equation}
+  g_{\mu\nu}(x) = e^{2\sigma(x)}\,\hat g_{\mu\nu}(x),
+  \qquad \det\hat g_{\mu\nu} = -1 ,
+  \label{eq:split}
+\end{equation}
+which gives
+\begin{equation}
+  \sqrt{-g} = e^{D\sigma},\qquad
+  \sigma = \frac{1}{2D}\ln(-g).
+  \label{eq:sigma-det}
+\end{equation}
+The split is unique once the coordinates are chosen. The \emph{shape} $\hat g$ fixes
+the light cones, the angles and the null geodesics; the \emph{volume} $e^{D\sigma}$
+fixes proper times, lengths and volumes. Of the ten components of a
+four-dimensional metric, nine are in the shape and one in the volume.
+
+\subsection{The conformal mode is not a scalar}
+
+Equation~\eqref{eq:sigma-det} makes plain what $\sigma$ is: the logarithm of a
+\emph{density}. Under an infinitesimal diffeomorphism $x^\mu\to x^\mu-\xi^\mu$,
+the volume element changes by a total divergence,
+$\delta\sqrt{-g} = \partial_\mu(\xi^\mu\sqrt{-g})$, so
+\begin{equation}
+  \delta\sigma = \xi^\mu\partial_\mu\sigma + \frac1D\,\partial_\mu\xi^\mu .
+  \label{eq:sigma-diffeo}
+\end{equation}
+The first term is how a scalar would transform. The second is not: $\sigma$ is
+shifted by the compression of the coordinates. Only for volume-preserving
+diffeomorphisms, $\partial_\mu\xi^\mu = 0$, does $\sigma$ behave as a scalar.
+
+\begin{keyresult}
+\textbf{Consequence.} Any law of the form ``$\sigma(x)$ equals some scalar
+quantity'' is invariant only under volume-preserving diffeomorphisms. Such a law is
+not a statement within general relativity: it selects a volume form, and that is
+the structure of unimodular gravity. To make it covariant one must introduce
+another field that defines the volume form. The dark clock does exactly this:
+the conformal factor is fixed by the gradient of the clock field
+(Section~\ref{sec:release}).
+\end{keyresult}
+
+\noindent
+This single remark is enough to show that a pointwise identification of
+$e^{D\sigma}$ with a ratio of entropies cannot be a covariant law. We return to the
+history of that idea, and to its other difficulties, in
+Chapter~\ref{ch:pointwise}.
+
+% -----------------------------------------------------------------------------
+\section{The action of the conformal mode}\label{sec:action}
+
+\subsection{An exact identity}
+
+Insert \eqref{eq:split} into the Einstein--Hilbert action. In four dimensions the
+scalar curvature transforms as
+\begin{equation}
+  \sqrt{-g}\,R = e^{2\sigma}\sqrt{-\hat g}\,
+  \Big[\hat R - 6\,\hat\Box\sigma - 6\,\hat g^{\mu\nu}\partial_\mu\sigma\partial_\nu\sigma\Big],
+\end{equation}
+and an integration by parts of the middle term gives, up to a boundary term,
+\begin{equation}
+  \frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\,R
+  = \frac{1}{16\pi G}\int d^4x\,\sqrt{-\hat g}\;e^{2\sigma}
+  \Big[\hat R + 6\,\hat g^{\mu\nu}\partial_\mu\sigma\partial_\nu\sigma\Big].
+  \label{eq:EH-split}
+\end{equation}
+In terms of $\Omega = e^{\sigma}$ the bracket is $\Omega^2\hat R + 6(\hat\partial\Omega)^2$:
+the action of a conformally coupled scalar, but with the overall sign of its kinetic
+term reversed.
+
+\subsection{The sign}
+
+For a homogeneous mode on a flat shape, $\sigma = \sigma(t)$ and
+$\hat g = \eta$, the Lagrangian density reduces to
+\begin{equation}
+  \mathcal L_\sigma = -\frac{3}{8\pi G}\,e^{2\sigma}\,\dot\sigma^2 ,
+  \label{eq:L-sigma}
+\end{equation}
+whereas an ordinary scalar has $+\tfrac12\dot\chi^2$. The conformal mode has
+\emph{negative} kinetic energy. This is the conformal-factor problem, first met in
+the Euclidean path integral of gravity~\cite{GHP1978}, and recalled in
+\emph{Book Zero}, Chapter~2. It has been checked here by direct computation of the
+curvature of $e^{2\sigma(t)}\eta_{\mu\nu}$.
+
+Two consequences matter for this book.
+\begin{enumerate}
+\item The conformal mode can never be an ordinary propagating field. If it were,
+  it would be a ghost and the vacuum would decay. Any proposal that gives it a
+  healthy kinetic term and a mass, and lets it propagate, has made a sign error
+  or added something that must be named.
+\item The canonical rescaling $\chi = \sqrt{6}\,\sigma/\sqrt{8\pi G}$ is only a
+  bookkeeping device near $\sigma = 0$. It does not turn the conformal mode into a
+  particle.
+\end{enumerate}
+
+\noindent
+General relativity avoids the ghost because the conformal mode does not propagate
+at all: it is fixed by an equation without time derivatives of its own, as we now
+show.
+
+% -----------------------------------------------------------------------------
+\section{The conformal mode couples to the trace}\label{sec:trace}
+
+\subsection{The variational identity}
+
+Let $S[g]$ be any action built from the metric. Since
+$\delta g_{\mu\nu} = 2g_{\mu\nu}\,\delta\sigma$ at fixed $\hat g$,
+\begin{equation}
+  \frac{\delta S}{\delta\sigma(x)} = 2\,g_{\mu\nu}(x)\,\frac{\delta S}{\delta g_{\mu\nu}(x)} .
+  \label{eq:dS-dsigma}
+\end{equation}
+The response of any action to the conformal mode is the trace of its response to the
+metric. For matter, $\delta S_{\rm m}/\delta g_{\mu\nu} = \tfrac12\sqrt{-g}\,T^{\mu\nu}$,
+so
+\begin{equation}
+  \frac{\delta S_{\rm m}}{\delta\sigma} = \sqrt{-g}\;T,\qquad T\equiv g_{\mu\nu}T^{\mu\nu}.
+  \label{eq:matter-trace}
+\end{equation}
+For gravity, $\delta S_{\rm EH}/\delta g_{\mu\nu} = -\sqrt{-g}\,G^{\mu\nu}/(16\pi G)$ and
+$g_{\mu\nu}G^{\mu\nu} = (1-D/2)R$. The equation $\delta(S_{\rm EH}+S_{\rm m})/\delta\sigma = 0$ is
+therefore
+\begin{equation}
+  R = -\frac{16\pi G}{D-2}\,T
+  \;\xrightarrow{D=4}\;
+  R = 8\pi G\,(\rho - 3p),
+  \label{eq:trace-eq}
+\end{equation}
+the trace of Einstein's equations. The other nine equations come from varying the
+shape $\hat g$ and are the trace-free part,
+\begin{equation}
+  R_{\mu\nu} - \tfrac1D R\,g_{\mu\nu} = 8\pi G\Big(T_{\mu\nu} - \tfrac1D T\,g_{\mu\nu}\Big).
+  \label{eq:tracefree}
+\end{equation}
+
+\begin{keyresult}
+\textbf{Volume $\leftrightarrow$ trace, shape $\leftrightarrow$ trace-free.} The
+equation of the conformal mode is the trace of Einstein's equations, and nothing
+else. Whatever acts on the conformal mode acts on the trace.
+\end{keyresult}
+
+\subsection{What the trace sees}
+
+The trace $T = -\rho + (D-1)p$ vanishes for radiation and for any classically
+conformal field: the Maxwell field in four dimensions, massless fermions, a
+conformally coupled massless scalar. These fields do not feel the conformal mode
+at all; they see only the shape. The trace is non-zero only when something breaks
+scale invariance: a mass, a potential, a vacuum energy. In the universe today,
+\begin{equation}
+  -T = \rho_{\rm m} + 4\rho_\Lambda \qquad (D=4),
+\end{equation}
+with matter counted once and vacuum energy counted four times. The conformal mode
+is the part of geometry that responds to \emph{mass and vacuum energy}, and is
+blind to light.
+
+\subsection{The trace knows about entanglement}
+
+One quantum fact deserves mention here, because it is the first established bridge
+between the conformal mode and information. Quantum fields that are classically
+conformal acquire a trace anomaly in curved space; in four dimensions
+\begin{equation}
+  \langle T\rangle = c\,W^2 - a\,E_4 + \dots ,
+\end{equation}
+where $W^2$ is the square of the Weyl tensor and $E_4$ the Euler density. The same
+coefficient $a$ controls the universal part of the entanglement entropy of a
+sphere of radius $\ell$ in the vacuum of a conformal field theory~\cite{Solodukhin2008,CHM2011}:
+\begin{equation}
+  S_{\rm ent} = \eta\,\frac{A}{\epsilon^2} - 4a\,\ln\frac{\ell}{\epsilon} + \dots
+\end{equation}
+The area term depends on the cutoff $\epsilon$ and is not universal. The logarithm
+is universal, and its coefficient is a trace-anomaly coefficient. The response of
+a quantum field to the conformal mode and the universal part of its entanglement
+are governed by the same number. This is not yet a law for $\sigma$, but it is
+a precise sign that the trace and entanglement belong together.
+
+% -----------------------------------------------------------------------------
+\section{Conformal weights}\label{sec:weights}
+
+Information-theoretic quantities have definite behaviour under a change of
+scale, and this behaviour decides which relations between them and the conformal
+mode can be consistent. Consider a constant shift $\sigma\to\sigma+\omega$, that
+is, $g\to e^{2\omega}g$. A quantity has \emph{weight} $k$ if it is multiplied by
+$e^{k\omega}$. For a region of size $\ell$ filled with a perfect fluid of equation
+of state $w$, rescaled adiabatically:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Weight} & \textbf{$D=4$} \\
+\midrule
+length $\ell$ & $1$ & $1$ \\
+area $A$, and $S_{\rm BH} = A/4G$ & $D-2$ & $2$ \\
+spatial volume $V$ & $D-1$ & $3$ \\
+spacetime volume $\sqrt{-g}\,d^Dx = e^{D\sigma}d^Dx$ & $D$ & $4$ \\
+energy density $\rho$ & $-(D-1)(1+w)$ & $-3(1+w)$ \\
+modular energy $K\sim\rho V\ell$, and $S_{\rm Bek} = 2\pi E\ell$ & $1-(D-1)w$ & $1-3w$ \\
+area-law entanglement (physical cutoff) & $D-2$ & $2$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The weight of the modular energy and of the Bekenstein bound is $D$ for the vacuum,
+$1$ for dust and $0$ for radiation: once more, radiation drops out. These numbers
+are derived in \texttt{derivations/b1\_weights.py}.
+
+The table gives a quick consistency test. A relation between quantities of
+different weights can hold at one scale only; it cannot be a law. For example, the
+ratio of an area-law entanglement entropy to the Bekenstein bound has weight
+$(D-1)(1+w)-2$, which is $1+3w$ in four dimensions, while $e^{D\sigma}$ has weight
+$D = 4$. The two match only for $w = 1$. A pointwise law
+$e^{4\sigma} = S_{\rm ent}/S_{\rm Bek}$ therefore fails the weight test for every
+ordinary form of matter. Chapter~\ref{ch:tracelaw} shows that the correct
+treatment of the weights leads instead to a relation $e^{2\sigma} = I$ for a
+causal diamond as a whole: the exponent $2$ is the difference between the weight
+$D$ of the vacuum modular energy and the weight $D-2$ of the area.
+
+% -----------------------------------------------------------------------------
+\section{Releasing the conformal mode}\label{sec:release}
+
+Because the conformal mode carries only the trace equation, there are two ways
+to free it from general relativity without adding a propagating field, both
+treated in \emph{Book Zero}, Chapter~2. A third way, in which the mode does
+propagate, with the healthy sign, is met in Chapter~\ref{ch:inflation}.
+
+\paragraph{Globally: unimodular gravity.} Fix $\sqrt{-g}$ once and for all. The
+trace equation is lost; the Bianchi identity returns it with an integration
+constant, $R + 8\pi G\,T = 4\Lambda$. The cosmological constant becomes a property
+of the solution instead of a parameter of the action~\cite{HT1989,Unruh1989}.
+
+\paragraph{Locally: the dark clock.} Write the physical metric as
+$g_{\mu\nu} = P\,\tilde g_{\mu\nu}$ with
+$P = -\tilde g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi$~\cite{CM2013}. The
+conformal factor is now fixed by the gradient of the clock field $\varphi$, which
+supplies the volume form that a covariant law needs
+(Section~\ref{sec:split}), and the physical metric obeys
+$g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$. The trace equation is
+lost; the Bianchi identity returns it with an integration \emph{function}, which is
+the density of a pressureless dust. With a potential $V(\varphi)$, the clock gives
+dark matter and dark energy as two parts of one sector.
+
+\begin{keyresult}
+\textbf{Where the dark sector lives.} Both of these releases act only on the trace. The
+unimodular release produces $\Lambda$; the clock produces dust plus a potential.
+The dark sector of \emph{Book Zero} is the trace sector of geometry.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Where information enters}\label{sec:info-enters}
+
+The thermodynamic derivations of Einstein's equations, which are the subject of
+Part~II, start from an entropy proportional to area and recover gravity from the
+Clausius relation on local horizons~\cite{Jacobson1995}, or from the equilibrium of
+entanglement in small causal diamonds~\cite{Jacobson2016}. Both derivations
+determine the trace-free equations \eqref{eq:tracefree} completely. Both leave the
+trace undetermined up to a constant $\Lambda$. In the language of this chapter:
+\emph{information, as it is currently understood, fixes the shape and leaves the
+volume free.}
+
+This is the opening that the rest of the book explores. If information has
+anything to say about geometry beyond general relativity, it must say it about the
+trace, which is to say about the conformal mode, which is to say about the dark
+sector. The question is not whether the dark clock can be ``derived'' from
+information. It is whether a principle about information can fix what general
+relativity and its thermodynamic derivations leave free.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+\textbf{Established} & the split~\eqref{eq:split}; the transformation
+\eqref{eq:sigma-diffeo}; the sign of the kinetic term~\eqref{eq:L-sigma}; the
+identity~\eqref{eq:dS-dsigma} and the trace equation~\eqref{eq:trace-eq}; the
+weights; the anomaly--entanglement relation for conformal field theories.\\
+\textbf{Used later} & the observation that thermodynamic derivations leave the
+trace free (Part~II).\\
+\textbf{Not claimed} & any law fixing $\sigma$; that is the subject of
+Chapters~\ref{ch:pointwise} and following.\\
+\bottomrule
+\end{tabular}
+\end{center}

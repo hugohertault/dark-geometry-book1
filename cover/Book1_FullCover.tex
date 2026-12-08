@@ -1,0 +1,161 @@
+\documentclass[12pt]{article}
+% ============================================================
+%  FULL COVER — Dark Geometry, Book One: Informational Relativity
+%  180 pages, KDP colour interior (0.002347 in/page) => spine 0.4225"
+%  Total width = 0.125 + 6 + 0.4225 + 6 + 0.125 = 12.6725"
+%  Total height = 9 + 2*0.125 = 9.25"
+% ============================================================
+\usepackage[paperwidth=12.6725in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+
+% Colours: deep blue background, gold and silver text
+\definecolor{deepblue}{RGB}{12,18,45}
+\definecolor{gold}{RGB}{198,170,100}
+\definecolor{lightgold}{RGB}{218,195,140}
+\definecolor{dimgold}{RGB}{150,135,88}
+\definecolor{silvergray}{RGB}{178,183,193}
+\definecolor{faintline}{RGB}{60,66,90}
+
+\pagestyle{empty}
+
+\begin{document}
+\noindent%
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+\pgfmathsetmacro{\PW}{12.6725*2.54}
+\pgfmathsetmacro{\PH}{9.25*2.54}
+\pgfmathsetmacro{\spW}{0.4225*2.54}
+\pgfmathsetmacro{\pgW}{6*2.54}
+\pgfmathsetmacro{\bl}{0.125*2.54}
+
+\fill[deepblue] (0,0) rectangle (\PW,\PH);
+
+\pgfmathsetmacro{\BCX}{\bl + \pgW/2}
+\pgfmathsetmacro{\SCX}{\bl + \pgW + \spW/2}
+\pgfmathsetmacro{\FCX}{\bl + \pgW + \spW + \pgW/2}
+\pgfmathsetmacro{\BL}{\bl + 1.2}
+\pgfmathsetmacro{\BR}{\bl + \pgW - 1.2}
+\pgfmathsetmacro{\FL}{\bl + \pgW + \spW + 1.2}
+\pgfmathsetmacro{\FR}{\bl + \pgW + \spW + \pgW - 1.2}
+
+% ==========================================================================
+% FRONT COVER
+% ==========================================================================
+\draw[gold, line width=0.4pt] (\FL,{0.90*\PH}) -- (\FR,{0.90*\PH});
+
+\node[text=gold, font=\fontsize{34}{40}\selectfont\bfseries, text width=13cm, align=center]
+  at (\FCX, {0.80*\PH}) {\textsc{Informational}\\[4pt]\textsc{Relativity}};
+
+\node[text=lightgold, font=\fontsize{15}{18}\selectfont\itshape]
+  at (\FCX, {0.70*\PH}) {Dark Geometry};
+\node[text=silvergray, font=\fontsize{10}{13}\selectfont\itshape]
+  at (\FCX, {0.665*\PH}) {Book One $\cdot$ The Conformal Mode and Information};
+
+\draw[gold, line width=0.3pt] ({\FCX-4},{0.62*\PH}) -- ({\FCX+4},{0.62*\PH});
+
+\node[text=lightgold, font=\fontsize{20}{24}\selectfont]
+  at (\FCX, {0.52*\PH})
+  {$\displaystyle I \;=\; \frac{S_{\text{ent}}}{S_{\text{BH}}} \;=\; \frac{1-3w}{10} \;=\; \frac{R}{30\,H^2}$};
+
+\node[text=silvergray, font=\fontsize{11}{14}\selectfont]
+  at (\FCX, {0.42*\PH})
+  {nine equations for the shape of spacetime $\;\cdot\;$ one for its size};
+
+\draw[gold, line width=0.3pt] ({\FCX-4},{0.35*\PH}) -- ({\FCX+4},{0.35*\PH});
+
+\node[text=dimgold, font=\fontsize{9}{12}\selectfont\itshape, text width=11.5cm, align=center]
+  at (\FCX, {0.27*\PH})
+  {The thermodynamics of horizons gives nine of Einstein's ten equations.\\[2pt]
+   The tenth is where the dark sector lives, and where information may act};
+
+\node[text=gold, font=\fontsize{16}{19}\selectfont\bfseries]
+  at (\FCX, {0.14*\PH}) {Hugo Hertault};
+
+\draw[gold, line width=0.4pt] (\FL,{0.07*\PH}) -- (\FR,{0.07*\PH});
+
+% ==========================================================================
+% SPINE
+% ==========================================================================
+\pgfmathsetmacro{\SL}{\bl + \pgW}
+\pgfmathsetmacro{\SR}{\bl + \pgW + \spW}
+
+\draw[gold, line width=0.4pt] ({\SL+0.12}, {0.05*\PH}) -- ({\SL+0.12}, {0.95*\PH});
+\draw[gold, line width=0.4pt] ({\SR-0.12}, {0.05*\PH}) -- ({\SR-0.12}, {0.95*\PH});
+
+\node[text=gold, font=\fontsize{10}{12}\selectfont\bfseries, rotate=90]
+  at (\SCX, {0.55*\PH}) {\textsc{Informational Relativity}};
+
+\node[text=lightgold, font=\fontsize{8}{10}\selectfont, rotate=90]
+  at (\SCX, {0.13*\PH}) {Hugo Hertault};
+
+\node[text=gold, font=\fontsize{8}{10}\selectfont\bfseries, rotate=90]
+  at (\SCX, {0.90*\PH}) {I};
+
+% ==========================================================================
+% BACK COVER
+% ==========================================================================
+\draw[gold, line width=0.4pt] (\BL, {0.90*\PH}) -- (\BR, {0.90*\PH});
+
+\node[text=gold, font=\fontsize{14}{17}\selectfont\bfseries, text width=11cm, align=center]
+  at (\BCX, {0.855*\PH}) {\textsc{Informational Relativity}};
+
+\node[text=dimgold, font=\fontsize{8}{10}\selectfont\itshape]
+  at (\BCX, {0.82*\PH}) {Book One of the Dark Geometry series};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.735*\PH}) {%
+Einstein's theory has ten equations. Nine of them govern the shape of
+spacetime: its light cones, its gravitational waves. The tenth governs its
+size. When gravity is derived from the entropy of horizons, the nine come
+out and the tenth does not. This book is about the tenth equation.
+};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.605*\PH}) {%
+Its variable is the conformal mode of the metric. Released by a constant,
+it gives a vacuum energy; released by a function, a cold and invisible
+dust; and each is conjugate to a time. Together they form
+\textcolor{lightgold}{\textbf{the dark clock}} of \emph{Book Zero}. Here the
+question is what fixes it. The proposal is a condition of equilibrium on the
+entanglement of causal diamonds, which yields a
+\textcolor{lightgold}{\textbf{trace law}}$^\dagger$ and a number, the
+saturation of the horizon, whose history the data on the expansion can test.
+};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.445*\PH}) {%
+The book follows the idea through the problem of time, the Schr\"odinger
+equation of the universe, Lorentz invariance, inflation, the origin of dark
+matter and the fate of singularities, and it reports what fails: a pointwise
+law between volume and entropy, a universal second law, the hope that a
+constrained conformal mode would tame quantum gravity. It does not predict
+the amount of dark matter or the cosmological constant. If dark energy is
+constant, the dark clock is the standard model under another name; if it
+varies, there is a law to test. Every new result is checked by open code.
+};
+
+\node[text=lightgold, font=\fontsize{9.5}{13}\selectfont]
+  at (\BCX, {0.305*\PH}) {$\displaystyle
+  I = \frac{1-3w}{10}\,,\quad
+  V = \tfrac14\big[10\,I\rho_{\rm tot} - \rho_b - \varepsilon\big]\,,\quad
+  \frac{\mathcal S}{\zeta} \simeq -\frac{3H_*}{H_{\rm inf}}$};
+
+\node[text=dimgold, font=\fontsize{8.5}{12}\selectfont\itshape, text width=12cm, align=center]
+  at (\BCX, {0.215*\PH}) {%
+``Nine equations for the shape of spacetime. One for its size.\\
+The darkness is in the one.''
+};
+
+% Separator (left half only: right half clear for the KDP barcode)
+\draw[faintline, line width=0.3pt] ({\BL+0.5},{0.10*\PH}) -- ({\BCX-1.5},{0.10*\PH});
+
+\node[text=dimgold, font=\fontsize{7.5}{9}\selectfont\itshape, anchor=west]
+  at ({\BL+0.5}, {0.07*\PH}) {Hugo Hertault --- Tahiti, French Polynesia --- 2026};
+
+\draw[gold, line width=0.4pt] (\BL, {0.04*\PH}) -- ({\BCX-1.5},{0.04*\PH});
+
+\end{tikzpicture}
+\end{document}

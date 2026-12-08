@@ -1,0 +1,235 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 15: Local Tests
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% =============================================================================
+
+\chapter{Local Tests}\label{ch:local}
+
+\begin{flushright}\itshape
+``A theory that changes nothing in the Solar System\\
+must say where it does change something.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The Solar System is where theories of gravity are tested to parts in a hundred
+thousand, and the laboratory is where dark matter is searched for directly. This
+chapter asks what the dark clock predicts in both. The answer for gravity is
+short: nothing new, exactly, and it is worth seeing why ``exactly'' is the right
+word. The answer for dark matter searches is a prediction that can fail.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The experimental bounds are quoted from the literature. That the clock without
+higher-derivative terms has the post-Newtonian limit of general relativity is a
+direct consequence of Chapter~\ref{ch:constraints}. The orders of magnitude are
+computed in \texttt{derivations/b1\_ch15\_local.py}. Nothing here is conjectural;
+the predictions are those of cold dark matter without non-gravitational
+interactions.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Why the post-Newtonian limit is that of general relativity}
+\label{sec:ppn}
+
+A modified theory of gravity usually changes the relation between matter and
+metric, and its deviations in the Solar System are then controlled by a small
+parameter that must be estimated. The dark clock does not work in this way.
+Its field equations are
+\begin{equation}
+  G_{\mu\nu} = 8\pi G\,\big(T_{\mu\nu} + \varepsilon\,u_\mu u_\nu - V g_{\mu\nu}\big),
+\end{equation}
+which are Einstein's equations with two additional sources. There is one metric,
+matter couples to it minimally, and Newton's constant is a constant.
+Consequently:
+\begin{itemize}
+\item the ten post-Newtonian parameters take their values of general relativity,
+  $\gamma = \beta = 1$ and all others zero, with no correction;
+\item the equivalence principle holds in its weak and strong forms;
+\item $G$ does not vary in time;
+\item gravitational waves travel at the speed of light
+  (Chapter~\ref{ch:lorentz}).
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Test} & \textbf{Measured} & \textbf{Clock} & \textbf{Reference} \\
+\midrule
+light delay, $\gamma-1$ & $(2.1\pm2.3)\times10^{-5}$ & 0 & Cassini~\cite{Bertotti2003} \\
+perihelion of Mercury, $\beta-1$ & $(-2.7\pm3.9)\times10^{-5}$ & 0 &
+  MESSENGER~\cite{Park2017} \\
+free fall of Ti and Pt, $\eta$ & $(-1.5\pm2.7)\times10^{-15}$ & 0 &
+  MICROSCOPE~\cite{Touboul2022} \\
+Nordtvedt effect, $\eta_N$ & $(-0.2\pm1.1)\times10^{-4}$ & 0 &
+  lunar laser ranging~\cite{HofmannMuller2018} \\
+$\dot G/G$ & $(7.1\pm7.6)\times10^{-14}~{\rm yr^{-1}}$ & 0 &
+  lunar laser ranging~\cite{HofmannMuller2018} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The zeros in the third column are not approximations. They cease to be zeros in
+the completions that add derivative couplings of $\varphi$, and this table, with
+that of Chapter~\ref{ch:lorentz}, is what those completions must pass.
+
+% -----------------------------------------------------------------------------
+\section{What the two sources do locally}\label{sec:sources-local}
+
+The clock is not invisible to gravity: its dust and its potential are sources.
+Their local effects can be computed, and they are small for a reason that has
+nothing to do with screening: there is very little of either in the Solar System.
+
+\subsection{The dust}
+
+The density of dark matter in the neighbourhood of the Sun is about
+$0.4~{\rm GeV\,cm^{-3}}$, that is, $7\times10^{-25}~{\rm g\,cm^{-3}}$. A uniform
+density $\rho$ adds to the attraction of the Sun a force proportional to the
+distance, and makes the perihelion of a planet regress by
+\begin{equation}
+  \Delta\omega = -\,\frac{4\pi^2\rho\,a^3\sqrt{1-e^2}}{M_\odot}
+  \quad\text{per orbit}.
+\end{equation}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Mercury & Earth & Saturn \\
+\midrule
+dark mass inside the orbit ($M_\odot$) & $3\times10^{-19}$ & $5\times10^{-18}$ &
+ $4\times10^{-15}$ \\
+perihelion shift (arcsec per century) & $-2\times10^{-10}$ & $-1\times10^{-9}$ &
+ $-3\times10^{-8}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+For comparison, the relativistic advance of the perihelion of Mercury is $43$
+arcseconds per century. The planetary ephemerides bound the density of dark
+matter at the orbit of Saturn by $1.1\times10^{-20}~{\rm g\,cm^{-3}}$, and the
+dark mass inside that orbit by
+$1.7\times10^{-10}M_\odot$~\cite{PitjevPitjeva2013}. The expected density is
+fifteen thousand times below the bound. The dust of the clock is, in the Solar
+System, beyond the reach of celestial mechanics by four orders of magnitude.
+
+\subsection{The potential}
+
+The potential acts locally as a cosmological constant. A constant $\Lambda$
+advances the perihelion by $\pi\Lambda c^2a^3\sqrt{1-e^2}/GM_\odot$ per orbit:
+$5\times10^{-13}$ arcseconds per century for Saturn. The bound from the
+planets is ten orders of magnitude above the cosmological
+value~\cite{SerenoJetzer2006}. If the potential varies in time, as the closure of
+Chapter~\ref{ch:secondlaw} allows, the variation is on the Hubble time and its
+local effects carry a further factor $(H_0r/c)^2\simeq10^{-30}$ at the orbit of
+the Earth. No conceivable local measurement of gravity distinguishes a
+potential of the clock from a cosmological constant. The distinction is
+cosmological, and it is the subject of Chapter~\ref{ch:secondlaw}.
+
+% -----------------------------------------------------------------------------
+\section{The trace law is silent locally}\label{sec:tracelaw-local}
+
+The trace law of Chapter~\ref{ch:tracelaw} relates the size $\ell$ of a diamond in
+equilibrium to the trace of the matter it contains,
+$I = 8\pi G\,\ell^2(-T)/30c^2$. One may ask what it requires of a ball of matter
+in the laboratory or in a star. For a uniform ball of mass $M$ and radius $R$
+the right-hand side is
+\begin{equation}
+  \frac{8\pi G\rho R^2}{30\,c^2} = \frac15\,\frac{GM}{Rc^2},
+\end{equation}
+one fifth of the compactness.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & 1 m of water & Earth & Sun & white dwarf & Galaxy (inside the Sun's orbit) \\
+\midrule
+$\tfrac15\,GM/Rc^2$ & $6\times10^{-25}$ & $1\times10^{-10}$ & $4\times10^{-7}$ &
+ $2\times10^{-5}$ & $1\times10^{-7}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+These numbers are to be compared with the cosmological value of the saturation,
+$I_0\simeq0.3$. No ball of ordinary matter comes near it. The equilibrium
+diamond for the density of the interior of the Sun would have a radius of several
+astronomical units, far larger than the Sun itself.
+
+\begin{keyresult}
+\textbf{Conformal equilibrium is a property of horizons, not of objects.} The
+trace law can be satisfied only by diamonds whose size is the curvature radius of
+their content. In the universe this is the Hubble scale. For every object much
+larger than its own gravitational radius, which is every object except a black
+hole, the law has no solution and imposes nothing. It does not modify
+local physics; it does not apply to it.
+\end{keyresult}
+
+\noindent
+This replaces the statement, which would be meaningless here, that local
+corrections are of second order in a small saturation. There are no local
+corrections. The principle of Chapter~\ref{ch:tracelaw} constrains one function of
+time, the potential of the clock on cosmological scales, and nothing else.
+
+% -----------------------------------------------------------------------------
+\section{The prediction that can fail}\label{sec:detection}
+
+If all of the dark matter is the dust of the clock, three statements follow, each
+of which an experiment could contradict.
+
+\paragraph{No direct detection.} The clock couples to matter through gravity
+only, and it has no particles (Section~\ref{sec:noquanta}). Experiments that look
+for the scattering of dark matter particles on nuclei or electrons, for their
+annihilation products, or for their production at colliders, must find nothing.
+The present limits are consistent with this: the cross-section of a particle of
+40~GeV on a nucleon is below $2.2\times10^{-48}~{\rm cm^2}$~\cite{LZ2025}. A
+confirmed detection of a dark matter particle by any non-gravitational means
+would refute the identification of the clock with the whole of dark matter. A
+null result, on the other hand, does not confirm it: it is equally the prediction
+of any dark matter that interacts weakly enough.
+
+\paragraph{Cold and collisionless on all scales where the clock is single
+valued.} The dust has no pressure and no self-interaction. Evidence for a
+self-interaction cross-section, or for a free-streaming or wave scale in the
+matter power spectrum, would require one of the completions discussed in
+\emph{Book Zero}, Chapters~6 and~7, and would have to be confronted with the
+constraints of Chapters~\ref{ch:lorentz} and~\ref{ch:quantum}.
+
+\paragraph{No rotation before shell crossing.} The velocity of the dust is a
+gradient, so its vorticity vanishes as long as the flow is single valued. After
+shell crossing several streams coexist and their average does rotate, as for any
+cold dark matter. This is a property of the theory but not a practical test: the
+vorticity of dark matter is not observable at present.
+
+\medskip
+\noindent
+The dark clock is therefore, locally, the most conservative hypothesis about dark
+matter that one can make. Its distinctive content is elsewhere: in the relation
+between the dust and the vacuum energy on cosmological scales
+(Part~II), and in what replaces the dust where it fails, at caustics and in the
+centres of haloes.
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch15-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & the clock has exactly the post-Newtonian limit of general
+relativity, constant $G$, and the equivalence principle; the local dust is four
+orders of magnitude below the sensitivity of ephemerides; a potential is locally
+indistinguishable from a cosmological constant.\\
+\textbf{Clarification} & the trace law has no local consequences: equilibrium
+diamonds exist only at the curvature radius.\\
+\textbf{Falsifiable} & no non-gravitational detection of dark matter, if the
+clock is all of it.\\
+\textbf{Constraint on the programme} & every completion with derivative couplings
+must pass the two tables of bounds of this Part.\\
+\bottomrule
+\end{tabular}}
+\end{center}

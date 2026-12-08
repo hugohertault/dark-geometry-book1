@@ -1,0 +1,325 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 3: Entropy, Area and Bounds
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: c = \hbar = k_B = 1 unless shown, G explicit, \ell_P^2 = \hbar G/c^3.
+% =============================================================================
+
+\chapter{Entropy, Area and Bounds}\label{ch:entropy}
+
+\begin{flushright}\itshape
+``The entropy of a black hole is not in the hole.\\
+It is on its skin.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The first two chapters dealt with geometry alone. This one deals with
+information alone. It collects, with their exact statements and their limits, the
+results that tie entropy to area: the entropy of black holes, the Bekenstein
+bound, the area law of entanglement, and the modern form of the bound as a
+statement about relative entropy. The chapter ends with a question that is easy to answer too quickly: \emph{which ratios of
+entropies are meaningful quantities?} The answer decides what an information
+principle for the conformal mode can and cannot be.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+This is a review. Every result is established and referenced. Nothing here is
+specific to the dark clock.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Three entropies and one inequality}\label{sec:entropies}
+
+\subsection{Von Neumann and entanglement entropy}
+
+A quantum state described by a density matrix $\rho$ has the von Neumann entropy
+\begin{equation}
+  S(\rho) = -\mathrm{Tr}\,\rho\ln\rho .
+\end{equation}
+It vanishes for a pure state and measures the information missing about the
+system. If a system in a pure state is divided into a region $B$ and its
+complement, the state of $B$ alone, $\rho_B = \mathrm{Tr}_{\bar B}\,\rho$, is in
+general mixed. Its entropy $S(\rho_B)$ is the \emph{entanglement entropy} of $B$:
+it measures the correlations across the boundary, not any ignorance about the
+whole.
+
+\subsection{The modular Hamiltonian}
+
+Any density matrix can be written as a thermal state of some operator,
+\begin{equation}
+  \sigma = \frac{e^{-K}}{\mathrm{Tr}\,e^{-K}},
+\end{equation}
+and $K$ is called the \emph{modular Hamiltonian} of $\sigma$. In general $K$ is not
+a local operator. Two cases are exceptions, and they carry most of what follows.
+For the vacuum of any relativistic quantum field theory restricted to the Rindler
+wedge $x>0$, $K$ is the generator of boosts~\cite{BisognanoWichmann1975,Unruh1976},
+\begin{equation}
+  K = 2\pi\int_{x>0} d^{D-1}x\;x\,T_{00} .
+  \label{eq:K-rindler}
+\end{equation}
+For the vacuum of a conformal field theory restricted to a ball of radius $\ell$,
+$K = 2\pi\int_B \frac{\ell^2-r^2}{2\ell}\,T_{00}$~\cite{HislopLongo1982,CHM2011}. The
+first is the statement that an accelerated observer sees the vacuum as a thermal
+bath.
+
+\subsection{Relative entropy}
+
+The \emph{relative entropy} of a state $\rho$ with respect to a state $\sigma$,
+\begin{equation}
+  S(\rho\|\sigma) = \mathrm{Tr}\,\rho\ln\rho - \mathrm{Tr}\,\rho\ln\sigma ,
+\end{equation}
+measures how well the two can be distinguished. It is never negative, it vanishes
+only for $\rho = \sigma$, and it cannot increase when part of the system is
+discarded. With $\sigma = e^{-K}/\mathrm{Tr}\,e^{-K}$ a line of algebra gives
+\begin{equation}
+  S(\rho\|\sigma) = \Delta\langle K\rangle - \Delta S \;\ge\; 0,
+  \label{eq:relent}
+\end{equation}
+where $\Delta\langle K\rangle = \mathrm{Tr}(K\rho) - \mathrm{Tr}(K\sigma)$ and
+$\Delta S = S(\rho) - S(\sigma)$. Unlike the entanglement entropy of a region in
+field theory, the relative entropy is finite and independent of the cutoff. Two
+consequences follow.
+\begin{itemize}
+\item \textbf{An inequality:} $\Delta S\le\Delta\langle K\rangle$ for any state.
+\item \textbf{A first law:} since the relative entropy is non-negative and vanishes
+  at $\rho=\sigma$, it is quadratic for small perturbations, and to first order
+  $\delta S = \delta\langle K\rangle$~\cite{Blanco2013}. This is the \emph{first law
+  of entanglement}.
+\end{itemize}
+Both will be used repeatedly in this book.
+
+% -----------------------------------------------------------------------------
+\section{The entropy of black holes}\label{sec:BH}
+
+\subsection{Bekenstein and Hawking}
+
+Bekenstein argued that a black hole must carry an entropy proportional to the
+area of its horizon, since otherwise the entropy of matter thrown into it would
+disappear from the universe~\cite{Bekenstein1973}. Hawking's discovery that black
+holes radiate at the temperature $T = \kappa_{\rm s}/2\pi$, with $\kappa_{\rm s}$ the
+surface gravity, fixed the coefficient~\cite{Hawking1975}:
+\begin{equation}
+  S_{\rm BH} = \frac{A}{4G} = \frac{A}{4\ell_P^2}.
+  \label{eq:SBH}
+\end{equation}
+For a Schwarzschild black hole, $S_{\rm BH} = 4\pi GM^2$. The same formula holds
+for the cosmological horizon of de Sitter space~\cite{GibbonsHawking1977}, and
+follows in any diffeomorphism-invariant theory from the Noether charge of the
+horizon~\cite{Wald1993}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Object} & \textbf{$S_{\rm BH}$} \\
+\midrule
+black hole of one solar mass & $1.0\times10^{77}$ \\
+Sgr~A$^*$ ($4.3\times10^6\,M_\odot$) & $1.9\times10^{90}$ \\
+M87$^*$ ($6.5\times10^9\,M_\odot$) & $4.4\times10^{96}$ \\
+cosmological horizon today & $\simeq 2.6\times10^{122}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For comparison the thermodynamic entropy of the Sun is of order $10^{58}$:
+collapsing a star to a black hole multiplies its entropy by about $10^{19}$.
+
+\subsection{The generalised second law}
+
+The sum of the entropy of matter outside black holes and of the
+Bekenstein--Hawking entropy of all horizons never decreases~\cite{Bekenstein1974}:
+\begin{equation}
+  \delta\Big(S_{\rm out} + \frac{A}{4G}\Big)\ge 0 .
+\end{equation}
+For quantum fields on a black-hole background this has been proved, with $S_{\rm
+out}$ the von Neumann entropy of the exterior, and the proof rests on the
+monotonicity of relative entropy~\cite{Wall2012}.
+
+% -----------------------------------------------------------------------------
+\section{The Bekenstein bound}\label{sec:bekenstein}
+
+\subsection{Statement}
+
+Lowering a body of energy $E$ and radius $R$ into a large black hole and requiring
+the generalised second law led Bekenstein to propose~\cite{Bekenstein1981}
+\begin{equation}
+  S \le S_{\rm Bek} \equiv \frac{2\pi E R}{\hbar c}.
+  \label{eq:bek}
+\end{equation}
+The bound does not contain $G$. For a person ($70$~kg, $R = 1$~m) it gives
+$1.25\times10^{45}$, about $1.8\times10^{45}$ bits. Ordinary matter is very far
+from it.
+
+\subsection{Two exact saturations}
+
+\paragraph{Black holes.} For a Schwarzschild black hole, $E = M$ and $R = 2GM$:
+\begin{equation}
+  S_{\rm Bek} = 2\pi M\,(2GM) = 4\pi GM^2 = \frac{A}{4G}.
+\end{equation}
+A black hole saturates the bound exactly. This is an identity, and it should be
+read in the right direction: it does not derive the coefficient $1/4$, which comes
+from Hawking's temperature. It shows that the two formulas are consistent.
+
+\paragraph{The Hubble sphere.} In a spatially flat universe the mass inside the
+Hubble radius $R_H = 1/H$ is $M = \tfrac{4\pi}{3}R_H^3\,\rho_{\rm crit}$ with
+$\rho_{\rm crit} = 3H^2/8\pi G$, hence
+\begin{equation}
+  2GM = R_H .
+\end{equation}
+The Hubble radius of a flat universe is the Schwarzschild radius of its content,
+at all times, and therefore $S_{\rm Bek}(\text{Hubble sphere}) = \pi R_H^2/G$:
+the Bekenstein bound of the Hubble sphere equals the Bekenstein--Hawking entropy
+of a horizon of the same radius. Today this number is $2.3\times10^{122}$. This is
+a consequence of Friedmann's equation and of flatness, not a coincidence and not
+a new law.
+
+\subsection{What is wrong with the original form}
+
+As a statement about total entropy, \eqref{eq:bek} has well-known difficulties.
+\begin{itemize}
+\item \textbf{Species.} With enough independent species of particles a system of
+  given $E$ and $R$ can have arbitrarily large entropy.
+\item \textbf{Definitions.} $E$ and $R$ are not sharply defined for a quantum
+  state, and the entropy of a region is divergent in field theory.
+\item \textbf{The derivation.} The original argument neglects the buoyancy of the
+  body in the thermal atmosphere of the black hole, which by itself protects the
+  second law~\cite{UnruhWald1982}.
+\end{itemize}
+These difficulties are resolved by the formulation of
+Section~\ref{sec:casini}.
+
+% -----------------------------------------------------------------------------
+\section{The area law of entanglement}\label{sec:arealaw}
+
+In the vacuum of a quantum field theory, the entanglement entropy of a region is
+dominated by the correlations of short-wavelength modes across its boundary. With
+an ultraviolet cutoff $\epsilon$~\cite{Bombelli1986,Srednicki1993},
+\begin{equation}
+  S_{\rm ent} = \eta\,\frac{A}{\epsilon^{D-2}} + \dots
+  \label{eq:arealaw}
+\end{equation}
+Three properties of this formula matter for what follows.
+\begin{enumerate}
+\item \textbf{It is proportional to area,} like the entropy of a black hole.
+\item \textbf{It diverges} as $\epsilon\to0$, and the coefficient $\eta$ depends on
+  the regulator and on the number and type of fields. Only subleading terms, such
+  as the logarithm of Chapter~\ref{ch:trace}, are universal.
+\item \textbf{It is present in the vacuum,} which has zero energy.
+\end{enumerate}
+
+\noindent
+The divergence is not independent of gravity. The same loops of matter fields that
+produce the area term renormalise Newton's constant, and the two effects match: the
+divergence of the entanglement entropy across a horizon is absorbed in the
+renormalised $1/4G$~\cite{SusskindUglum1994,Jacobson1994}. If gravity is entirely
+induced by matter loops~\cite{Sakharov1967}, the whole of the Bekenstein--Hawking
+entropy is entanglement entropy. It is convenient to measure this by a
+dimensionless number,
+\begin{equation}
+  I \equiv \frac{S_{\rm ent}}{S_{\rm BH}}
+  = \frac{4G\,\eta}{\epsilon^{D-2}},
+  \label{eq:I-def}
+\end{equation}
+the fraction of the horizon entropy that is entanglement of the fields below the
+cutoff. $I = 1$ is induced gravity. Numerator and denominator have the same
+conformal weight $D-2$ (Chapter~\ref{ch:trace}), so $I$ does not depend on the size
+of the region: it is a property of the theory and of its state, not of a place.
+
+\begin{keyresult}
+\textbf{What cannot be done with the area law.} Setting $\epsilon = \ell_P$ in
+\eqref{eq:arealaw} and matching to $A/4\ell_P^2$ does not derive the
+Bekenstein--Hawking formula: the coefficient $\eta$ is not universal, so the
+match is an assumption ($I=1$), not a result.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{The bound as positivity of relative entropy}\label{sec:casini}
+
+Casini showed that the Bekenstein bound has a precise and provable form in flat
+space~\cite{Casini2008}. Take for $\sigma$ the vacuum restricted to the Rindler
+wedge, and for $\rho$ any other state restricted to the same wedge. The
+inequality~\eqref{eq:relent} with the modular Hamiltonian~\eqref{eq:K-rindler} reads
+\begin{equation}
+  \Delta S \;\le\; 2\pi\int_{x>0}d^{D-1}x\;x\,\langle T_{00}\rangle .
+  \label{eq:casini}
+\end{equation}
+For a body of energy $E$ that lies within a distance $R$ of the edge, the
+right-hand side is at most $2\pi ER$. This is Bekenstein's bound, with three
+essential differences.
+\begin{enumerate}
+\item \textbf{It bounds a difference.} $\Delta S$ is the entropy of the state
+  minus the entropy of the vacuum in the same region. The divergent area term
+  cancels.
+\item \textbf{It is a theorem,} valid for any number of species: adding species
+  changes the vacuum entropy as well.
+\item \textbf{It is not a constraint on matter.} It follows from quantum mechanics
+  and relativity alone, and imposes nothing new.
+\end{enumerate}
+
+\begin{keyresult}
+\textbf{The Bekenstein bound is a statement about departures from the vacuum.}
+The entanglement entropy of the vacuum itself, which is the area law, is not
+bounded by $2\pi ER$: the vacuum has $E = 0$ and $S_{\rm ent}\neq0$.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Holographic bounds}\label{sec:holo}
+
+Gravity adds a bound that field theory does not have. Because a black hole is the
+most entropic object of a given size, the entropy inside a surface of area $A$
+should not exceed $A/4G$~\cite{tHooft1993,Susskind1995}. The covariant form of this
+statement, valid in cosmology, bounds the entropy crossing a light-sheet of a
+surface by a quarter of its area~\cite{Bousso1999}; a version with vacuum-subtracted
+entropy has been proved for quantum fields~\cite{BCFM2014}. In holographic
+theories the entanglement entropy of a boundary region is itself an area in the
+bulk~\cite{RT2006}, and the connectivity of space reflects
+entanglement~\cite{VanRaamsdonk2010}.
+
+\paragraph{How full is the universe?} The entropy of everything inside the
+observable universe is about $3\times10^{104}$, dominated by supermassive black
+holes; the entropy of the cosmic event horizon is
+$2.6\times10^{122}$~\cite{EganLineweaver2010}. The content of the universe uses
+about $10^{-18}$ of the entropy its horizon allows.
+
+% -----------------------------------------------------------------------------
+\section{Which ratios mean something}\label{sec:ratios}
+
+We now have four entropies. They do not have the same status, and a ratio of two
+of them is a meaningful quantity only if both are well defined and behave in the
+same way under a change of scale.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Finite?} & \textbf{Universal?} & \textbf{Weight} \\
+\midrule
+$S_{\rm BH} = A/4G$ & yes & yes & $D-2$ \\
+$S_{\rm ent}$ of the vacuum, eq.~\eqref{eq:arealaw} & no (cutoff) & no & $D-2$ \\
+$\Delta S$, relative to the vacuum & yes & yes & state dependent \\
+$S_{\rm Bek} = 2\pi ER$, or $\Delta\langle K\rangle$ & yes & yes & $1-(D-1)w$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Three ratios can be formed.
+\begin{itemize}
+\item $\Delta S/\Delta\langle K\rangle\le1$. Finite and meaningful: it is the
+  content of Casini's theorem. It is a property of a state in a region.
+\item $I = S_{\rm ent}/S_{\rm BH}$. Meaningful once a physical cutoff is assumed,
+  and scale invariant. It is a single number, equal to one for induced gravity.
+\item $S_{\rm ent}/S_{\rm Bek}$, the total entanglement entropy divided by the
+  Bekenstein bound. Not meaningful: the numerator is the vacuum entropy, which the
+  bound does not concern; it is infinite without a cutoff; and the two have
+  different weights. For the vacuum itself the ratio is $S_{\rm ent}/0$.
+\end{itemize}
+
+\noindent
+The most direct way of tying the conformal mode to information is built on the
+third ratio. The next chapter examines it plainly, and shows what replaces it: a
+relation that uses the first two.

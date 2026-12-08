@@ -1,0 +1,65 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Appendix B: Checks and reproducibility
+% =============================================================================
+
+\chapter{Checks and Reproducibility}\label{app:checks}
+
+\noindent
+Every result of the book that is new, and several that are not, has been checked
+by computer algebra (\textsc{SymPy}) or numerically (\textsc{NumPy},
+\textsc{SciPy}). The scripts accompany the book. Each prints the quantities quoted
+in the corresponding chapter.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}
+\toprule
+\textbf{Chapter} & \textbf{Script} & \textbf{What it checks} \\
+\midrule
+\ref{ch:trace} & \texttt{b1\_conformal\_kinetic.py}\newline \texttt{b1\_weights.py} &
+ sign and coefficient of the kinetic term of $\sigma$; conformal weights \\
+\ref{ch:constraints} & \texttt{b1\_ch2\_dirac.py} & counting of degrees of
+ freedom; Hamiltonian of the clock \\
+\ref{ch:entropy} & \texttt{b1\_ch3\_numbers.py} & entropies of the universe;
+ bounds \\
+\ref{ch:pointwise} & \texttt{b1\_ch4\_checks.py} & the five failures; the
+ relation $\sqrt{-g} = m/\varepsilon$ \\
+\ref{ch:thermo} & \texttt{b1\_ch5\_checks.py} & area deficit of a ball; first
+ law of diamonds; Smarr relation \\
+\ref{ch:tracelaw} & \texttt{b1\_ch6\_desitter.py}\newline \texttt{b1\_ch6\_friedmann.py}
+ & maximal-slice closed form in de Sitter space; exactness of the trace law on
+ clock slices \\
+\ref{ch:secondlaw} & \texttt{b1\_ch7\_secondlaw.py}\newline \texttt{b1\_ch7\_iclock.py} &
+ kinematic identities; mass thresholds; the test of both forms of the second
+ law on the data \\
+\ref{ch:horizons} & \texttt{b1\_ch8\_horizons.py} & horizon thermodynamics;
+ Painlev\'e--Gullstrand clock \\
+\ref{ch:schrodinger} & \texttt{b1\_ch10\_quantum.py} & reduction to a particle on
+ a half-line; the exact parabola and its bound \\
+\ref{ch:lorentz} & \texttt{b1\_ch11\_lorentz.py} & clock configurations in flat
+ spacetime; perturbed constraint \\
+\ref{ch:quantum} & \texttt{b1\_ch12\_quanta.py} & quadratic Hamiltonian of the
+ clock \\
+\ref{ch:inflation} & \texttt{b1\_ch13\_inflation.py}\newline \texttt{b1\_reinforce\_dust.py}\newline \texttt{b1\_scalaron\_dust.py} & $R^2$
+ inflation; isocurvature of the dust; derivative of $I_{\rm clock}$;
+ conservation with the $R^2$ term \\
+\ref{ch:bounce} & \texttt{b1\_ch14\_bounce.py}\newline \texttt{b1\_pbh\_remnants.py}\newline \texttt{b1\_pbh\_fraction.py} & limiting-curvature bounce; relics; fraction of
+ black holes under two criteria \\
+\ref{ch:local} & \texttt{b1\_ch15\_local.py} & local effects of the dust and of
+ the potential \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The analysis of the data in Chapter~\ref{ch:secondlaw} uses the likelihood and
+the sampler of the public code that accompanies~\cite{Hertault2026b},
+\url{https://github.com/hugohertault/dark-clock-closure}, which
+\texttt{b1\_ch7\_iclock.py} imports. The chain used in the book is stored with
+the scripts (\texttt{b1\_ch7\_chain.npz}).
+
+A negative check is also recorded. The script \texttt{b1\_neutrino\_check.py}
+tests whether the neutrino mass scale can account for the abundance of the dust,
+and finds that it cannot.

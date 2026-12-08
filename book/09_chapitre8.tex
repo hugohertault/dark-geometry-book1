@@ -1,0 +1,235 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 8: Horizons
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit.
+% =============================================================================
+
+\chapter{Horizons}\label{ch:horizons}
+
+\begin{flushright}\itshape
+``A horizon is not a place.\\
+It is a relation between an observer and the rest.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Horizons are where the entropy of geometry is known exactly, and this part of the
+book would be incomplete without asking what the dark clock does there. This
+chapter treats the two horizons of our universe, the cosmological one and those of
+black holes. It shows that the thermodynamics of the cosmological horizon gives
+the Friedmann equations with the same gap as in Chapter~\ref{ch:thermo}; that the
+clock passes through horizons without noticing them; and that the trace law of
+Chapter~\ref{ch:tracelaw} is silent about black holes. It also says what this
+book does \emph{not} claim about the information problem.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+Sections~\ref{sec:dShorizon}, \ref{sec:caikim} and~\ref{sec:evaporation} review
+published results. Sections~\ref{sec:clock-horizon} and~\ref{sec:trace-horizon}
+apply them to the clock; the steps are elementary and checked.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{The cosmological horizon}\label{sec:dShorizon}
+
+An observer in de Sitter space of radius $L = 1/H$ is surrounded by a horizon of
+area $4\pi L^2$. Gibbons and Hawking showed that it has a temperature and an
+entropy~\cite{GibbonsHawking1977},
+\begin{equation}
+  T_{\rm dS} = \frac{1}{2\pi L},\qquad S_{\rm dS} = \frac{\pi L^2}{G} = \frac{3\pi}{G\Lambda}.
+\end{equation}
+For the observed cosmological constant $S_{\rm dS}\simeq3\times10^{122}$. Three
+features distinguish this horizon from that of a black hole.
+\begin{itemize}
+\item \textbf{It depends on the observer.} Each observer has her own horizon. The
+  entropy is not a property of a region of space but of a causal patch.
+\item \textbf{Adding matter reduces it.} A mass $M$ at the centre of the patch
+  shrinks the horizon: $\delta S_{\rm dS} = -2\pi L\,M$ to first order. Empty de
+  Sitter space is the state of \emph{maximal} entropy. This is the negative
+  temperature of the first law of causal
+  diamonds~\eqref{eq:diamond-first-law}.
+\item \textbf{Its microscopic meaning is unknown.} It has been conjectured that
+  $e^{S_{\rm dS}}$ is the dimension of the Hilbert space of the
+  patch$^\dag$~\cite{Banks2000}. There is no derivation.
+\end{itemize}
+
+\begin{tcolorbox}[colback=yellow!4,colframe=orange!60!black,boxrule=0.6pt,
+  title={\bfseries Box$^\ast$ --- A number}]
+The entropy of the Hubble sphere today, $\pi/(GH_0^2)$, is $2.3\times10^{122}$ for
+$H_0 = 67.4$ and $1.9\times10^{122}$ for $H_0 = 73$ km\,s$^{-1}$\,Mpc$^{-1}$. The
+integer expression $\tfrac32\cdot3^{256} = 2.09\times10^{122}$ falls in this
+range$^\ast$, and would match exactly for $H_0\simeq70$. Since the entropy varies
+as $H_0^{-2}$, and $H_0$ is not known to better than several per cent, any
+expression within twenty per cent of $2\times10^{122}$ would do as well. No
+derivation of this number is known, and nothing in this book depends on it.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Friedmann's equations from the horizon}\label{sec:caikim}
+
+The argument of Chapter~\ref{ch:thermo} can be applied directly to cosmology. In a
+flat Friedmann universe the apparent horizon is the Hubble sphere, $r_A = 1/H$.
+Assign to it the entropy $S = \pi r_A^2/G$ and the temperature $T = 1/2\pi r_A$, and
+require the Clausius relation for the energy that crosses it~\cite{CaiKim2005}:
+\begin{equation}
+  4\pi r_A^3\,H\,(\rho+p)\,dt = T\,dS = \frac{\dot r_A}{G}\,dt
+  \quad\Longrightarrow\quad
+  \dot H = -4\pi G\,(\rho+p).
+  \label{eq:caikim}
+\end{equation}
+This is the second Friedmann equation. Only $\rho+p$ appears: vacuum energy
+crosses the horizon without heat, as in Section~\ref{sec:jacobson95}. To obtain
+the first Friedmann equation one uses the conservation of matter,
+$\dot\rho = -3H(\rho+p)$:
+\begin{equation}
+  \frac{d}{dt}\Big(H^2 - \frac{8\pi G}{3}\rho\Big) = 0
+  \quad\Longrightarrow\quad
+  H^2 = \frac{8\pi G}{3}\rho + \frac{\Lambda}{3},
+\end{equation}
+with $\Lambda$ a constant of integration.
+
+For the dark clock the dust is not conserved alone:
+$\dot\varepsilon + 3H\varepsilon = -\dot V$. The same integration then gives
+$H^2 = \tfrac{8\pi G}{3}(\rho_b + \varepsilon + V)$ up to a constant: the potential
+appears as the part of the ``constant'' that varies, as
+in~\eqref{eq:lambda-x}. The thermodynamics of the Hubble horizon determines how
+the expansion responds to the dust. It does not determine the potential.
+
+% -----------------------------------------------------------------------------
+\section{The clock near a horizon}\label{sec:clock-horizon}
+
+\subsection{Black holes}
+
+The clock field must satisfy $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi =
+-1$. In the Schwarzschild geometry there is a classical solution: the
+Painlev\'e--Gullstrand time~\cite{MartelPoisson2001}. In these coordinates
+\begin{equation}
+  ds^2 = -dT^2 + \Big(dr + \sqrt{\frac{2GM}{r}}\,dT\Big)^2 + r^2d\Omega^2 ,
+  \label{eq:PG}
+\end{equation}
+the lapse is one, so $g^{TT} = -1$ and $\varphi = T$ is a clock field. Its flow lines
+are the geodesics of observers who fall from rest at infinity, with velocity
+$-\sqrt{2GM/r}$. With vanishing dust density this is an exact solution of the
+dark-clock equations.
+
+\begin{keyresult}
+\textbf{The clock of a black hole is the Painlev\'e--Gullstrand time.} Its slices
+are flat, they cross the horizon smoothly, and they end only at the singularity.
+The clock gauge of Chapter~\ref{ch:constraints} is regular at the horizon: for the
+clock, nothing happens there.
+\end{keyresult}
+
+\noindent
+The clock foliation fails at $r = 0$, where the flow lines converge. This is the
+caustic of Chapter~\ref{ch:constraints} in its most extreme form, and it is the
+starting point of the proposals to resolve the singularity by limiting the
+curvature~\cite{CM2017bh}, to which we return in Part~IV.
+
+\subsection{De Sitter space}
+
+The same construction with $\sqrt{2GM/r}$ replaced by $-r/L$ gives de Sitter
+space,
+\begin{equation}
+  ds^2 = -dT^2 + \Big(dr - \frac{r}{L}\,dT\Big)^2 + r^2d\Omega^2 ,
+\end{equation}
+which is the expanding flat slicing written with the proper radius: the clock
+observers recede with velocity $Hr$, and cross the cosmological horizon at
+$r = L$. The slices of the clock are again flat and regular at the horizon. This
+is the slicing on which the modular energy was evaluated in
+Section~\ref{sec:dS}; the static slicing, which ends at the horizon, is the
+alternative.
+
+\subsection{Both at once}
+
+For a black hole in an expanding universe the dust must fall near the hole and
+recede far from it. No stationary clock does both: in
+Schwarzschild--de Sitter space the stationary solutions of the form~\eqref{eq:PG}
+have a flow velocity $\pm\sqrt{2GM/r + r^2/L^2}$ that never vanishes, so the flow
+is inward everywhere or outward everywhere. The physical clock is time dependent,
+with a turnaround radius that separates the collapsing region from the expanding
+one. This is the cosmological structure formation of \emph{Book Zero} seen from
+the point of view of the clock.
+
+\subsection{Entropy}
+
+The gravitational part of the dark-clock action is the Einstein--Hilbert term,
+and the constraint term contains no curvature. Wald's
+formula~\cite{Wald1993} then gives the same entropy as in general relativity,
+\begin{equation}
+  S = \frac{A}{4G},
+\end{equation}
+for any horizon of the theory.
+
+% -----------------------------------------------------------------------------
+\section{What the trace law says at a horizon}\label{sec:trace-horizon}
+
+\paragraph{Black holes: nothing.} Outside a black hole in vacuum the stress tensor
+vanishes, and so does its trace. The trace law~\eqref{eq:tracelaw-flat} then gives
+no equilibrium condition for diamonds near the horizon. The principle of
+Chapter~\ref{ch:tracelaw} is a statement about the cosmological trace. It has
+nothing to say about black-hole horizons, and this book makes no claim that it
+does.
+
+\paragraph{The cosmological horizon.} Here the law applies, and
+Chapter~\ref{ch:tracelaw} gave two versions. On the slices of the clock, the
+diamond that fills the horizon is in equilibrium for $I = 2/5$. On the static
+slice, the modular energy of the vacuum equals the Gibbons--Hawking
+entropy$^\ast$, $\langle K\rangle = \pi L^2/G$, and the equilibrium diamond lies
+strictly inside the horizon. On the slices of the clock, de Sitter space is the
+endpoint of the history of $I$, in agreement with its being the state of maximal
+entropy.
+
+% -----------------------------------------------------------------------------
+\section{Evaporation and information}\label{sec:evaporation}
+
+A black hole radiates, loses mass, and its Bekenstein--Hawking entropy
+decreases. If the evaporation is unitary, the entanglement entropy of the
+radiation must first rise and then fall, following the Page
+curve~\cite{Page1993}; for a Schwarzschild black hole the turnover occurs when the
+horizon entropy has halved, at
+\begin{equation}
+  t_{\rm Page} = \big(1 - 2^{-3/2}\big)\,t_{\rm evap}\simeq0.646\,t_{\rm evap}.
+\end{equation}
+Hawking's original calculation gives instead an entropy that rises for ever: this
+is the information problem. Since 2019, semiclassical computations that include
+new saddles of the gravitational path integral reproduce the Page
+curve~\cite{Penington2019,AEMM2019}. They do not yet say how the information is
+encoded in the radiation.
+
+\begin{keyresult}
+\textbf{What this book does not claim.} The dark clock is a theory of the trace
+sector at cosmological scales. It does not resolve the information problem, and
+the notions of an ``informational engine'' or of a Carnot efficiency defined from
+ratios of entropies have no basis in it. What it adds to the physics of black
+holes is modest: a regular time through the horizon, the same entropy as in
+general relativity, and a caustic at the centre that calls for a completion.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Summary of Part II}\label{sec:part2-summary}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+\toprule
+\textbf{Chapter 5} & Thermodynamics of horizons gives the trace-free equations.
+The trace, $\Lambda$, is left free; for the clock it is the potential.\\
+\textbf{Chapter 6} & A principle$^\dag$ for the dilation gives a law for the trace.
+On the slices of the clock it is exact, and gives
+$I = (1-3w_{\rm tot})/10$ for the Hubble diamond.\\
+\textbf{Chapter 7} & The clock is closed by $I(t)$. A second law$^\dag$ for $I$ is
+compatible with the data at $z<3$ and predicts the end of thawing; it cannot hold
+at all epochs, but its restriction to the share of the clock can.\\
+\textbf{Chapter 8} & The Hubble horizon gives Friedmann's equations with the same
+gap. The clock crosses horizons smoothly. The trace law is silent about black
+holes.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Part~II started from entropy and arrived at the clock. Part~III starts from the
+clock and asks what it means for time itself.

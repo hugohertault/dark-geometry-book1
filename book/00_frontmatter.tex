@@ -1,0 +1,285 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Front matter: Author's Note, reading conventions, Opening Essay with the
+% =============================================================================
+
+\chapter*{Author's Note}
+\addcontentsline{toc}{chapter}{Author's Note}
+\markboth{Author's Note}{Author's Note}
+
+\noindent
+\emph{Book Zero} of this series argued that the dark sector of the universe can
+be described by one degree of freedom of the metric, its conformal mode, made
+into a clock. That book was about what the clock does: how it behaves as dark
+matter and as dark energy, and what the data say. This one is about what the
+clock means. It asks why the conformal mode, of all the variables of geometry,
+should be the one that is free, and it looks for the answer where geometry and
+information meet: in the entropy of horizons.
+
+\medskip
+\noindent
+The title, \emph{Informational Relativity}, is a statement of intent and not of
+achievement. I do not show that spacetime is made of information, and I say so
+in the text. What I do show is narrower, and I think more useful. The
+thermodynamic derivations of gravity, which are among the deepest results of the
+last thirty years, determine nine of Einstein's ten equations and leave the
+tenth open. The tenth is the equation of the conformal mode. This book proposes
+that it is fixed by a condition of equilibrium on the entanglement of causal
+diamonds, follows that proposal as far as it goes, and confronts it with the
+data.
+
+\medskip
+\noindent
+Most of what the reader will find here was known. Mimetic gravity belongs to
+Chamseddine and Mukhanov, dust time to Brown, Kucha\v{r}, Husain and Paw{\l}owski,
+the thermodynamics of spacetime and entanglement equilibrium to Jacobson,
+unimodular gravity to a long line beginning with Einstein. I have tried to say,
+chapter by chapter, what is theirs and what is mine, and to mark every
+conjecture as one. The part that is mine is small: an organisation of the dark
+sector by the ways in which the conformal mode can be released, one conjecture
+about the trace, a few calculations that test it, and a number of elementary
+remarks.
+
+\medskip
+\noindent
+The book also records several failures, and they are not in an appendix. A
+pointwise law equating the volume element to a ratio of entropies does not hold.
+A second law for the saturation of the horizon fails in the early universe and
+survives only in a restricted form. Constraining the conformal mode does not make
+quantum gravity finite. A bounce built on the clock is unstable. The abundance
+of dark matter and the value of the cosmological constant are not explained. I
+would rather the reader learn these from me than discover them.
+
+\vspace{1.5em}
+\begin{flushright}
+\itshape Hugo Hertault\\
+Papeete, Tahiti, 2026
+\end{flushright}
+
+\cleardoublepage
+
+% ---------- READING CONVENTIONS ----------
+\chapter*{How to Read the Claims in This Book}
+\addcontentsline{toc}{chapter}{How to Read the Claims in This Book}
+\markboth{Reading Conventions}{Reading Conventions}
+
+\noindent
+The conventions are those of \emph{Book Zero}. Every statement of substance
+carries, explicitly or by default, one of three statuses.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}cp{0.78\textwidth}@{}}
+\toprule
+\textbf{Mark} & \textbf{Meaning}\\
+\midrule
+(none) & \textbf{Established.} Derived in the text from stated assumptions, or
+quoted from the literature with its reference.\\
+$^{\dag}$ & \textbf{Conjecture.} Physically motivated and consistent with what
+is known, but not derived. Nothing established in this book depends on it.\\
+$^{\ast}$ & \textbf{Numerical coincidence.} An agreement that no equation in
+this book forces. It carries no evidential weight.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Each chapter opens with a box, \emph{Status of this chapter}, which says what in
+it is published, what is new, and what is conjectural, and closes with a table
+that sorts its statements in the same way. A reader who wishes to know only what
+the book claims can read the boxes and the tables.
+
+\medskip
+\noindent
+Results that are new are checked by computer algebra or numerically. The scripts
+are listed in Appendix~\ref{app:checks}, chapter by chapter.
+
+\medskip
+\noindent
+Units are $c = \hbar = k_B = 1$ unless a formula displays them. The signature is
+$(-,+,+,+)$. The dimension of spacetime is $D$, and $D = 4$ where numbers are
+given. The reduced Planck mass is $M_P = (8\pi G)^{-1/2}$.
+
+\cleardoublepage
+
+% ---------- OPENING ESSAY ----------
+\chapter*{Opening Essay: The Tenth Equation}
+\addcontentsline{toc}{chapter}{Opening Essay: The Tenth Equation}
+\markboth{Opening Essay}{Opening Essay}
+
+\begin{flushright}\itshape
+``Nine equations for the shape of spacetime.\\
+One for its size. The darkness is in the one.''
+\end{flushright}
+
+\bigskip
+
+\section*{The observation}
+
+Write the metric of spacetime as a volume times a shape,
+$g_{\mu\nu} = e^{2\sigma}\hat g_{\mu\nu}$, with the shape $\hat g$ of unit
+determinant. The shape has nine components, and it carries everything that
+propagates: light cones, gravitational waves, the two polarisations of the
+graviton. The volume has one, the conformal mode $\sigma$.
+
+Einstein's ten equations split in the same way. Nine, the trace-free ones, are the
+equations of the shape. One, the trace, is the equation of the volume. And the
+trace equation is peculiar. In the action, the conformal mode has a kinetic term
+of the wrong sign. In the canonical theory it is not a degree of freedom: it is
+fixed by a constraint. In the thermodynamic derivations of gravity it is not
+obtained at all: the Clausius relation applied to horizons gives the nine
+trace-free equations and leaves the tenth to an integration constant.
+
+That constant is the cosmological constant. If the tenth equation is relaxed not
+by a constant but by a function, the function is a density of pressureless dust.
+The two things that general relativity leaves undetermined when its tenth
+equation is released are a vacuum energy and a cold, dark, collisionless matter.
+
+This is the starting point of the book. It is not a discovery: each piece is in
+the literature. The book takes the coincidence seriously and asks what it would
+take for it to be more than one.
+
+\section*{Three releases}
+
+There are three ways of freeing the conformal mode, and nature may have used all
+of them.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Release} & \textbf{What becomes free} & \textbf{Conjugate time} &
+\textbf{Role} \\
+\midrule
+global & one constant, $\Lambda$ & four-volume & dark energy \\
+local & one function, the dust density & proper time along the dust & dark matter \\
+dynamical & one propagating field, the scalaron & --- & inflation \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The first two are combined in the \emph{dark clock}: a scalar field whose
+gradient has unit length, so that its value is a proper time, with a potential.
+Its dust is the dark matter; its potential is the dark energy; the field itself
+is a physical time, which turns the timeless Wheeler--DeWitt equation into a
+Schr\"odinger equation. The third release is the $R^2$ inflation of Starobinsky,
+read as the one epoch in which the conformal mode propagated.
+
+\section*{Where information enters}
+
+If the tenth equation is free, something must fix it. The proposal of this book
+is that it is fixed in the same way as the other nine, by a condition on
+entropy.
+
+The most direct condition of this kind, a law equating the local volume element
+to a ratio of entropies, fails, and Chapter~\ref{ch:pointwise} gives five
+independent reasons. The condition that survives is different in kind. It concerns
+a region, not a point. Jacobson showed that Einstein's equations follow if the
+entanglement entropy of every small causal diamond is stationary at fixed volume.
+The \emph{principle of conformal equilibrium}$^\dag$ asks that it be stationary
+with respect to the volume as well. This yields a \emph{trace law}: a relation
+between the trace of the stress-energy in a diamond, its size, and a pure number
+$I$, the ratio of its entanglement entropy to its horizon entropy, which we call
+the saturation.
+
+On the Hubble scale the law is simple. The saturation is
+$I = (1-3w)/10$, where $w$ is the equation of state of the universe: zero for
+radiation, one tenth for matter, two fifths for vacuum energy. It determines the
+potential of the clock once its history is known, and its growth is a candidate
+for a second law.
+
+\section*{What the book achieves}
+
+\begin{itemize}
+\item A single account, with the status of every statement, of results that are
+  usually met separately: the conformal split, the canonical analysis of the
+  clock, the entropy bounds, the thermodynamics of diamonds, the problem of time.
+\item The reasons why a pointwise informational law cannot hold, and the one
+  exact relation that survives it.
+\item A well-posed conjecture for the tenth equation, with the discovery that
+  for matter with a trace it depends on the slice, and that the slices of the
+  clock are the ones on which it is exact.
+\item A test against the data of the expansion, with a mixed result honestly
+  reported, and a restricted second law that is consistent from inflation to
+  the present.
+\item The proof that the dust created by a potential of the clock is adiabatic,
+  and that nothing else in the standard theory can create it.
+\end{itemize}
+
+\section*{What it does not do}
+
+It does not predict the abundance of dark matter or the value of the
+cosmological constant. It does not resolve the cosmological tensions. It does
+not make quantum gravity finite. It does not describe the centres of galaxies,
+where the clock ceases to be single valued. With a constant potential the dark
+clock is the standard model of cosmology under another name, and the whole of
+its distinctive content lies in whether the potential varies and in what
+governs it.
+
+\section*{What would break it}
+
+A dark matter particle detected by any means other than gravity. A proof that
+the modular energy of a diamond cannot be defined for traceful matter. A history
+of the expansion in which the share of the saturation carried by the clock
+decreases. Chapter~\ref{ch:open} lists these and the rest.
+
+\section*{How to read this book}
+
+The book has five parts.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.7\textwidth}@{}}
+\toprule
+\textbf{Part I} (Chapters~\ref{ch:trace}--\ref{ch:pointwise}) & The tools. The
+conformal mode and the trace; the constraints and the clock; entropy and its
+bounds; why the pointwise law fails. Entirely established.\\
+\textbf{Part II} (Chapters~\ref{ch:thermo}--\ref{ch:horizons}) & The core.
+Gravity as thermodynamics; the principle of conformal equilibrium and the trace
+law; the second law and the data; horizons. This is where the conjectures
+are.\\
+\textbf{Part III} (Chapters~\ref{ch:time}--\ref{ch:lorentz}) & Time. The problem
+of time and its solution by the clock; the Schr\"odinger equation of the
+universe; the preferred frame and Lorentz invariance.\\
+\textbf{Part IV} (Chapters~\ref{ch:quantum}--\ref{ch:local}) & Quantum theory and
+origins. What constraining the conformal mode does and does not do for quantum
+gravity; inflation and the origin of the dust; the bounce; local tests.\\
+\textbf{Part V} (Chapters~\ref{ch:comparison}--\ref{ch:open}) & Perspectives.
+Comparison with other approaches; what the results mean; open questions.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Three routes through it are possible.
+
+\emph{The short route.} This essay, Chapter~\ref{ch:trace},
+Chapter~\ref{ch:tracelaw}, Chapter~\ref{ch:secondlaw}, and
+Chapter~\ref{ch:open}. It gives the idea, the conjecture, the test and the
+weaknesses.
+
+\emph{The route of the sceptic.} Chapter~\ref{ch:pointwise}, the section
+``Where the law fails'' of Chapter~\ref{ch:secondlaw}, Section~\ref{sec:no-cure},
+Section~\ref{sec:obstacle}, and Chapters~\ref{ch:comparison} and~\ref{ch:open}.
+It gives everything that does not work.
+
+\emph{The full route.} In order. Parts~III and~IV can be read in either order
+after Part~II; Chapter~\ref{ch:bounce} is independent of everything that follows
+it.
+
+\medskip
+\noindent
+The book is self-contained for the theory. For the data it relies on \emph{Book
+Zero}, where the likelihoods, the reconstruction of the potential and the limits
+of the clock inside haloes are treated in full. A reader who has not read
+\emph{Book Zero} needs only this from it: the dark clock is a scalar field
+$\varphi$ with $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$, which
+carries a dust of density $\varepsilon$ and a potential $V(\varphi)$, and which
+fits the present data on the expansion slightly better than a cosmological
+constant when the potential is allowed to vary.
+
+\cleardoublepage

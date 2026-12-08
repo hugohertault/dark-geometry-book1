@@ -1,0 +1,425 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 13: Inflation and Reheating
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: reduced Planck mass M_P = (8\pi G)^{-1/2} = 2.4e18 GeV.
+% =============================================================================
+
+\chapter{Inflation and Reheating}\label{ch:inflation}
+
+\begin{flushright}\itshape
+``Once, the conformal mode did propagate.\\
+The universe is what it left behind.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The most successful model of inflation is a model of the conformal mode. This is
+not a claim of this series; it is what the $R^2$ model of Starobinsky is, once
+it is read in the language of Chapter~\ref{ch:trace}. This chapter makes the
+reading explicit, compares the predictions with the current data, and then turns
+to a question that concerns the clock directly and that has no settled answer:
+inflation erases any dust that existed before it, so where does the dust of the
+clock come from?
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+$R^2$ inflation, its predictions and its reheating are
+published~\cite{Starobinsky1980,GorbunovPanin2011}. Nothing in this series
+predicts the scale $M$ of inflation: it is fitted to the amplitude of the
+primordial spectrum. The reading of the scalaron as a third release of the
+conformal mode is a way of presenting known equations. The remarks on the
+alignment of the clock by inflation and on the history of the saturation are
+elementary and ours. The production of the dust by the potential is a
+hypothesis$^\dag$; the calculation of its isocurvature and of its compatibility
+with the second law (Section~\ref{sec:origin-dust}) is new.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{A third way of releasing the conformal mode}\label{sec:third}
+
+In general relativity the conformal mode is fixed by the trace of the field
+equations, $R = -T/M_P^2$~\eqref{eq:trace-eq}: an algebraic relation, with no
+derivative of $R$. Chapter~\ref{ch:trace} described two ways of relaxing it. The
+global release leaves one constant free, $\Lambda$. The local release leaves a
+function free, the dust density of the clock.
+
+There is a third. Add to the action the square of the curvature,
+\begin{equation}
+  S = \frac{M_P^2}{2}\int d^4x\,\sqrt{-g}\,\Big(R + \frac{R^2}{6M^2}\Big)
+  + S_{\rm m},
+  \label{eq:R2}
+\end{equation}
+with $M$ a mass. The trace of the field equations becomes
+\begin{equation}
+  \Box R = M^2\Big(R + \frac{T}{M_P^2}\Big).
+  \label{eq:scalaron}
+\end{equation}
+
+\begin{keyresult}
+\textbf{With an $R^2$ term the trace equation is a wave equation.} The scalar
+curvature no longer follows the trace of matter instantaneously: it propagates,
+with mass $M$, and is sourced by $T$. This propagating conformal mode is the
+\emph{scalaron}. For $M\to\infty$ it is frozen and general relativity is
+recovered.
+\end{keyresult}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Release} & \textbf{Trace equation} & \textbf{What is free} &
+\textbf{Physical role} \\
+\midrule
+none (general relativity) & $R = -T/M_P^2$ & nothing & --- \\
+global & $R + T/M_P^2 = 4\Lambda$ & a constant & dark energy \\
+local (clock) & $R + T/M_P^2 = (4V + \varepsilon)/M_P^2$ & a function,
+ conserved along the flow & dark matter \\
+dynamical ($R^2$) & $\Box R = M^2(R + T/M_P^2)$ & a propagating field &
+ inflation \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The sign of the $R^2$ term matters. With the sign of~\eqref{eq:R2} the scalaron
+has positive kinetic energy and positive mass squared: the wrong-sign kinetic
+term of the conformal mode in the Einstein--Hilbert action
+(Section~\ref{sec:action}) is not inherited. The scalaron is the one way in
+which the conformal mode is known to be a healthy particle.
+
+It is also the natural one from the point of view of Chapter~\ref{ch:quantum}.
+The trace anomaly contains a term $\Box R$, which is the variation of a local
+$R^2$ term, and the first inflationary model was built on the
+anomaly~\cite{Starobinsky1980}. The coefficient is the difficulty. The observed
+amplitude of the primordial perturbations requires $M_P^2/12M^2\simeq5\times10^8$
+for the coefficient of $R^2$, whereas a quantum field contributes a number of
+order $10^{-3}$ or less to it. No known counting of fields gives the required value, and
+this book does not provide one.
+
+% -----------------------------------------------------------------------------
+\section{Inflation from the scalaron}\label{sec:staro}
+
+A conformal rescaling of the metric turns~\eqref{eq:R2} into general relativity
+with a canonical scalar field $\phi = \sqrt{3/2}\,M_P\ln(1+R/3M^2)$ and potential
+\begin{equation}
+  V(\phi) = \frac34\,M^2M_P^2\,\Big(1 - e^{-\sqrt{2/3}\,\phi/M_P}\Big)^2 .
+\end{equation}
+The exponent $\sqrt{2/3}$ is not adjustable: it is fixed by the fact that $\phi$
+is the conformal factor. The potential is flat at large $\phi$, and slow roll on
+this plateau gives, $N$ e-folds before the end of inflation,
+\begin{equation}
+  n_s\simeq1-\frac2N,\qquad r\simeq\frac{12}{N^2},\qquad
+  A_s\simeq\frac{N^2}{24\pi^2}\,\frac{M^2}{M_P^2}.
+\end{equation}
+The model has one parameter, $M$, fixed by the amplitude:
+$M\simeq1.3\times10^{-5}M_P\simeq3\times10^{13}$~GeV. The tilt and the
+tensor-to-scalar ratio are then predictions, up to the value of $N$, which
+depends on reheating.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $N=50$ & $N=55$ & $N=60$ \\
+\midrule
+$n_s$ (numerical slow roll) & 0.9616 & 0.9650 & 0.9678 \\
+$r$ & 0.0042 & 0.0035 & 0.0030 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Data} & $n_s$ & \textbf{Reference} \\
+\midrule
+Planck 2018 & $0.9649\pm0.0042$ & \cite{Planck2018X} \\
+Planck + ACT DR6 & $0.9709\pm0.0038$ & \cite{ACT2025} \\
+Planck + ACT + lensing + DESI BAO & $0.9743\pm0.0034$ & \cite{ACT2025} \\
+SPT-3G + Planck + ACT & $0.9684\pm0.0030$ & \cite{SPT2025} \\
+\midrule
+tensors & $r<0.036$ (95\%) & \cite{BICEPKeck2021} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+With the Planck data alone the agreement is excellent. The more recent
+combinations prefer a higher tilt, and when the baryon acoustic oscillations are
+included the model with $N\le55$ lies outside the 95\% region, a tension of about
+two standard deviations~\cite{ACT2025}. The combination that includes them is
+also the one that prefers evolving dark energy (\emph{Book Zero}, Chapter~3), so
+the value of $n_s$ is not independent of the question examined there. The
+decisive test is the tensor ratio: $r\simeq0.003$--$0.004$ is within reach of the
+next generation of polarisation experiments.
+
+% -----------------------------------------------------------------------------
+\section{Reheating: the conformal mode decays through the trace}
+\label{sec:reheating}
+
+After inflation the scalaron oscillates about the minimum of its potential and
+behaves on average as pressureless matter. It decays because of the source term
+in~\eqref{eq:scalaron}: it couples to the trace of the stress-energy tensor, and
+to nothing else. The consequence is characteristic.
+\begin{itemize}
+\item Fields that are conformally invariant are not produced at leading order:
+  gauge bosons, and fermions up to their mass.
+\item Scalars that are not conformally coupled are. For each of them the rate
+  is~\cite{GorbunovPanin2011}
+  \begin{equation}
+    \Gamma = \frac{M^3}{192\pi\,M_P^2},
+  \end{equation}
+  and the four real components of the Higgs doublet dominate.
+\end{itemize}
+The universe is reheated to $T_{\rm rh}\simeq3\times10^9$~GeV, which gives
+$N\simeq54$ for the scales seen in the microwave background. The reheating is
+slow, purely gravitational, and involves no new coupling.
+
+This is the statement of Chapter~\ref{ch:trace}, ``the conformal mode couples to
+the trace'', at work in the one epoch at which the conformal mode was a
+propagating field.
+
+% -----------------------------------------------------------------------------
+\section{The clock through inflation}\label{sec:clock-inflation}
+
+What does the dark clock do during all this? It cannot be the inflaton. A
+potential $V(\varphi)$ for the clock can reproduce any expansion history,
+including an inflationary one~\cite{CMV2014}, but the clock has no quanta
+(Section~\ref{sec:noquanta}): it has no vacuum fluctuations from which the
+primordial perturbations could arise, and the attempts to give it some through
+higher-derivative terms lead to the instabilities already mentioned. In this
+book the clock is a spectator of inflation. Three things happen to it.
+
+\paragraph{Its dust is erased.} A dust density dilutes as $a^{-3}$. Over sixty
+e-folds this is a factor $e^{-180}\simeq10^{-78}$. Whatever dust the clock carried
+before inflation is gone. At the end of inflation the clock is, to any
+conceivable accuracy, the empty clock of Section~\ref{sec:vacua}.
+
+\paragraph{Its frame is aligned.} The flow lines of the clock are geodesics, and
+the velocity of a geodesic with respect to the expansion decays as $1/a$: a
+factor $e^{-60}\simeq10^{-26}$. Whatever its initial state, the clock comes out of
+inflation at rest with respect to the expansion, with slices that coincide with
+those of the inflaton. Inflation selects, among the vacua of
+Section~\ref{sec:vacua}, the homogeneous one. It solves for the clock the same
+problem that it solves for everything else.
+
+\paragraph{The saturation makes a round trip.} With the relation
+$I = (1-3w)/10$ of Chapter~\ref{ch:tracelaw}, the history of the universe reads
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & inflation & scalaron oscillations & radiation & matter & far future \\
+\midrule
+$w$ & $-1$ & $0$ & $1/3$ & $0$ & $-1$ \\
+$I$ & $2/5$ & $1/10$ & $0$ & $1/10$ & $2/5$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+The universe begins at the maximal value, falls to zero at reheating, and climbs
+back. This makes definite the failure noted in Chapter~\ref{ch:secondlaw}: $I$ is
+not monotonic over the history of the universe, and a second law for it can hold
+at most from the radiation era onwards. Seen from the radiation era, the future
+resembles the past.
+
+The restricted form of the law fares better. The value $2/5$ during inflation
+belongs to the scalaron. The share of the clock,
+$I_{\rm clock} = (\varepsilon+4V)/10\rho_{\rm tot}$, is negligible during inflation,
+when the dust is erased and the potential is negligible against the energy of
+the scalaron, and it only grows afterwards. A second law for the clock alone is not
+contradicted by inflation or by reheating.
+
+% -----------------------------------------------------------------------------
+\section{Where does the dust come from?}\label{sec:origin-dust}
+
+If the clock is the dark matter, its dust must be created after inflation, in the
+right amount and with the right perturbations. The observed abundance is
+$\rho_{\rm dm}/s = 0.44$~eV per unit of entropy, so at a temperature $T$ in the
+radiation era
+\begin{equation}
+  \frac{\varepsilon}{\rho_{\rm rad}} = \frac{0.58~{\rm eV}}{T}:
+  \quad 2\times10^{-19}\ \text{at reheating},\quad 6\times10^{-10}\ \text{at 1~GeV}.
+\end{equation}
+Two requirements follow. Together they are the problem of how the universe
+inherits the initial conditions of $\Lambda$CDM.
+
+\paragraph{Abundance.} For the pure clock without potential, $\varepsilon a^3$ is
+conserved along the flow and there is no way to create it: the dust density is
+an integration function, and after inflation it vanishes. Something must source
+it, and the possibilities are few. The gravitational side of the field equations
+is conserved identically, with or without the $R^2$ term, and so is ordinary
+matter. The clock therefore obeys
+\begin{equation}
+  \frac{d}{dt}\big(\varepsilon a^3\big) = -\,a^3\,\frac{dV}{dt}
+  \label{eq:no-creation}
+\end{equation}
+whatever else the universe contains. \emph{Neither the decay of the scalaron, nor
+the trace anomaly, nor any conserved form of matter can create the dust of the
+clock.} Only a potential, or a new term in the action of the clock, can.
+
+\paragraph{Adiabaticity.} The perturbations of the dust must follow those of the
+radiation. The contribution of a dark matter isocurvature mode to the temperature
+variance of the microwave background is below 1.3\% at
+95\%~\cite{Planck2018X}. An integration function with arbitrary spatial
+dependence would violate this at once.
+
+\medskip
+\noindent
+One mechanism has been worked out in the literature. If the shift symmetry of the
+clock is broken for a short time in the radiation era, by a term
+$\gamma(\varphi)(\Box\varphi)^2$ whose coefficient changes, a charge is created, proportional to $H^2$ at that
+time, which afterwards redshifts as dust~\cite{Mirzagholi2015}. The abundance is
+set by the size and the epoch of the breaking, and the resulting perturbations
+have been shown to be adiabatic under mild assumptions~\cite{Ramazanov2015}. The
+mechanism uses a higher-derivative term, with the reservations of
+Chapters~\ref{ch:lorentz} and~\ref{ch:quantum}.
+
+This book suggests another, which needs no new term.
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\textbf{Hypothesis$^\dag$ (dust from the potential).}
+The potential of the clock breaks the shift symmetry by itself. The exchange
+equation $\dot\varepsilon + 3H\varepsilon = -\dot V$ creates dust whenever $V$
+decreases along the flow. A decrease of $V$ by
+$\Delta V\simeq\varepsilon(T_*)$ at a temperature $T_*$ produces the observed
+abundance.}}
+\end{center}
+
+\noindent
+Two questions can be answered by calculation, and the answers constrain the
+hypothesis.
+
+\subsection{Are the perturbations adiabatic?}
+
+On scales larger than the horizon each region of the universe evolves as a
+separate Friedmann universe. After single-field inflation all regions follow the
+same history, and differ only by a rescaling of the scale factor, which is the
+curvature perturbation $\zeta$, and by a shift $\delta t_0(\mathbf x)$ of the
+origin of time. The first is the growing mode; the second decays. On the slices
+of the clock, in the radiation era,
+\begin{equation}
+  a\propto(t-\delta t_0)^{1/2},\qquad
+  \rho_{\rm rad} = \frac{3M_P^2}{4\,(t-\delta t_0)^2}.
+\end{equation}
+The potential is a function of clock time alone. If it drops by $\Delta V$ at the
+clock time $t_*$, the dust created is $\Delta V$ in every region and then
+dilutes with the local scale factor. The entropy perturbation between dust and
+radiation follows at once:
+\begin{equation}
+  \mathcal S\equiv\frac{\delta\varepsilon}{\varepsilon}
+  - \frac34\,\frac{\delta\rho_{\rm rad}}{\rho_{\rm rad}}
+  = -\,3\,H_*\,\delta t_0 ,
+  \label{eq:isocurvature}
+\end{equation}
+with $H_*$ the Hubble rate at the time of creation. The rescaling $\zeta$ drops
+out entirely: \emph{the dust created by the potential is adiabatic with respect
+to the growing mode}. Only the offset between the slices of the clock and those
+of constant density contributes. For a gradual creation by a potential falling as
+$1/t^2$ from a time $t_i$, the coefficient $3H_*$ is replaced by $H_i$. Both
+results are confirmed numerically (\texttt{derivations/b1\_reinforce\_dust.py}).
+
+The offset is inherited from inflation, where a region that inflates longer by
+$\delta N = \zeta$ does so in a clock time $\zeta/H_{\rm inf}$. Hence
+\begin{equation}
+  \frac{\mathcal S}{\zeta}\simeq-\,3\,\frac{H_*}{H_{\rm inf}} :
+  \quad 2\times10^{-12}\ \text{at reheating},\quad
+  2\times10^{-31}\ \text{at 1~GeV}.
+\end{equation}
+
+\begin{keyresult}
+\textbf{The dust of the potential is adiabatic.} Its isocurvature is fully
+correlated with the curvature perturbation and suppressed by the ratio of the
+Hubble rate at creation to the Hubble rate of inflation. The observational
+bound, of order $|\mathcal S/\zeta|\lesssim0.03$ for a fully correlated
+mode~\cite{Planck2018X}, requires only that the dust be created at
+$H_*\lesssim10^{-2}H_{\rm inf}$: any time after the end of reheating will do.
+\end{keyresult}
+
+\noindent
+The calculation assumes scales larger than the horizon at creation, a potential
+that depends on $\varphi$ only, and a clock that is at rest with respect to the
+expansion, which inflation ensures (Section~\ref{sec:clock-inflation}). It is the
+analogue, for the potential, of the result obtained for the higher-derivative
+mechanism~\cite{Ramazanov2015}.
+
+\subsection{Is it compatible with the second law for the clock?}
+
+The restricted second law of Chapter~\ref{ch:secondlaw} bounds the rate at which
+the potential may fall~\eqref{eq:Vdot-bound}. This has a direct consequence.
+\begin{itemize}
+\item \textbf{A sudden drop is forbidden.} When $V$ falls by $\Delta V$ in less
+  than a Hubble time, the dust gains $\Delta V$ and the trace of the clock,
+  $\varepsilon+4V$, loses $3\Delta V$: $I_{\rm clock}$ decreases.
+\item \textbf{A slow decay is allowed.} A potential that falls as a power of the
+  scale factor, no faster than $a^{-16/3}$ in the radiation era, creates dust
+  while $I_{\rm clock}$ grows. The simplest example is a potential that tracks
+  the radiation, $V = f\rho_{\rm rad}$, which in clock time is the scale-free form
+  \begin{equation}
+    V(\varphi) = \Lambda + \alpha\,\frac{M_P^2}{\varphi^2},\qquad f = \tfrac43\alpha .
+  \end{equation}
+  It is the only potential that introduces no mass scale besides the Planck
+  mass. The dust created is dominated by the earliest times: a decay starting at
+  a temperature $T_i$ in the radiation era gives
+  $\varepsilon/\rho_{\rm rad} = 4f\,T_i/T$. If it starts at the end of inflation,
+  the phase of scalaron oscillations contributes a logarithm and
+  $\rho_{\rm dm}/s\simeq60$--$80\;\alpha\,T_{\rm rh}$. The observed abundance then
+  requires $\alpha\simeq2\times10^{-21}$ for $T_{\rm rh} = 3\times10^9$~GeV, and
+  a value larger by about two orders of magnitude if the Higgs field is
+  conformally coupled, in which case the scalaron decays through the anomaly and
+  the reheating temperature is much lower~\cite{GorbunovTokareva2013}.
+\item \textbf{Not during inflation.} When $w_{\rm tot}\to-1$ the
+  bound~\eqref{eq:Vdot-bound} becomes $\dot V\ge H\varepsilon\ge0$: the potential
+  of the clock cannot decrease while the universe inflates.
+\end{itemize}
+
+\noindent
+The two hypotheses$^\dag$ of this book, the creation of dust by the potential and
+the second law for the clock, are thus compatible, but only for a potential that
+decays slowly, after inflation. What remains open is stated without disguise.
+\begin{enumerate}
+\item Nothing fixes $\alpha$. The abundance of dark matter is fitted, not
+  predicted, exactly as $M$ is. The inverse-square potential is an example, and
+  its coefficient is a very small number with no explanation. We have looked for
+  a relation between $\alpha$ and the scale $M$ of inflation and found none that
+  survives the uncertainty on the reheating temperature.
+\item The closure of Chapter~\ref{ch:secondlaw} gives $V(t)$ once the saturation
+  $I(t)$ is known. A principle that fixed $I_{\rm clock}(t)$ in the radiation era
+  would fix the abundance. We do not have one.
+\end{enumerate}
+The ratio of dark matter to radiation is, with the cosmological constant, one of
+the two numbers that this series would most like to explain and does not.
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch13-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & $R^2$ inflation is a propagating conformal mode; its
+exponent $\sqrt{2/3}$, $n_s\simeq1-2/N$ and $r\simeq12/N^2$; reheating through the
+trace at $T_{\rm rh}\sim10^9$~GeV; inflation erases pre-existing dust; isocurvature
+bounds.\\
+\textbf{Data} & excellent agreement with Planck; about $2\sigma$ low in $n_s$
+against the combinations including ACT and DESI; $r$ will decide.\\
+\textbf{Elementary remarks} & inflation aligns the clock with the cosmic rest
+frame; $I$ goes $2/5\to0\to2/5$ over cosmic history.\\
+\textbf{Hypothesis$^\dag$} & dust produced after inflation by a slow decay of
+the potential of the clock.\\
+\textbf{Results on the hypothesis} & only a potential can create the
+dust~\eqref{eq:no-creation}; the dust so produced is adiabatic,
+$\mathcal S/\zeta\simeq-3H_*/H_{\rm inf}$; a sudden drop violates the second law for
+the clock, a slow decay does not.\\
+\textbf{Not predicted} & the scale $M$ of inflation; the abundance of dark
+matter.\\
+\bottomrule
+\end{tabular}}
+\end{center}

@@ -1,0 +1,379 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 6: Entanglement Equilibrium and the Trace Law
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit, D = spacetime dimension.
+% =============================================================================
+
+\chapter{Entanglement Equilibrium and the Trace Law}\label{ch:tracelaw}
+
+\begin{flushright}\itshape
+``What the horizon cannot see,\\
+the diamond can still weigh.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Chapter~\ref{ch:thermo} ended with a precise gap. The thermodynamic derivations of
+gravity fix the shape of spacetime and leave its volume free, because the one
+variation they do not use is the dilation. This chapter states a principle for
+that variation, works out what it implies, and then tests it harder than was done
+in \emph{Book Zero}: against the five requirements of Chapter~\ref{ch:pointwise},
+and beyond the flat-space approximation in which it was first derived. The second
+test uncovers an ambiguity that the approximation hides, and shows how the clock
+removes it.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The principle of Section~\ref{sec:principle} is a conjecture$^\dag$, proposed
+in~\cite{Hertault2026a}. Sections~\ref{sec:flat} and~\ref{sec:five} derive its
+consequences in the flat-space approximation, as in \emph{Book Zero}.
+Section~\ref{sec:dS} is new: it evaluates the principle exactly on causal diamonds
+of Friedmann and de Sitter spacetimes, using their conformal Killing vectors and,
+for de Sitter space, the thermodynamic volume and the Smarr formula of Jacobson
+and Visser~\cite{JacobsonVisser2019}. All the algebra is checked by computer.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{The principle$^\dag$}\label{sec:principle}
+
+Consider a causal diamond whose edge is a sphere of radius $\ell$, and let its
+conformal mode be shifted uniformly, $\sigma\to\sigma+\omega$. Two dimensionless
+quantities respond.
+\begin{itemize}
+\item The \emph{modular energy} $\langle K\rangle$ of the matter and vacuum energy
+  it contains (Section~\ref{sec:entropies}).
+\item The \emph{entanglement entropy} across its edge, $S_{\rm ent} = I\,A/4G$,
+  with $I$ the saturation defined in~\eqref{eq:I-def}.
+\end{itemize}
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.6pt,
+  title={\bfseries Principle$^\dag$ (conformal equilibrium of causal diamonds)}]
+The conformal mode of a causal diamond extremises its modular free energy
+\[
+  \Phi = \langle K\rangle - S_{\rm ent}
+\]
+at fixed $\Lambda$ and fixed state.
+\end{tcolorbox}
+
+\noindent
+Up to a constant, $\Phi$ is the relative entropy~\eqref{eq:relent} of the state
+with respect to the vacuum modular state: a finite, non-negative quantity, minimal
+in equilibrium. The principle asks that the diamond be in equilibrium with respect
+to its own size, the one direction that entanglement equilibrium at fixed volume
+(Section~\ref{sec:jacobson16}) does not probe.
+
+% -----------------------------------------------------------------------------
+\section{The trace law in the flat approximation}\label{sec:flat}
+
+For a diamond small compared with the curvature radius, the modular Hamiltonian is
+that of a ball in flat space, and for a uniform density
+$\langle K\rangle = 2\pi\rho V\ell/(D+1)$. The conformal weights of
+Section~\ref{sec:weights} give at once
+\begin{equation}
+  \frac{d\langle K\rangle}{d\omega} = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big),
+  \qquad
+  \frac{dS_{\rm ent}}{d\omega} = (D-2)\,S_{\rm ent},
+\end{equation}
+and the principle becomes the \textbf{trace law}
+\begin{equation}
+  (D-2)\,S_{\rm ent} = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big)
+  \quad\Longleftrightarrow\quad
+  I = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D^2-1)} .
+  \label{eq:tracelaw-flat}
+\end{equation}
+The derivation, with the proof that the stationary point is a minimum when the
+vacuum dominates, is given in \emph{Book Zero}, Chapter~10. Its consequences, in
+four dimensions:
+\begin{enumerate}
+\item \textbf{Radiation drops out}, because it is traceless.
+\item \textbf{The holographic scaling} $\rho_\Lambda\propto I/(G\ell^2)$ of the
+  vacuum energy~\cite{CKN1999} is an output.
+\item \textbf{Curvature form:} with the trace of Einstein's equation,
+  $I = R\,\ell^2/30$.
+\item \textbf{The equilibrium is at the horizon scale:} for $I = 1$ and vacuum
+  energy only, $\ell_{\rm eq}^2 = \tfrac52\,L^2$, where $L$ is the de Sitter
+  radius.
+\end{enumerate}
+\paragraph{The relation announced in Part~I.} For a given trace the law says
+that $I\propto\ell^2$, in any dimension. Let $\ell_1$ be the size at which it
+would give $I = 1$ (for vacuum energy, $\ell_1 = \ell_{\rm eq}$), and write the
+size of the diamond as $\ell = e^{\sigma}\ell_1$, with $\sigma$ a uniform
+conformal factor measured from that reference. Then
+\begin{equation}
+  e^{2\sigma} = I .
+  \label{eq:e2sigma}
+\end{equation}
+This is what replaces the pointwise law~\eqref{eq:axiom}. The exponent is $2$
+and not $4$: it is the difference between the weight $D$ of the modular energy
+of the vacuum and the weight $D-2$ of the area. The ratio is
+$S_{\rm ent}/S_{\rm BH}$ and not $S_{\rm ent}/S_{\rm Bek}$. And $\sigma$ is the
+conformal factor of a region, not of a point. Equation~\eqref{eq:e2sigma} is the
+trace law written in another variable, and contains nothing more.
+
+The last line of the list contains a warning. The equilibrium diamond comes out \emph{larger}
+than the de Sitter horizon, where no causal diamond exists. At that scale the
+flat approximation has to be replaced by an exact computation. This is done in
+Section~\ref{sec:dS}.
+
+% -----------------------------------------------------------------------------
+\section{The five requirements}\label{sec:five}
+
+Chapter~\ref{ch:pointwise} listed what a law for the conformal mode must satisfy.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+\toprule
+\textbf{Covariance} & Satisfied. $\Phi$ is a scalar functional of a region; no
+density is equated to a scalar.\\
+\textbf{Finite quantities} & Satisfied with one assumption. $\langle K\rangle$ is
+finite; $S_{\rm ent}$ requires a physical cutoff, and enters only through the
+number $I$.\\
+\textbf{Consistent weights} & Satisfied. The law compares
+$d\langle K\rangle/d\omega$ and $dS_{\rm ent}/d\omega$, and $I$ has weight zero.\\
+\textbf{Additivity} & Satisfied. $\Phi$ is a relative entropy, additive over
+independent systems.\\
+\textbf{Trace only} & Satisfied. Only $T^\mu{}_\mu$ enters. The law is a statement
+about a region and does not over-determine Einstein's equations.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The principle passes the tests that the pointwise law failed. This does not make
+it true. It makes it a well-posed conjecture.
+
+% -----------------------------------------------------------------------------
+\section{Beyond the flat approximation}\label{sec:dS}
+
+\emph{This section is new.} It uses only published geometry; the application to
+the principle, and its conclusions, are original to this book.
+
+\subsection{The modular energy depends on the slice}
+
+A causal diamond in a conformally flat spacetime is preserved by a conformal
+Killing vector $\zeta$, and for conformal matter the modular Hamiltonian of the
+vacuum is the flux of the current $J^a = T^{ab}\zeta_b$ through any slice of the
+diamond, $K = (2\pi/\kappa)\int J^a d\Sigma_a$. The current obeys
+\begin{equation}
+  \nabla_aJ^a = \alpha\,T^\mu{}_\mu ,
+\end{equation}
+where $\alpha$ is the conformal factor of $\zeta$. For traceless matter the flux
+is the same through every slice. For matter with a trace it is not. But the trace
+is exactly what the principle is about: dust and vacuum energy are the sources
+that count. \emph{For these sources the modular energy of a diamond is defined
+only once a slice is chosen.} In the flat approximation the question does not
+arise. At the horizon scale it does, and the two natural answers differ.
+
+\subsection{First choice: the slice of the clock}
+
+In a spatially flat Friedmann universe,
+$ds^2 = a^2(\eta)(-d\eta^2 + dr^2 + r^2d\Omega^2)$, take a diamond whose edge is the
+sphere of comoving radius $R_c$ on the slice $\eta = \eta_0$. Its conformal Killing
+vector is that of flat space,
+\begin{equation}
+  \zeta = \frac{1}{2R_c}\Big[\big(R_c^2 - (\eta-\eta_0)^2 - r^2\big)\partial_\eta
+  - 2(\eta-\eta_0)\,r\,\partial_r\Big].
+\end{equation}
+The slices of constant $\eta$ are the slices of constant clock field. On the one
+that contains the edge, with $\rho$ the density measured by comoving observers and
+$\ell = aR_c$ the proper radius,
+\begin{equation}
+  \langle K\rangle_{\rm clock} = 2\pi\int\frac{R_c^2-r^2}{2R_c}\,a\rho\;a^3d^3x
+  = \frac{2\pi}{5}\,\rho\,V\,\ell .
+\end{equation}
+
+\begin{keyresult}
+\textbf{On the slices of the clock, the flat formula is exact.} In any spatially
+flat Friedmann universe, for any size of the diamond, the modular energy of a
+uniform density is $2\pi\rho V\ell/5$, and the trace
+law~\eqref{eq:tracelaw-flat} holds without approximation.
+\end{keyresult}
+
+\noindent
+For the Hubble diamond, $\ell = 1/H$, Friedmann's equation then gives exactly
+\begin{equation}
+  I = \frac{1-3w_{\rm tot}}{10},
+  \label{eq:I-w-exact}
+\end{equation}
+the relation of \emph{Book Zero}. In de Sitter space, $I = \tfrac25(\ell/L)^2$, which
+reaches $2/5$ for the diamond that fills the horizon.
+
+There is a geometric reason for the range of~\eqref{eq:I-w-exact}. For constant
+$w_{\rm tot}$ the Hubble sphere fits inside the particle horizon if and only if
+$w_{\rm tot}\le1/3$, and inside the event horizon if and only if
+$w_{\rm tot}\ge-1$. The Hubble diamond is therefore a genuine causal diamond, with
+both tips inside the spacetime, exactly when
+\begin{equation}
+  0\le I\le\frac25 .
+\end{equation}
+At $I = 0$ (radiation) its past tip touches the initial singularity; at
+$I = 2/5$ (de Sitter) its future tip touches future infinity.
+
+\subsection{Second choice: the maximal slice}
+
+A diamond also has a slice of its own, defined without reference to matter: the
+slice of maximal volume, on which $\zeta$ is instantaneously a Killing vector. In
+maximally symmetric spacetimes this is the slice for which the first
+law~\eqref{eq:diamond-first-law} holds~\cite{JacobsonVisser2019}. In static
+coordinates de Sitter space is $ds^2 = -f\,dt^2 + dr^2/f + r^2d\Omega^2$ with
+$f = 1 - r^2/L^2$, the maximal slice of a diamond centred at the origin is $t = 0$,
+and on it
+\begin{equation}
+  |\zeta| = \frac{\kappa L^2}{R}\Big(\sqrt{1-r^2/L^2} - \sqrt{1-R^2/L^2}\Big),
+\end{equation}
+where $R$ is the radius of the edge. The modular energy of a uniform density is
+$\langle K\rangle = (2\pi/\kappa)\rho V_\zeta$, with $V_\zeta = \int|\zeta|\,dV$ the
+thermodynamic volume. For vacuum energy, $\rho_\Lambda = 3/(8\pi GL^2)$, and with
+$x\equiv R/L$,
+\begin{equation}
+  \langle K\rangle_{\rm max} = \frac{3\pi L^2}{G}\,g(x),
+\end{equation}
+\begin{equation}
+  g(x) = \frac{x^2}{3} - \frac{\sqrt{1-x^2}}{2x}\Big(\arcsin x - x\sqrt{1-x^2}\Big)
+  = \frac{x^4}{15} + \frac{4x^6}{105} + \dots
+\end{equation}
+The Smarr formula for causal diamonds~\cite{JacobsonVisser2019}, which in four
+dimensions reads $2\kappa A = 3\kappa kV + 2V_\zeta\Lambda$, turns this into a closed
+form,
+\begin{equation}
+  \langle K\rangle_{\rm max} = \frac{A}{4G} - \frac{3\,kV}{8G},
+  \qquad
+  \boxed{\;\Phi_{\rm max} = (1 - I)\,\frac{A}{4G} - \frac{3\,kV}{8G}\;}
+  \label{eq:Phi-dS}
+\end{equation}
+where $A = 4\pi R^2$, $V$ is the proper volume of the slice and
+$k = (2/R)\sqrt{1-R^2/L^2}$ the mean curvature of the edge. For the static patch,
+$k = 0$ and $\langle K\rangle_{\rm max} = \pi L^2/G$: the modular energy of the
+vacuum energy equals the Gibbons--Hawking entropy. In $D$ dimensions the same
+computation gives $\tfrac{D-2}{2}\,A/4G$; the equality holds in four dimensions
+only$^\ast$.
+
+For vacuum energy, which does not dilute, a dilation at fixed $\Lambda$ is a
+change of $R$ at fixed $L$. Stationarity of $\Phi_{\rm max}$ gives
+\begin{equation}
+  I_{\rm max}(x) = \frac{3\,g'(x)}{2x} = \frac25\,x^2 + \frac{12}{35}\,x^4 + \dots
+  \label{eq:I-exact}
+\end{equation}
+This function increases monotonically from $0$ to infinity on $0<x<1$, diverging
+as $\tfrac{3\pi}{8}(1-x^2)^{-1/2}$ at the horizon. For every $I>0$ there is exactly
+one equilibrium diamond, inside the static patch, and it is a minimum of
+$\Phi_{\rm max}$. For $I = 1$ it sits at $R_{\rm eq} = 0.877\,L$, the radius at
+which $kV$ is maximal.
+
+\subsection{Comparison}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$R/L$ & $0.1$ & $0.3$ & $0.5$ & $0.7$ & $0.8$ & $0.9$ & $0.99$\\
+\midrule
+$I$, clock slice & $0.0040$ & $0.036$ & $0.100$ & $0.196$ & $0.256$ & $0.324$ & $0.392$\\
+$I$, maximal slice & $0.0040$ & $0.039$ & $0.128$ & $0.343$ & $0.592$ & $1.22$ & $6.57$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The two choices agree for small diamonds, where both reduce to the flat law, and
+separate at the horizon scale. They describe the same diamond and the same
+conformal Killing vector; they differ by the flux of trace between the two
+slices.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Clock slice} & \textbf{Maximal slice} \\
+\midrule
+defined by & the clock field & the diamond alone \\
+available in & any flat Friedmann universe & maximally symmetric spaces \\
+law & flat law, exact & $I_{\rm max}(x)$, eq.~\eqref{eq:I-exact} \\
+range of $I$ in de Sitter & $0<I\le2/5$ & $0<I<\infty$ \\
+horizon-sized diamond & equilibrium for $I = 2/5$ & never an equilibrium \\
+$I = 1$ & no equilibrium & $R_{\rm eq} = 0.877\,L$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection{The choice made in this book$^\dag$}
+
+The principle of Section~\ref{sec:principle} is incomplete until the slice is
+specified. In this series we complete it as follows.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.6pt,
+  title={\bfseries Completion of the principle$^\dag$}]
+The modular energy of a diamond is evaluated on the slice of constant clock
+field that contains its edge.
+\end{tcolorbox}
+
+\noindent
+There are three reasons. First, the theory has a preferred slicing, and
+Chapter~\ref{ch:pointwise} showed that a covariant law for the conformal mode
+needs a field to define its volume form: the clock is that field, and here it
+enters explicitly. Second, the densities that appear in the law are then those
+measured by the observers who move with the dust. Third, the completion is
+available in an expanding universe with matter, where it gives the exact
+law~\eqref{eq:I-w-exact}; the maximal-slice version is so far defined only around
+maximally symmetric spaces.
+
+The alternative is not excluded. It has the merit of being tied to an identity of
+general relativity, the first law of causal diamonds, and of allowing the
+induced-gravity value $I = 1$. Deciding between the two requires a computation
+from first principles of the entanglement of a cosmological diamond, which does
+not exist yet.
+
+% -----------------------------------------------------------------------------
+\section{What the principle does not do}\label{sec:not}
+
+\paragraph{It does not predict $\Lambda$.} The law relates the trace, a length and
+the number $I$. Applied to the Hubble diamond it trades the free potential $V(t)$
+of the clock for a free function $I(t)$. If $I$ were constant, $\Lambda$ would
+follow $H^2$, which the data exclude (\emph{Book Zero}, Chapter~9).
+
+\paragraph{It does not determine $I$.} The saturation $I = S_{\rm ent}/S_{\rm BH}$
+depends on the ultraviolet completion and on the state. With the clock slice its
+cosmological values lie between $0$ and $2/5$: in equilibrium the entanglement
+entropy of a Hubble diamond is at most two fifths of its Bekenstein--Hawking
+entropy.
+
+\paragraph{It is not derived.} The principle extends entanglement equilibrium to
+the dilation, with the entanglement entropy in the place of $A/4G$ in the free
+conformal energy of Jacobson and Visser. It is motivated and well posed. It is
+not a theorem, and its completion by a choice of slice is part of the conjecture.
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch6-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Conjecture$^\dag$} & the principle of conformal equilibrium, completed by
+the clock slice.\\
+\textbf{Derived from it} & the trace law, exact in flat Friedmann universes; the
+decoupling of radiation; the holographic scaling of $\rho_\Lambda$;
+$I = (1-3w_{\rm tot})/10$ for the Hubble diamond, with $0\le I\le2/5$ exactly when
+that diamond fits in the spacetime.\\
+\textbf{Alternative} & the maximal slice: closed form~\eqref{eq:Phi-dS}, the
+function $I_{\rm max}(x)$, a unique stable equilibrium inside the horizon,
+$R_{\rm eq} = 0.877\,L$ for $I=1$.\\
+\textbf{Open} & which slice nature uses; the value of $I$; the maximal-slice law
+in a universe with matter.\\
+\textbf{Coincidence$^\ast$} & $\langle K\rangle_{\rm max} = S_{\rm GH}$ for the
+static patch, in four dimensions only.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\paragraph{How it can fail.} (a) A proof that the entropy relevant to the dilation
+has zero conformal weight: there would then be no equilibrium. (b) A
+first-principles computation of the entanglement of a cosmological diamond
+incompatible with both completions. (c) An observed expansion history that
+violates the law of the next chapter.

@@ -1,0 +1,349 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 11: Lorentz Invariance and the Preferred Frame
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: signature (-+++), c = 1, u_\mu = -\partial_\mu\varphi.
+% =============================================================================
+
+\chapter{Lorentz Invariance and the Preferred Frame}\label{ch:lorentz}
+
+\begin{flushright}\itshape
+``The laws have no preferred frame.\\
+The universe has one, and we are moving through it.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+A clock field defines, at every point, a state of rest: that of the observer for
+whom the clock is the same everywhere in space. Special relativity says that no
+state of rest is privileged. This chapter shows that the two statements are
+compatible, in the same way in which a magnet is compatible with the isotropy of
+the laws of electromagnetism. It then asks the experimental question: Lorentz
+invariance is among the best tested principles of physics, so where could the
+frame of the clock be seen, and why has it not been?
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+Everything here is established physics applied to the clock. The symmetry
+breaking pattern is that of a superfluid~\cite{Nicolis2015}; the relation of the
+clock to theories with a preferred foliation is
+published~\cite{Mukohyama2009,JacobsonSperanza2014,Ramazanov2016}; the
+experimental bounds are quoted from the literature. The remarks on the empty
+clock and on the Milne clock (Section~\ref{sec:vacua}) are elementary and are
+checked in \texttt{derivations/b1\_ch11\_lorentz.py}.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Laws and states}\label{sec:laws-states}
+
+The action of the clock is a scalar. Nothing in it selects a direction of
+spacetime. Its solutions do: the vector
+\begin{equation}
+  u_\mu = -\partial_\mu\varphi,\qquad u^\mu u_\mu = -1,
+\end{equation}
+is timelike and of unit length whatever the solution, so it can never vanish.
+Lorentz invariance is a symmetry of the equations which no solution shares. This
+is \emph{spontaneous} symmetry breaking, as opposed to an \emph{explicit} breaking
+in which the equations themselves would contain a fixed vector.
+
+The distinction has a practical content. In an explicit breaking, a boost changes
+the laws. In a spontaneous breaking, a boost maps a solution to another solution:
+if $\varphi = t$ solves the equations in flat spacetime, so does
+\begin{equation}
+  \varphi = \gamma\,(t - \mathbf v\!\cdot\!\mathbf x),
+  \qquad \gamma = (1-v^2)^{-1/2},
+\end{equation}
+the same clock seen in motion. An experiment in a closed laboratory, moving with
+respect to the clock, obeys exactly the same laws as one at rest. It can detect
+its motion only by looking at the clock itself, that is, at the dust.
+
+In this sense our universe breaks Lorentz invariance whatever the theory of dark
+matter. The cosmic microwave background defines a frame, and the Solar System
+moves through it at $370~{\rm km\,s^{-1}}$. Nobody regards this as a failure of
+relativity. The frame of the clock is of the same kind, with one difference:
+the unit vector $u_\mu$ exists even where the dust density vanishes.
+
+% -----------------------------------------------------------------------------
+\section{The clock in empty flat spacetime}\label{sec:vacua}
+
+Take Minkowski spacetime and a clock with no potential. The stress-energy tensor
+of the clock is $\varepsilon\,u_\mu u_\nu$, so with $\varepsilon = 0$ spacetime
+stays flat and the clock field is any solution of
+\begin{equation}
+  \eta^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1 .
+\end{equation}
+Three remarks follow.
+
+\paragraph{The empty clock is invisible.} With $\varepsilon = 0$ the field
+$\varphi$ carries no energy, no momentum and no stress, and it couples to nothing
+else. Its frame exists mathematically and has no effect whatever. \emph{The
+preferred frame is observable only through the dust density $\varepsilon$ and
+the potential $V$.} There is no ``\ae ther wind'' in a region without dark
+matter.
+
+\paragraph{No clock respects the whole Poincar\'e group.} Invariance under
+translations requires $u_\mu$ constant, and a constant timelike vector is moved by
+every boost. The uniform clocks $\varphi = \gamma(t-\mathbf v\!\cdot\!\mathbf x)$
+keep translations and rotations and break the three boosts. They form a family
+of equivalent vacua, labelled by the velocity $\mathbf v$.
+
+\paragraph{The Milne clock keeps the boosts instead.} The field
+\begin{equation}
+  \varphi = \sqrt{t^2 - \mathbf x^2}
+\end{equation}
+satisfies the constraint and is invariant under all Lorentz transformations about
+the origin. It breaks translations: its flow lines diverge from one event, with
+expansion $\theta = 3/\varphi$. It is the proper time of the Milne universe, and
+it exists only inside the future light cone of that event. A clock can be
+homogeneous or boost invariant, not both.
+
+\medskip
+\noindent
+Which of these configurations is realised is not decided by the laws. It is an
+initial condition, and in our universe it is set, with everything else, by
+whatever produced the primordial perturbations.
+
+% -----------------------------------------------------------------------------
+\section{A superfluid that makes no sound}\label{sec:superfluid}
+
+The uniform clock $\varphi = t$ is invariant under spatial translations and
+rotations. It is not invariant under time translations, nor (when $V=0$) under
+the shift $\varphi\to\varphi+c$ which is a symmetry of the action; it is
+invariant under the combination of the two. This pattern,
+\begin{equation}
+  \text{time translations}\times\text{shift}\;\to\;\text{diagonal},
+  \qquad\text{boosts broken},
+\end{equation}
+is exactly that of a relativistic superfluid~\cite{Nicolis2015}. Three boosts
+and one more generator are broken, and there is a single field: for spacetime
+symmetries the number of Goldstone modes is smaller than the number of broken
+generators~\cite{LowManohar2002}.
+
+In a superfluid that single mode is the phonon. For the clock, write
+$\varphi = t+\pi$. The constraint gives
+\begin{equation}
+  \dot\pi = \tfrac12\big[(\nabla\pi)^2 - \dot\pi^2\big],
+\end{equation}
+with no linear term on the right. To first order $\dot\pi = 0$: a perturbation of
+the clock does not propagate. It stays where it is, and moves only at second
+order, by the Hamilton--Jacobi flow of free particles.
+
+\begin{keyresult}
+\textbf{The dark clock is the limit of a superfluid in which the speed of sound
+vanishes.} The constraint replaces the kinetic term that would make the phonon
+propagate~\cite{LimSawickiVikman2010}. The Goldstone mode of the broken boosts is
+the displacement of the dust.
+\end{keyresult}
+
+\noindent
+This is the third degree of freedom counted in Chapter~\ref{ch:constraints}, seen
+from the side of symmetry. A potential $V(\varphi)$ breaks the shift symmetry
+explicitly; the pattern then loses the diagonal generator, and energy is no
+longer conserved in the clock frame. This is the exchange between the dust and
+the vacuum energy of Chapter~\ref{ch:thermo}.
+
+% -----------------------------------------------------------------------------
+\section{Relatives: \ae ther, khronon, Ho\v{r}ava}\label{sec:relatives}
+
+Several theories of gravity contain a dynamical preferred frame. It is useful to
+place the clock among them.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Theory} & \textbf{Preferred structure} & \textbf{Kinetic terms of the frame}
+ & \textbf{Graviton speed} \\
+\midrule
+Einstein--\ae ther~\cite{JacobsonMattingly2001} & unit timelike vector $u^\mu$ &
+ four couplings $c_{1\ldots4}$ & $\neq 1$ in general \\
+Khronometric~\cite{BlasPujolasSibiryakov2011} & foliation,
+ $u_\mu\propto\partial_\mu T$ & three couplings & $\neq 1$ in general \\
+Projectable Ho\v{r}ava, infrared~\cite{Mukohyama2009} & foliation with
+ $N = N(t)$ & one coupling $\lambda$ & $1$ \\
+\textbf{Dark clock} & foliation with unit lapse,
+ $u_\mu = -\partial_\mu\varphi$ & \textbf{none} & $\mathbf 1$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+In the khronometric theory the scalar $T$ labels the leaves of the foliation and
+can be reparametrised freely; only the foliation is physical. For the clock the
+value of $\varphi$ is physical as well: it is the proper time between leaves.
+The clock is the special case in which the lapse is fixed to one.
+
+The closest relative is the infrared limit of projectable Ho\v{r}ava gravity. In
+that theory the Hamiltonian constraint is not local but global, and the local
+constraint of general relativity is recovered up to an integration ``constant''
+which is a function of position and behaves as pressureless dust: dark matter as
+an integration constant~\cite{Mukohyama2009}. The \ae ther theory restricted to a
+gradient, $u_\mu\propto\partial_\mu\varphi$, is equivalent to this
+limit~\cite{JacobsonSperanza2014}; for $\lambda\neq1$ the fluid has a small
+speed of sound, and for $\lambda = 1$ it is the dust of mimetic
+gravity~\cite{Ramazanov2016}. The parallel with Part~I is exact: there the dust
+appeared when the trace equation was released; here it appears when the
+Hamiltonian constraint is.
+
+What distinguishes the clock within this family is that the frame has no kinetic
+terms of its own. Every coupling $c_i$ or $\lambda - 1$ that the other theories
+allow is a term of the form $(\nabla_\mu u_\nu)^2$ in the action; it gives the
+frame a stiffness, a speed of sound, and observable preferred-frame effects. The
+clock has none of them. This is a choice, and the experiments below are the
+reason for it.
+
+% -----------------------------------------------------------------------------
+\section{What experiments say}\label{sec:lorentz-tests}
+
+\subsection{Gravity}
+
+In the solar system and around pulsars, preferred-frame effects in gravity are
+described by the post-Newtonian parameters $\alpha_1$ and $\alpha_2$, which
+vanish in general relativity~\cite{Will2014}.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Bound} & \textbf{From} \\
+\midrule
+$\hat\alpha_1$ & $-0.4^{+3.7}_{-3.1}\times10^{-5}$ (95\%) &
+  binary pulsars~\cite{ShaoWex2012} \\
+$|\hat\alpha_2|$ & $<1.6\times10^{-9}$ (95\%) &
+  spin of solitary pulsars~\cite{Shao2013} \\
+$c_{\rm gw}-1$ & between $-3\times10^{-15}$ and $+7\times10^{-16}$ &
+  GW170817 and its gamma-ray burst~\cite{GW170817GRB} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+These bounds are severe for the \ae ther and khronometric theories: after
+GW170817 and the pulsar data, only a thin slice of their parameter space
+survives~\cite{Gupta2021}.
+
+For the clock without higher-derivative terms the prediction is simple. The
+theory is general relativity with a pressureless, irrotational fluid and a
+potential (Chapter~\ref{ch:constraints}). Gravitational waves travel on the light
+cone, and
+\begin{equation}
+  \alpha_1 = \alpha_2 = 0,\qquad c_{\rm gw} = 1,
+\end{equation}
+exactly, as for any cold dark matter. The potential adds a vacuum energy that
+varies on the Hubble scale; its local effects are of order $(r/L_H)^2$, which is
+$10^{-30}$ for the Earth's orbit.
+
+\begin{keyresult}
+\textbf{The clock passes every gravitational test of Lorentz invariance for the
+reason that cold dark matter does}: its frame acts on the rest of the world only
+through its energy density. The tests become constraints as soon as a term
+$(\nabla_\mu\nabla_\nu\varphi)^2$ is added to the action, and they then exclude
+all but special combinations~\cite{Casalino2018}.
+\end{keyresult}
+
+\noindent
+This matters for the rest of the series. The completions of the clock at small
+scales considered in \emph{Book Zero} (a speed of sound, a gradient term) are
+precisely of the kind that these experiments constrain, and each of them has to
+be checked against the table above.
+
+\subsection{Matter}
+
+The tests of Lorentz invariance in the matter sector are more precise still:
+comparisons of clocks, resonators and spin-polarised samples bound many
+coefficients of Lorentz violation far below
+$10^{-20}$~\cite{KosteleckyRussell2011}. Any direct coupling of $u_\mu$ to
+the fields of the Standard Model, such as a term
+$u^\mu u^\nu\,\bar\psi\gamma_\mu\partial_\nu\psi$, would be seen at once.
+
+The clock has no such coupling: it is the conformal mode of the one metric to
+which all matter couples. Two consequences are worth stating.
+
+\paragraph{One light cone.} All species propagate on the same metric and have the
+same limiting speed. Theories in which different species have different limiting
+speeds allow, in the presence of a black hole, processes that decrease the total
+entropy~\cite{DubovskySibiryakov2006,Eling2007}. The clock is not exposed to this
+objection, and the thermodynamics of horizons of Chapter~\ref{ch:horizons} is
+safe.
+
+\paragraph{No protection is needed, but none is proven.} A Lorentz violation
+present at high energy generically reappears at low energy through quantum
+corrections, without suppression~\cite{Collins2004}. For the clock the only
+bridge to matter is gravity, so any such effect is suppressed by powers of the
+Planck mass and by the dust density. We have not computed it, and the statement
+that it is negligible is an expectation, not a result.
+
+\subsection{Where the frame is}
+
+If the clock is the dark matter, its frame can be located.
+
+\begin{itemize}
+\item \textbf{On large scales} it is the rest frame of dark matter, which for
+  adiabatic perturbations coincides with that of the microwave background. The
+  Solar System moves through it at $370~{\rm km\,s^{-1}}$, and the clock field
+  advances faster than our proper time by $\gamma - 1 = 7.6\times10^{-7}$
+  (Chapter~\ref{ch:time}).
+\item \textbf{That the two frames coincide is testable.} The dipole in the counts
+  of distant sources must match the dipole of the microwave background. Current
+  measurements with quasars find a dipole about twice as large as expected, at
+  nearly five standard deviations~\cite{Secrest2021}. This tension concerns every
+  cosmological model and is not specific to the clock.
+\item \textbf{Inside a galaxy} there is no single frame. The dust has crossed
+  itself many times, several streams pass through every point, and the clock field
+  is multi-valued (Section~\ref{sec:limits-time}). The question ``how fast are we
+  moving through the clock?'' has a clean answer on cosmological scales and none
+  in the laboratory.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{The frame and the information}\label{sec:frame-info}
+
+This book has used the clock frame twice in an essential way, and it is fair to
+ask whether the results depend on it illegitimately.
+
+\paragraph{The entropy of a region does not depend on a slice.} The reduced state
+of a field in a region, and its entropy, are properties of the causal diamond of
+the region. Any spacelike surface with the same edge gives the same
+entropy. In this sense entanglement entropy is covariant.
+
+\paragraph{The choice of the diamond does.} To speak of ``a ball of radius
+$\ell$ around a point'' one must say in which frame the ball is at rest. In the
+vacuum of flat spacetime all choices are equivalent. In a state containing
+matter they are not: two balls of the same radius in relative motion are
+different diamonds, containing different energies. The saturation $I$ and the
+trace law of Chapter~\ref{ch:tracelaw} were defined with balls at rest on the
+slices of the clock. That is where the breaking of Lorentz invariance enters this
+book, and it enters through the state of the universe, as it should.
+
+\paragraph{A scalar after all.} Because the frame is defined by a field, every
+quantity ``measured in the clock frame'' can be written covariantly. The energy
+density seen by the clock is $T_{\mu\nu}\,\partial^\mu\varphi\,\partial^\nu\varphi$,
+the expansion is $-\Box\varphi$, and the saturation, being built from such
+objects, is a scalar function on spacetime. Nothing is frame dependent in the sense of
+depending on coordinates. What would be a coordinate choice in general relativity
+is here the value of a physical field.
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch11-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & the breaking is spontaneous, with the pattern of a
+superfluid of zero sound speed; the clock is the unit-lapse member of the family of
+foliation theories, and coincides with the infrared limit of projectable
+Ho\v{r}ava gravity at $\lambda=1$; without higher-derivative terms, $\alpha_1=\alpha_2=0$ and
+$c_{\rm gw}=1$.\\
+\textbf{Elementary remarks} & the empty clock is unobservable; a clock is
+homogeneous or boost invariant, not both.\\
+\textbf{Constraint on the programme} & any completion that gives the clock
+gradient terms must pass the pulsar and gravitational-wave bounds.\\
+\textbf{Not computed} & Lorentz violation induced in matter by graviton
+loops.\\
+\bottomrule
+\end{tabular}}
+\end{center}

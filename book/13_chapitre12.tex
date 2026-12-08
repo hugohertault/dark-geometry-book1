@@ -1,0 +1,274 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 12: Quantising with a Constrained Conformal Mode
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% =============================================================================
+
+\chapter{Quantising with a Constrained Conformal Mode}\label{ch:quantum}
+
+\begin{flushright}\itshape
+``The conformal mode was never a particle.\\
+Constraining it cannot remove what it did not cause.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The conformal mode has a bad reputation in quantum gravity. Its kinetic term has
+the wrong sign, the Euclidean action is unbounded below because of it, and it is
+tempting to conclude that the difficulties of quantum gravity come from this one
+variable, so that a theory which constrains it would be better behaved. This
+chapter examines the idea honestly. The conclusion is negative on the main point
+and positive on three smaller ones.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+A review of established results, applied to the clock. The ultraviolet
+divergences of gravity are carried by the two polarisations of the graviton, not
+by the conformal mode: constraining the conformal mode does not make gravity
+finite. The remark that the clock has no quanta and no zero-point energy
+(Section~\ref{sec:noquanta}) is elementary and is ours. The link with a
+renormalisable theory (Section~\ref{sec:horava-uv}) is a conjecture$^\dag$ of the
+literature, with known difficulties.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{What is known about quantum gravity at low energy}\label{sec:eft}
+
+Three results frame the discussion.
+
+\paragraph{One loop.} Pure gravity is finite at one loop on
+shell~\cite{tHooftVeltman1974}: the only possible counterterms, $R^2$ and
+$R_{\mu\nu}R^{\mu\nu}$, vanish when the vacuum equations hold, and the remaining
+combination is a total derivative in four dimensions. With matter the finiteness
+is lost.
+
+\paragraph{Two loops.} At two loops a divergence appears that no redefinition
+can remove~\cite{GoroffSagnotti1986,vandeVen1992}. It is proportional to
+\begin{equation}
+  \sqrt{-g}\;R_{\mu\nu}{}^{\rho\sigma}R_{\rho\sigma}{}^{\alpha\beta}
+  R_{\alpha\beta}{}^{\mu\nu},
+  \label{eq:GS}
+\end{equation}
+which on shell is the cube of the Weyl tensor. General relativity is not
+perturbatively renormalisable.
+
+\paragraph{Effective field theory.} This does not prevent predictions. Treated as
+an effective theory below the Planck scale, quantum gravity gives finite,
+parameter-free results at low energy~\cite{Donoghue1994}. The best known is the
+correction to the potential between two masses~\cite{BjerrumBohr2003},
+\begin{equation}
+  V(r) = -\frac{Gm_1m_2}{r}\left[1 + 3\,\frac{G(m_1+m_2)}{rc^2}
+  + \frac{41}{10\pi}\,\frac{\ell_P^2}{r^2}\right].
+\end{equation}
+The last term is quantum. At one metre it is $3\times10^{-70}$. Quantum gravity
+at low energy is a well-defined theory whose effects are unobservably small; the
+open problem is at the Planck scale.
+
+% -----------------------------------------------------------------------------
+\section{The conformal mode in the path integral}\label{sec:cfp}
+
+Chapter~\ref{ch:trace} showed that in the Einstein--Hilbert action the conformal
+mode has a kinetic term of the wrong sign~\eqref{eq:L-sigma}. In the Euclidean
+path integral this makes the action unbounded below: a rapidly varying conformal
+factor lowers it without limit. The original remedy was to rotate the contour of
+integration of the conformal factor~\cite{GHP1978}.
+
+The understanding reached later is the one of Chapter~\ref{ch:constraints}. The
+conformal mode is not a degree of freedom. It is fixed by the Hamiltonian
+constraint, through the Lichnerowicz--York equation~\eqref{eq:LY}, and when the
+path integral is written over the physical variables with the correct measure
+the wrong-sign term is cancelled by a Jacobian~\cite{MazurMottola1990}. The
+instability was an artefact of treating a constrained variable as free.
+
+\begin{keyresult}
+\textbf{In general relativity the conformal mode is already constrained.} It does
+not propagate, it has no quanta, and its wrong-sign kinetic term signals a
+constraint, not a ghost. The physical states of the graviton are transverse and
+traceless: they belong to the shape $\hat g_{\mu\nu}$.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Why constraining the conformal mode does not cure the ultraviolet}
+\label{sec:no-cure}
+
+The claim that a theory with a constrained conformal mode is finite fails for a
+reason that can now be stated in one sentence: the divergence~\eqref{eq:GS} is
+not produced by the conformal mode.
+
+\begin{itemize}
+\item The divergence is a property of the scattering of four physical gravitons
+  of helicity $\pm2$. It can be computed from unitarity, using only on-shell
+  states~\cite{Bern2017}, among which the conformal mode does not appear.
+\item The operator~\eqref{eq:GS} is built on shell from the Weyl tensor alone,
+  that is, from the part of the curvature that the shape determines.
+\item The cleanest test is unimodular gravity, where the volume element is fixed
+  from the start. Its one-loop effective action coincides with that of general
+  relativity~\cite{Ardon2018}, and the equivalence of the two perturbative
+  expansions is argued to hold in general~\cite{PadillaSaltas2015}. Where
+  differences have been claimed, they concern the cosmological constant and the
+  treatment of global modes~\cite{Bufalo2015}, not the ultraviolet behaviour.
+\end{itemize}
+
+\noindent
+What the release of the conformal mode changes is the infrared, not the
+ultraviolet. In the trace-free equations~\eqref{eq:tracefree} a constant vacuum
+energy does not gravitate: the quantum corrections to the vacuum energy, of
+whatever size, drop out, and the cosmological constant is an integration
+constant~\cite{Weinberg1989}. This is the one place where the status of the
+conformal mode matters for a quantum problem. It replaces the question ``why is
+the vacuum energy small?'' by ``why is this integration constant small?''. That
+is a change in the nature of the problem and not a solution of it. For the
+clock with a potential there is in addition a degeneracy: a constant vacuum
+energy can be absorbed in $V(\varphi)\to V(\varphi)+{\rm const}$, so the constant
+part of the potential is not predicted either.
+
+% -----------------------------------------------------------------------------
+\section{The clock has no quanta}\label{sec:noquanta}
+
+The local release adds one degree of freedom. What does it become in the quantum
+theory?
+
+Take the clock on flat spacetime with a uniform dust density
+$\bar\varepsilon$, and write $\varphi = t+\pi$,
+$p_\varphi = \bar\varepsilon+\delta p$. The Hamiltonian
+density~\eqref{eq:H-clock}, $p_\varphi\sqrt{1+(\nabla\varphi)^2}$, expanded to
+second order is
+\begin{equation}
+  \mathcal H = \bar\varepsilon + \delta p
+  + \frac{\bar\varepsilon}{2}\,(\nabla\pi)^2 + \ldots
+  \label{eq:H2-clock}
+\end{equation}
+A field with quanta has a quadratic Hamiltonian of the form
+$\tfrac12(\delta p^2 + \omega_k^2\pi^2)$ for each wave number: an oscillator.
+Here the term $\delta p^2$ is absent. The equations of motion are
+\begin{equation}
+  \dot\pi = 0,\qquad \dot{\delta p} = \bar\varepsilon\,\nabla^2\pi ,
+\end{equation}
+so that $\pi$ is frozen and $\delta p$ grows linearly: the frequency vanishes for
+every wave number. With gravity the density contrast obeys
+$\ddot\delta = 4\pi G\bar\varepsilon\,\delta$, an inverted oscillator. In neither
+case is there a ground state around which particles could be defined.
+
+\begin{keyresult}
+\textbf{The clock is a field without particles.} Its quadratic Hamiltonian has no
+oscillators, hence no Fock space, no quanta and no zero-point energy: the sum
+$\sum_k\tfrac12\hbar\omega_k$ vanishes term by term. Adding the clock to gravity
+adds nothing to the vacuum energy at this order, and no new particle to look
+for.
+\end{keyresult}
+
+\noindent
+This is the quantum counterpart of the vanishing speed of sound of
+Chapter~\ref{ch:lorentz}, and the reason why this series speaks of a clock and not
+of a boson. Two limitations must be stated. First, the same property means that
+the interactions of the clock cannot be treated as small corrections to a free
+theory: at $\bar\varepsilon\to0$ the quadratic Hamiltonian vanishes altogether and
+the expansion breaks down. The quantum theory of the clock is that of
+Chapter~\ref{ch:schrodinger}, a Schr\"odinger equation in clock time, and not a
+theory of scattering. Secondly, the Hamiltonian is linear in $p_\varphi$ and
+unbounded below unless $p_\varphi\ge0$ is preserved
+(Section~\ref{sec:positivity}); in the quantum theory this is a condition on
+states that has to be imposed.
+
+Any completion that gives the clock a speed of sound changes this. It adds a
+$\delta p^2$ term, quanta, and a zero-point energy; and for the higher-derivative
+completions studied so far the new mode has the wrong sign of kinetic or of
+gradient energy~\cite{Firouzjahi2017,Langlois2018}. The absence of quanta is a
+property of the pure dust only.
+
+% -----------------------------------------------------------------------------
+\section{The anomaly: where quantum fields act on the conformal mode}
+\label{sec:anomaly-sigma}
+
+There is one quantum effect that speaks directly to the conformal mode. For
+massless fields the classical trace vanishes, $T = 0$, and the conformal mode is
+not sourced (Section~\ref{sec:trace}). Quantum mechanically the trace does not
+vanish: in a curved background
+\begin{equation}
+  \langle T^\mu{}_\mu\rangle = c\,W^2 - a\,E_4 ,
+\end{equation}
+with $W^2$ the square of the Weyl tensor, $E_4$ the Euler density, and $a$, $c$
+numbers that count the fields~\cite{Duff1994}. The coefficient $a$ is the one that
+appeared in Chapter~\ref{ch:trace} as the universal logarithmic term of the
+entanglement entropy of a ball. \emph{The same number measures the entanglement
+of the vacuum and the quantum source of the conformal mode.} This is the most
+solid bridge between information and the conformal mode that we know.
+
+Its consequences have been explored in two directions. Integrating the anomaly
+gives a non-local action in which the conformal factor acquires fourth-order
+dynamics of its own, and it has been proposed that these make it a physical
+field at cosmological scales~\cite{AntoniadisMottola1992,Mottola2010}$^\dag$.
+For the dark clock the effect is of a different kind: the trace equation is not
+imposed, so the anomaly is not a constraint on the geometry. It is absorbed, with
+the rest of the trace, in the dust density $\varepsilon$. In the present universe
+it is of order $H^4$ against $H^2/G$: a correction of relative size
+$G H^2\sim10^{-122}$, of no observable consequence. It becomes comparable to the
+classical terms only near the Planck curvature, which is the subject of
+Chapter~\ref{ch:bounce}.
+
+% -----------------------------------------------------------------------------
+\section{A renormalisable relative$^\dag$}\label{sec:horava-uv}
+
+If constraining the conformal mode does not improve the ultraviolet, something
+else must. One known route passes close to the clock.
+
+Ho\v{r}ava gravity gives up Lorentz invariance at high energy: time and space
+scale differently, and terms with six spatial derivatives make the theory
+power-counting renormalisable. In its projectable version, in which the lapse
+depends on time only, perturbative renormalisability has been
+proved~\cite{Barvinsky2016}, and the couplings have been found to be
+asymptotically free in $2+1$ dimensions~\cite{Barvinsky2017} and to have
+asymptotically free fixed points in $3+1$~\cite{Barvinsky2022}. It is one of the very few unitary quantum field theories of the metric in four
+dimensions for which this has been shown.
+
+Chapter~\ref{ch:lorentz} recalled that the infrared limit of this theory at
+$\lambda = 1$ is general relativity plus a pressureless dust: the clock.
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\textbf{Conjecture$^\dag$ (ultraviolet completion).}
+The dark clock is the infrared remnant of the preferred foliation of a
+renormalisable theory of gravity of the projectable Ho\v{r}ava type. The dust
+is the integration ``constant'' of the global Hamiltonian constraint.}}
+\end{center}
+
+\noindent
+The conjecture is attractive because it would give a single origin to the
+clock, to the preferred frame and to the finiteness. It faces three known
+difficulties, none of them solved.
+\begin{enumerate}
+\item \textbf{The flow to $\lambda=1$.} Away from $\lambda = 1$ the scalar mode
+  has either a ghost or a gradient instability, and the approach to $\lambda = 1$
+  is strongly coupled~\cite{Ramazanov2016}. Whether the renormalisation group
+  flow reaches the dust limit is not known.
+\item \textbf{Lorentz invariance of matter.} A violation at the Planck scale
+  feeds down to low energy through loops~\cite{Collins2004}. The bounds of
+  Chapter~\ref{ch:lorentz} require a mechanism that protects the matter sector.
+\item \textbf{Caustics.} The infrared dust forms caustics, as does the clock;
+  the higher-derivative terms are expected to regulate them, which has been
+  argued~\cite{Mukohyama2009caustic} and not demonstrated in general.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch12-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & gravity is a predictive effective theory at low energy and
+is not renormalisable; the conformal mode is constrained already in general
+relativity; the divergences are carried by the graviton; the release of the
+conformal mode makes vacuum energy an integration constant; the anomaly
+coefficient $a$ sources the conformal mode and counts entanglement.\\
+\textbf{Elementary remark} & the clock has no oscillators: no quanta, no
+zero-point energy.\\
+\textbf{Conjecture$^\dag$} & the clock as infrared limit of a renormalisable
+theory with a preferred foliation.\\
+\textbf{Not claimed} & that a constrained conformal mode makes quantum gravity
+finite at one, two or any number of loops; that the cosmological constant problem
+is solved.\\
+\bottomrule
+\end{tabular}}
+\end{center}

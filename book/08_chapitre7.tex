@@ -1,0 +1,298 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Chapter 7: A Second Law for the Clock, and the Data
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: c = \hbar = k_B = 1; units 8\pi G = 1 where stated.
+% =============================================================================
+
+\chapter{A Second Law for the Clock, and the Data}\label{ch:secondlaw}
+
+\begin{flushright}\itshape
+``A law that cannot be wrong\\
+has told you nothing.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The trace law of Chapter~\ref{ch:tracelaw} does not predict the dark energy. It
+changes the question. Instead of a free potential $V(t)$, the dark clock now has a
+free function $I(t)$, the entanglement saturation of the Hubble diamond, and this
+function has a meaning. This chapter describes the history of $I$ in our
+universe, asks what law it might obey, states the simplest candidate, a second
+law, and confronts it with the data. It then looks for the places where that law
+breaks, and finds two.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The closure of Section~\ref{sec:closure} follows from the
+principle$^\dag$ of Chapter~\ref{ch:tracelaw}. The second law of
+Section~\ref{sec:law} is a further conjecture$^\dag$. The data analysis of
+Section~\ref{sec:data} is that of~\cite{Hertault2026b}, repeated independently
+for this book. Section~\ref{sec:fails} is new: it shows that the law cannot hold
+at all epochs, and tests a restricted form of it.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Closing the dark clock$^\dag$}\label{sec:closure}
+
+The dark-clock fluid has density $\varepsilon + V$ and pressure $-V$. Its trace is
+$-T^\mu{}_\mu = \varepsilon + 4V$; baryons add $\rho_b$, and radiation adds nothing.
+On the slices of the clock, the trace law for the Hubble diamond is
+exact (Section~\ref{sec:dS}) and reads
+\begin{equation}
+  I = \frac{\rho_{\rm tot} - 3p_{\rm tot}}{10\,\rho_{\rm tot}}
+    = \frac{1 - 3w_{\rm tot}}{10}
+  \quad\Longleftrightarrow\quad
+  V(t) = \frac{10\,I(t)\,\rho_{\rm tot} - \rho_b - \varepsilon}{4}.
+  \label{eq:closure}
+\end{equation}
+Together with Friedmann's equation and the exchange law
+$\dot\varepsilon + 3H\varepsilon = -\dot V$, the system is closed once $I(t)$ is
+given.
+
+\subsection{Three readings of $I$}
+
+The same number has three equivalent expressions, each exact:
+\begin{equation}
+  I = \frac{1-3w_{\rm tot}}{10} = \frac{1-q}{5} = \frac{R}{30H^2},
+  \label{eq:three}
+\end{equation}
+where $q = -\ddot aa/\dot a^2$ is the deceleration parameter and $R$ the scalar
+curvature. The saturation of the Hubble diamond is the curvature of spacetime in
+Hubble units, and it measures acceleration:
+\begin{equation}
+  \text{the expansion accelerates}\quad\Longleftrightarrow\quad I > \tfrac15 .
+\end{equation}
+
+\subsection{The history of $I$}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+epoch & radiation & $z=3400$ & $1100$ & $10$ & $2$ & $1$ & $0.64$ & today & de Sitter\\
+\midrule
+$I$ ($\Lambda$CDM) & $0$ & $0.050$ & $0.076$ & $0.100$ & $0.123$ & $0.165$ & $0.200$ & $0.307$ & $0.400$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+In the standard history the saturation rises from zero in the radiation era to a
+plateau $I = 1/10$ in the matter era, crosses $1/5$ when acceleration begins, and
+tends to $2/5$. Two properties of the dark clock are expressed by the endpoints.
+\begin{itemize}
+\item \textbf{No phantom.} The dust has $\varepsilon\ge0$, hence
+  $w_{\rm tot}\ge-1$, hence $I\le2/5$: the bound on the saturation and the absence
+  of phantom behaviour are the same statement, and both are the condition for the
+  Hubble diamond to fit inside the event horizon (Section~\ref{sec:dS}).
+\item \textbf{No early dark energy.} In the radiation era $I\to0$: the law leaves
+  no room for a potential, in agreement with the failure of mimetic early dark
+  energy to raise $H_0$ (\emph{Book Zero}, Chapter~9).
+\end{itemize}
+
+\subsection{What the closure does not do}
+
+It does not fix $\Lambda$. A constant $I$ gives a vacuum energy that follows
+$H^2$, which the data exclude; a function $I(t)$ that rises from $0.1$ to $0.3$
+around $z\sim1$ encodes the cosmic coincidence without explaining it. Nor does it
+separate the dust from the potential: only the combination $\varepsilon + 4V$
+enters, so the dark degeneracy of \emph{Book Zero} remains. The closure becomes
+predictive only with a law for $I(t)$.
+
+% -----------------------------------------------------------------------------
+\section{A second law$^\dag$}\label{sec:law}
+
+If $I$ measures how much of the entropy of a horizon is carried by entanglement,
+the simplest conjecture is that it does not decrease:
+\begin{equation}
+  \frac{dI}{dt}\ge0
+  \quad\Longleftrightarrow\quad
+  \frac{dw_{\rm tot}}{dt}\le0
+  \quad\Longleftrightarrow\quad
+  j\ge q\,(1+2q),
+  \label{eq:secondlaw}
+\end{equation}
+with $j = \dddot a\,a^2/\dot a^3$ the jerk. The three forms are equivalent
+by~\eqref{eq:three}. The last one involves only the kinematics of the expansion
+and can be tested without any model.
+
+This is not the generalised second law of Chapter~\ref{ch:entropy}. That law
+concerns the area of the horizon, $A = 4\pi/H^2$, which grows whenever
+$\dot H\le0$, that is for $w_{\rm tot}\ge-1$: it is the no-phantom condition. The
+conjecture~\eqref{eq:secondlaw} is stronger. It is a statement about the
+\emph{ratio} $I$, and it has no proof.
+
+In $\Lambda$CDM, with matter, radiation and a constant, $w_{\rm tot}$ falls
+monotonically from $1/3$ to $-1$ and the law is satisfied at all times. A dark
+energy that ``thaws'', whose equation of state rises back towards zero, would
+violate it once it dominates.
+
+% -----------------------------------------------------------------------------
+\section{The test against the data}\label{sec:data}
+
+The law was confronted with DESI DR2 baryon acoustic
+oscillations~\cite{DESI2025}, the Pantheon+ supernovae~\cite{Brout2022} and
+Planck distance priors~\cite{Chen2019}, in~\cite{Hertault2026b}. The dark-energy
+density is left free at four nodes ($z = 0.5,\,1,\,1.5,\,2.5$) joined by a cubic
+spline, so that no parametric form such as $w_0w_a$ is imposed and $w$ is
+continuous.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lr@{}}
+\toprule
+$\chi^2_{\min}$, $\Lambda$CDM & $1422.0$ \\
+$\chi^2_{\min}$, free nodes (four more parameters) & $1410.0$ \\
+$\chi^2_{\min}$, free nodes with the law imposed & $1410.0$ \\
+fraction of the posterior obeying the law on $0<z<2$ & $0.48$ \\
+redshift of the violations & $0.76$--$0.81$ \\
+relative drop of $I$ in the violations (median) & $0.9\%$ \\
+$I$ today & $0.294\pm0.011$ \\
+fraction of the posterior with $I$ increasing today & $1.00$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Four conclusions.
+\begin{enumerate}
+\item \textbf{The law costs nothing.} The best fit obeys it. The preference of
+  the data for dynamical dark energy is obtained without violating it.
+\item \textbf{The data do not decide.} About half of the posterior obeys the law.
+  The other half violates it only slightly, and always at the same place.
+\item \textbf{The sensitive place is $z\simeq0.8$,} where $I$ shows a plateau
+  between $z\simeq0.5$ and $1$. This is where the reconstructed potential of the
+  clock reaches its maximum and the flow of energy between dust and potential
+  reverses (\emph{Book Zero}, Chapter~3). A real dip of $I$ there would refute the
+  law. A plateau is allowed.
+\item \textbf{Today $I$ is increasing,} in every sample.
+\end{enumerate}
+
+\begin{keyresult}
+\textbf{Prediction$^\dag$.} If the second law holds at late times, the thawing of
+dark energy suggested by extrapolating the $w_0w_a$ fit must stop: $w_{\rm tot}$
+cannot rise in the future. Equivalently, $j\ge q(1+2q)$ at $z<0.3$. Low-redshift
+supernovae and the next data releases can test this.
+\end{keyresult}
+
+\noindent
+The analysis was repeated from scratch for this book, with the same data and an
+independent chain. It reproduces the figures of the table: $\chi^2_{\min} =
+1410.0$, a fraction $0.48$ of the posterior obeying the law, violations at
+$z = 0.79\pm0.03$, and $I = 0.295\pm0.011$ today.
+
+One caution on the statistics. The prior on four free nodes produces very wiggly
+histories, almost none of which is monotonic. The ratio of posterior to prior
+fractions is therefore large, but it is not a Bayes factor in favour of the law
+and should not be quoted as one.
+
+% -----------------------------------------------------------------------------
+\section{Where the law fails}\label{sec:fails}
+
+\emph{This section is new.} A law of nature should hold at all epochs. The second
+law~\eqref{eq:secondlaw}, taken literally, does not.
+
+\subsection{Mass thresholds in the radiation era}
+
+In the radiation era $w_{\rm tot} = 1/3$ only while all the particles in the
+plasma are relativistic. Each time the temperature falls through the mass of a
+species, that species has $p<\rho/3$ for a while, and then annihilates. During
+the episode $w_{\rm tot}$ dips below $1/3$ and comes back. For the
+electron--positron pairs, in a plasma of photons, neutrinos and pairs,
+\begin{equation}
+  I:\quad 0\;\longrightarrow\;0.0075\ \ (\text{at } T\simeq m_e/2.7)\;\longrightarrow\;0 ,
+\end{equation}
+that is, $w_{\rm tot}$ falls to $0.308$ and returns to $1/3$. The saturation rises
+and then \emph{falls}. The same happens, more strongly, at the QCD transition and
+at every other threshold of the Standard Model. These are small effects, but they
+are certain, and each one violates $dI/dt\ge0$.
+
+\subsection{Reheating}
+
+If the universe went through a phase of inflation, then $w_{\rm tot}\simeq-1$ and
+$I\simeq2/5$ during it, and $w_{\rm tot} = 1/3$, $I = 0$ after reheating. The
+saturation drops from its maximal value to zero. This is the largest possible
+violation.
+
+\subsection{What remains of the law}
+
+The honest conclusion is that $dI/dt\ge0$ is not a universal law for the total
+saturation of the Hubble diamond. Three weaker statements remain possible.
+\begin{enumerate}
+\item \textbf{A late-time regularity.} The law holds from the end of the last
+  threshold to today in the standard model, and the data of
+  Section~\ref{sec:data} are compatible with it. The prediction above then
+  stands as an empirical conjecture about the dark sector at $z<3$.
+\item \textbf{A law for the clock alone.} The violations above come from visible
+  matter. One may ask that the share of the saturation due to the clock,
+  \begin{equation}
+    I_{\rm clock} = \frac{\varepsilon + 4V}{10\,\rho_{\rm tot}}
+    = I - \frac{\rho_b}{10\,\rho_{\rm tot}},
+  \end{equation}
+  never decrease. As long as the potential is negligible,
+  $d\ln(\varepsilon/\rho_{\rm tot})/d\ln a = 3w_{\rm tot}>0$, so this quantity
+  grows through every threshold of the radiation era. Tested on the same chain
+  as the total law, it behaves in the same way: no cost in $\chi^2$, a fraction
+  $0.51$ of the posterior obeying it on $0<z<2$, violations at the same redshift
+  $z\simeq0.8$ with a median relative drop of $0.5\%$, and growth today in every
+  sample. The present data do not distinguish the two forms.
+
+  With the exchange equation $\dot\varepsilon+3H\varepsilon = -\dot V$, the
+  derivative can be written exactly:
+  \begin{equation}
+    \frac{dI_{\rm clock}}{dt} = \frac{3}{10\,\rho_{\rm tot}}
+    \Big[\dot V + H\big(w_{\rm tot}\,\varepsilon + 4(1+w_{\rm tot})\,V\big)\Big].
+    \label{eq:Iclock-dot}
+  \end{equation}
+  The restricted law is therefore a bound on how fast the potential may fall:
+  \begin{equation}
+    \dot V\;\ge\;-H\big[w_{\rm tot}\,\varepsilon + 4(1+w_{\rm tot})\,V\big].
+    \label{eq:Vdot-bound}
+  \end{equation}
+  A constant or rising potential always satisfies it once $w_{\rm tot}\ge0$. A
+  falling potential satisfies it if it falls no faster than
+  $V\propto a^{-4(1+w_{\rm tot})}$, that is, no faster than $a^{-16/3}$ in the
+  radiation era and $a^{-4}$ in the matter era. Today, with
+  $w_{\rm tot}\simeq-0.7$, the bound is $d\ln V/d\ln a\gtrsim-0.9$.
+\item \textbf{No law at all.} The saturation is a useful variable, with the clear
+  meanings~\eqref{eq:three}, and its history is simply what it is.
+\end{enumerate}
+Reheating is fatal to the law for the total saturation as a statement about
+all epochs, and leaves the first statement what it says it is, a regularity of
+late times. It is not fatal to the second: if inflation
+is driven by another field and the clock is a spectator
+(Chapter~\ref{ch:inflation}), then $I_{\rm clock}$ is negligible during inflation
+and at reheating, and grows from then on. The restricted law is, as far as we can
+tell, compatible with the whole history of the universe, the plateau at
+$z\simeq0.8$ being the one place where the data could contradict it.
+
+% -----------------------------------------------------------------------------
+\section{Summary}\label{sec:ch7-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Exact} & the identities $I = (1-3w_{\rm tot})/10 = (1-q)/5 = R/30H^2$;
+acceleration $\Leftrightarrow I>1/5$; no phantom $\Leftrightarrow I\le2/5$.\\
+\textbf{From the principle$^\dag$} & the closure~\eqref{eq:closure} of the dark
+clock.\\
+\textbf{Conjecture$^\dag$} & the second law~\eqref{eq:secondlaw}, as a late-time
+statement.\\
+\textbf{Data} & the law costs nothing in $\chi^2$; half of the posterior obeys
+it; violations cluster at $z\simeq0.8$ and are small; $I$ increases today.\\
+\textbf{Refuted as universal} & $dI/dt\ge0$ at all epochs: violated at every mass
+threshold of the radiation era, and at reheating.\\
+\textbf{Restricted form$^\dag$} & $dI_{\rm clock}/dt\ge0$: survives the thresholds,
+inflation and reheating, passes the same test against the data, and is
+equivalent to the bound~\eqref{eq:Vdot-bound} on the fall of the potential.\\
+\textbf{Open} & what fixes $I_{\rm clock}(t)$; the origin of the rise of $I$ at
+$z\sim1$.\\
+\bottomrule
+\end{tabular}}
+\end{center}

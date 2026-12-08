@@ -1,0 +1,111 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Appendix A: Formula reference
+% =============================================================================
+
+\chapter{Formula Reference}\label{app:formulas}
+
+\noindent
+The formulas of the book, by part, each with the place where it is derived and
+its status. Units $c=\hbar=k_B=1$; $M_P=(8\pi G)^{-1/2}$.
+
+\section*{Part I: volume and information}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Conformal split & $\displaystyle g_{\mu\nu} = e^{2\sigma}\hat g_{\mu\nu},\quad \det\hat g = -1$ & Ch.~\ref{ch:trace} \\[0.5ex]
+$\sigma$ under diffeomorphisms & $\displaystyle \delta\sigma = \xi^\mu\partial_\mu\sigma + \tfrac1D\partial_\mu\xi^\mu$ & Ch.~\ref{ch:trace} \\[0.5ex]
+Kinetic term (cosmology) & $\displaystyle \mathcal L_\sigma = -\tfrac{3}{8\pi G}\,e^{2\sigma}\dot\sigma^2$ & Ch.~\ref{ch:trace} \\[0.5ex]
+Trace equation & $\displaystyle R = -\tfrac{16\pi G}{D-2}\,T$ & Ch.~\ref{ch:trace} \\[0.5ex]
+Clock constraint & $\displaystyle g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$ & Ch.~\ref{ch:constraints} \\[0.5ex]
+Hamiltonian constraint & $\displaystyle \mathcal H^G + p_\varphi\sqrt{1+h^{ij}\partial_i\varphi\,\partial_j\varphi} + \sqrt h\,V + \mathcal H^{\rm m}\approx0$ & Ch.~\ref{ch:constraints} \\[0.5ex]
+Physical Hamiltonian & $\displaystyle \mathcal H_{\rm phys} = \mathcal H^G + \sqrt h\,V(t) + \mathcal H^{\rm m}$ & Ch.~\ref{ch:constraints} \\[0.5ex]
+Relative entropy & $\displaystyle S(\rho\|\sigma) = \Delta\langle K\rangle - \Delta S\ge0$ & Ch.~\ref{ch:entropy} \\[0.5ex]
+Horizon entropy & $\displaystyle S_{\rm BH} = A/4G$ & Ch.~\ref{ch:entropy} \\[0.5ex]
+Saturation & $\displaystyle I\equiv S_{\rm ent}/S_{\rm BH}$ & Ch.~\ref{ch:entropy} \\[0.5ex]
+Grain of truth & $\displaystyle \sqrt{-g} = m(\mathbf x)/\varepsilon\quad\text{in clock coordinates}$ & Ch.~\ref{ch:pointwise} \\[0.5ex]
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section*{Part II: thermodynamics of spacetime}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Clausius on horizons & $\displaystyle G_{ab} + \Lambda g_{ab} = 8\pi G\,T_{ab},\ \ \Lambda\ \text{free}$ & Ch.~\ref{ch:thermo} \\[0.5ex]
+Non-conserved matter & $\displaystyle \partial_b\Lambda = 8\pi G\,\nabla^aT_{ab}$ & Ch.~\ref{ch:thermo} \\[0.5ex]
+First law of diamonds & $\displaystyle \delta H_{\rm m} = -\tfrac{\kappa}{8\pi G}(\delta A - k\,\delta V) - \tfrac{V_\kappa}{8\pi G}\,\delta\Lambda$ & Ch.~\ref{ch:thermo} \\[0.5ex]
+Trace law$^\dag$ & $\displaystyle I = \frac{8\pi G\,\ell^2(-T^\mu{}_\mu)}{(D-2)(D^2-1)}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
+Hubble diamond & $\displaystyle I = \frac{1-3w_{\rm tot}}{10} = \frac{1-q}{5} = \frac{R}{30H^2}$ & Ch.~\ref{ch:tracelaw}, \ref{ch:secondlaw} \\[0.5ex]
+Maximal slice, de Sitter & $\displaystyle \Phi_{\rm max} = (1-I)\frac{A}{4G} - \frac{3kV}{8G}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
+Closure$^\dag$ & $\displaystyle V = \tfrac14\big[10\,I\rho_{\rm tot} - \rho_b - \varepsilon\big]$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Second law$^\dag$ & $\displaystyle dI/dt\ge0\iff j\ge q(1+2q)$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Share of the clock & $\displaystyle I_{\rm clock} = \frac{\varepsilon+4V}{10\,\rho_{\rm tot}}$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Its derivative & $\displaystyle \dot I_{\rm clock} = \frac{3}{10\rho_{\rm tot}}\big[\dot V + H(w_{\rm tot}\varepsilon + 4(1+w_{\rm tot})V)\big]$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Black-hole clock & $\displaystyle ds^2 = -dT^2 + \big(dr + \sqrt{2GM/r}\,dT\big)^2 + r^2d\Omega^2,\ \ \varphi = T$ & Ch.~\ref{ch:horizons} \\[0.5ex]
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section*{Part III: time}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Schr\"odinger equation & $\displaystyle i\,\partial_t\Psi = \hat H_{\rm phys}\Psi,\quad t = \varphi$ & Ch.~\ref{ch:schrodinger} \\[0.5ex]
+Flat universe & $\displaystyle H_{\rm phys} = -\big(\tfrac12p^2 - \tfrac38\rho_\Lambda x^2\big),\quad x^2 = \tfrac83v$ & Ch.~\ref{ch:schrodinger} \\[0.5ex]
+Quantum dust universe & $\displaystyle \langle v\rangle = \tfrac34M(t-t_b)^2 + v_{\min},\quad v_{\min}\ge\tfrac{27}{64M}$ & Ch.~\ref{ch:schrodinger} \\[0.5ex]
+Observer and clock & $\displaystyle d\varphi/d\tau = \gamma$ & Ch.~\ref{ch:time} \\[0.5ex]
+Perturbed clock & $\displaystyle \dot\pi = \tfrac12\big[(\nabla\pi)^2 - \dot\pi^2\big]$ & Ch.~\ref{ch:lorentz} \\[0.5ex]
+Preferred-frame parameters & $\displaystyle \alpha_1 = \alpha_2 = 0,\quad c_{\rm gw} = 1$ & Ch.~\ref{ch:lorentz} \\[0.5ex]
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section*{Part IV: quantum theory and origins}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quadratic Hamiltonian & $\displaystyle \mathcal H = \bar\varepsilon + \delta p + \tfrac12\bar\varepsilon(\nabla\pi)^2 + \dots$ & Ch.~\ref{ch:quantum} \\[0.5ex]
+Scalaron & $\displaystyle \Box R = M^2\big(R + T/M_P^2\big)$ & Ch.~\ref{ch:inflation} \\[0.5ex]
+$R^2$ inflation & $\displaystyle n_s\simeq1-2/N,\quad r\simeq12/N^2$ & Ch.~\ref{ch:inflation} \\[0.5ex]
+Dust conservation & $\displaystyle \tfrac{d}{dt}(\varepsilon a^3) = -a^3\,\dot V$ & Ch.~\ref{ch:inflation} \\[0.5ex]
+Isocurvature & $\displaystyle \mathcal S = -3H_*\,\delta t_0\simeq-3\,\zeta\,H_*/H_{\rm inf}$ & Ch.~\ref{ch:inflation} \\[0.5ex]
+Limiting curvature$^\dag$ & $\displaystyle 3H^2 = \varepsilon\,(1-\varepsilon/\varepsilon_m)$ & Ch.~\ref{ch:bounce} \\[0.5ex]
+Minimal horizon entropy & $\displaystyle S_{\min} = \tfrac32\,\rho_{\rm Pl}/\varepsilon_m$ & Ch.~\ref{ch:bounce} \\[0.5ex]
+Local saturation & $\displaystyle \frac{8\pi G\rho R^2}{30} = \frac15\,\frac{GM}{R}$ & Ch.~\ref{ch:local} \\[0.5ex]
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section*{Numbers}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Where} \\
+\midrule
+saturation today & $I_0 = 0.295\pm0.011$ & Ch.~\ref{ch:secondlaw} \\
+$\chi^2$, $\Lambda$CDM and free potential & $1422.0$, $1410.0$ & Ch.~\ref{ch:secondlaw} \\
+fraction of the posterior obeying the second law & $0.48$ (total), $0.51$ (clock) & Ch.~\ref{ch:secondlaw} \\
+scalaron mass & $M\simeq1.3\times10^{-5}M_P$ & Ch.~\ref{ch:inflation} \\
+reheating temperature & $T_{\rm rh}\simeq3\times10^{9}$~GeV & Ch.~\ref{ch:inflation} \\
+dark matter per unit entropy & $\rho_{\rm dm}/s = 0.44$~eV & Ch.~\ref{ch:inflation} \\
+clock time, horizon to centre & $\tfrac23\,r_s/c$ & Ch.~\ref{ch:bounce} \\
+local dark matter density & $7\times10^{-25}~{\rm g\,cm^{-3}}$ & Ch.~\ref{ch:local} \\
+\bottomrule
+\end{tabular}}
+\end{center}

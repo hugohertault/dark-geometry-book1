@@ -1,0 +1,272 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity
+% Part III: Time
+% Chapter 9: The Problem of Time and the Clock
+% Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
+% Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit.
+% =============================================================================
+
+\chapter{The Problem of Time and the Clock}\label{ch:time}
+
+\begin{flushright}\itshape
+``Time is what a clock measures.\\
+The difficulty is to find the clock.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The field at the centre of this series was named a clock for a technical reason:
+its gradient has unit length, so it measures proper time along the dust
+(\emph{Book Zero}, Primer~2). Chapter~\ref{ch:constraints} showed that the name is
+also historically exact: the same field was introduced, almost twenty years before
+mimetic gravity, to solve the problem of time in canonical gravity. This chapter
+explains that problem, the known ways of addressing it, and where the clock
+stands among them. It also examines the proposal that time comes from
+information, which in its established form is the thermal time hypothesis.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+A review. The constructions are published; the chapter relates them to the dark
+clock. The problem of time is not solved here, and the limits of the clock as a
+time variable are stated in Section~\ref{sec:limits-time}.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{The problem}\label{sec:problem-time}
+
+In ordinary mechanics the Hamiltonian generates evolution in an external time. In
+general relativity there is no external time. The canonical analysis of
+Chapter~\ref{ch:constraints} gave a Hamiltonian that is a sum of constraints,
+\begin{equation}
+  H = \int d^3x\,\big(N\,\mathcal H + N^i\mathcal H_i\big)\approx0 ,
+\end{equation}
+which vanishes on every solution. The evolution it generates is a change of
+slicing, that is, a gauge transformation. Quantised in the manner of Dirac, the
+constraints become conditions on the state,
+\begin{equation}
+  \hat{\mathcal H}\,\Psi[h_{ij},\dots] = 0,
+  \label{eq:WdW}
+\end{equation}
+the Wheeler--DeWitt equation~\cite{DeWitt1967}. It contains no time derivative.
+The wave function of the universe does not evolve.
+
+This is the \emph{problem of time}~\cite{Isham1992,Kuchar1992}. It has several
+faces: there is no preferred time variable among the dynamical fields; different
+choices lead to inequivalent quantum theories; a Hilbert space with a conserved
+positive probability is not given in advance; and the observables that commute
+with all the constraints are constants of the motion, so that nothing seems to
+happen.
+
+% -----------------------------------------------------------------------------
+\section{Three strategies}\label{sec:strategies}
+
+\paragraph{Time from the geometry.} One may try to identify, among the
+gravitational variables themselves, a function that plays the role of time before
+quantisation. York's choice is the trace of the extrinsic curvature, conjugate to
+the local volume~\cite{York1972}: in cosmology it is the Hubble rate. The
+Hamiltonian constraint must then be solved for the momentum conjugate to the
+chosen time, which requires inverting the elliptic equation~\eqref{eq:LY}; no
+explicit Hamiltonian is known in general.
+
+\paragraph{Time from relations.} One may accept that there is no time, and that
+physics consists of correlations between dynamical quantities. In the
+construction of Page and Wootters~\cite{PageWootters1983}, a stationary state of a
+system and a clock contains, when conditioned on the reading of the clock, an
+ordinary Schr\"odinger evolution of the system. The clock is one of the
+subsystems. Its quality as a clock is a physical question.
+
+\paragraph{Time from matter.} One may add to gravity a matter field designed to
+serve as a clock, so that the Hamiltonian constraint can be solved for its
+momentum. This is the reference-fluid
+programme~\cite{KucharTorre1991,BrownKuchar1995}, and the dust of Brown and
+Kucha\v{r} is its simplest and most successful member.
+
+% -----------------------------------------------------------------------------
+\section{The clock as a solution}\label{sec:clock-solution}
+
+Chapter~\ref{ch:constraints} carried out the third strategy for the dark clock.
+In the gauge $\varphi = t$ the Hamiltonian constraint is solved for the momentum
+of the clock, and what remains is an ordinary Hamiltonian
+system~\eqref{eq:Hphys},
+\begin{equation}
+  \mathcal H_{\rm phys} = \mathcal H^G + \sqrt h\,V(t) + \mathcal H^{\rm m},
+\end{equation}
+with the momentum constraint as the only remaining
+constraint~\cite{HusainPawlowski2012}. Three of the four faces of the problem are
+answered.
+\begin{itemize}
+\item \textbf{There is a preferred time.} It is the clock field, a scalar, defined
+  wherever the dust flows regularly.
+\item \textbf{There is evolution.} The geometry evolves in clock time under a true
+  Hamiltonian, which does not vanish: its value is minus the density of the dust.
+\item \textbf{There are observables.} Any function of the canonical variables
+  invariant under spatial diffeomorphisms, evaluated at a given clock time, is an
+  observable: ``the volume of the universe when the clock reads $t$''.
+\end{itemize}
+The fourth face, the choice of Hilbert space, is the subject of the next chapter.
+
+In most uses of the reference-fluid idea the dust is a device, a fictitious
+medium added to make the mathematics work, and one must argue afterwards that it
+does not disturb the physics. In this series the situation is reversed. The dust
+is not added: it is the dark matter, and its density is measured.
+
+\begin{keyresult}
+\textbf{The clock of canonical gravity is observed.} The matter field that solves
+the problem of time in the reference-fluid approach is, in the dark-clock theory,
+the cold dark matter of cosmology. Its energy density is the momentum conjugate
+to time.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Two releases, two times}\label{sec:two-times}
+
+Chapter~\ref{ch:trace} described two ways of releasing the conformal mode: globally,
+which gives unimodular gravity and a cosmological constant, and locally, which
+gives the clock and its dust. Each release produces a time variable, and each
+dark component is the momentum conjugate to one of them.
+
+\paragraph{Global release: volume time.} In the covariant formulation of
+unimodular gravity by Henneaux and Teitelboim~\cite{HT1989}, the cosmological
+constant is a dynamical variable which the equations force to be constant, and its
+canonical conjugate is the four-volume of spacetime to the past of the slice,
+\begin{equation}
+  \{T_\Lambda,\Lambda\}\propto1,\qquad
+  T_\Lambda(t_2) - T_\Lambda(t_1) \propto \int_{t_1}^{t_2}d^4x\,\sqrt{-g}.
+\end{equation}
+The Wheeler--DeWitt equation becomes a Schr\"odinger equation in this
+time~\cite{Unruh1989,UnruhWald1989}.
+
+\paragraph{Local release: proper time.} For the clock, the conjugate pair is local,
+\begin{equation}
+  \{\varphi(\mathbf x),p_\varphi(\mathbf y)\} = \delta^3(\mathbf x-\mathbf y),
+  \qquad p_\varphi = \sqrt h\,\varepsilon ,
+\end{equation}
+and $\varphi$ is the proper time along the dust.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Global release} & \textbf{Local release} \\
+\midrule
+theory & unimodular gravity & dark clock \\
+what is released & one number & one function per point \\
+integration ``constant'' & $\Lambda$ & dust density $\varepsilon(\mathbf x)$ \\
+dark component & dark energy & dark matter \\
+conjugate time & four-volume & proper time of the dust \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Both columns are published results. Placed side by side they say something that
+neither says alone: \emph{in the trace sector, the dark components are the momenta
+conjugate to time.} Dark energy is conjugate to the volume of spacetime; dark
+matter is conjugate to proper time. With a potential $V(\varphi)$ the two are
+coupled, and the single clock carries both.
+
+% -----------------------------------------------------------------------------
+\section{Time from information: the thermal time hypothesis}\label{sec:thermal}
+
+The idea that time is not fundamental but arises from the statistical state of a
+system has a precise and published form. For any state $\rho$ of a quantum system
+there is a canonical one-parameter flow of the observables, the \emph{modular
+flow}, generated by the modular Hamiltonian $K = -\ln\rho$ of
+Section~\ref{sec:entropies}:
+\begin{equation}
+  A\;\longmapsto\;e^{iKs}\,A\,e^{-iKs}.
+\end{equation}
+Connes and Rovelli proposed that, in a theory without external time, this flow
+\emph{is} physical time: the state selects its own time, in which it is thermal
+at unit temperature~\cite{ConnesRovelli1994}. This is the thermal time
+hypothesis$^\dag$.
+
+Two examples show its content.
+\begin{itemize}
+\item \textbf{The Rindler wedge.} For the vacuum restricted to a wedge, $K$ is
+  $2\pi$ times the boost generator~\eqref{eq:K-rindler}. The modular flow is the
+  boost, and for an observer of acceleration $a$ the thermal time $s$ is related
+  to her proper time by $\tau = (2\pi/a)\,s$. The ratio of proper time to thermal
+  time is the inverse of the Unruh temperature.
+\item \textbf{A causal diamond.} For a conformal field in the vacuum, the modular
+  flow of a diamond is the flow of its conformal Killing vector, the vector
+  $\zeta$ of Chapter~\ref{ch:tracelaw}. An observer with a finite lifetime
+  attributes to the vacuum a temperature that depends on that
+  lifetime~\cite{MartinettiRovelli2003}.
+\end{itemize}
+
+\noindent
+The thermal time hypothesis and the clock are different answers to the question
+of time, and they should not be confused. Thermal time is defined by a state and
+by a region; it is the time in which the modular energy of
+Chapter~\ref{ch:tracelaw} is the Hamiltonian. Clock time is defined by a field;
+it is the time in which the gravitational Hamiltonian~\eqref{eq:Hphys} generates
+evolution. The principle of conformal equilibrium uses both: it evaluates the
+generator of thermal time, $K$, on a slice of constant clock time. Whether the
+two times can be related more deeply is an open question, and no formula of the
+type $d\tau\propto dS$ is derived or assumed in this book.
+
+% -----------------------------------------------------------------------------
+\section{What other observers read}\label{sec:observers}
+
+The clock field assigns a number to every event. Any observer can read it, and
+the rate at which it advances along her worldline, with four-velocity $v^\mu$, is
+\begin{equation}
+  \frac{d\varphi}{d\tau} = v^\mu\partial_\mu\varphi = -v^\mu u_\mu = \gamma\ge1,
+\end{equation}
+the Lorentz factor of the observer relative to the dust. The clock field advances
+faster than the proper time of any observer who moves with respect to the dust;
+the two agree only for comoving observers. Two cases:
+\begin{itemize}
+\item \textbf{In cosmology,} an observer with peculiar velocity $v$ sees the clock
+  run fast by $1 + v^2/2$: a part in $10^6$ for the Solar System.
+\item \textbf{Near a black hole,} the clock is the Painlev\'e--Gullstrand time
+  (Section~\ref{sec:clock-horizon}). For a static observer at radius $r$,
+  $d\varphi/d\tau = (1-2GM/r)^{-1/2}$: the usual gravitational time dilation is
+  the Lorentz factor between the static observer and the falling dust.
+\end{itemize}
+The clock does not replace the proper time of observers, which remains what
+atomic clocks measure. It provides a common reference to which all proper times
+can be compared, and it does so with a physical field instead of a coordinate
+convention.
+
+% -----------------------------------------------------------------------------
+\section{The limits of the clock}\label{sec:limits-time}
+
+\paragraph{It stops at caustics.} Where the flow lines of the dust cross, the
+surfaces of constant $\varphi$ cease to be regular and the gauge $\varphi = t$ fails.
+In our universe this happens inside every halo (\emph{Book Zero}, Chapter~6). As a
+time variable the clock is good on large scales and needs a completion on small
+ones.
+
+\paragraph{It breaks Lorentz invariance spontaneously.} The gradient of the clock
+selects a frame at every point. This is the subject of
+Chapter~\ref{ch:lorentz}.
+
+\paragraph{It orders, but has no arrow.} Without a potential, the equations of the
+clock are invariant under $\varphi\to-\varphi$. That the clock field increases towards the future of
+the expansion is a property of the solution. A candidate for an arrow, the growth
+of the saturation $I$, was examined in Chapter~\ref{ch:secondlaw}, with a mixed
+result.
+
+\paragraph{It does not dissolve the problem of time in general.} It solves it in a
+theory that contains the dust. Whether nature contains such a field is the
+empirical question of this whole series.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Established} & the problem of time; its solution by dust time; the
+conjugate pairs ($\Lambda$, four-volume) and ($\varepsilon$, proper time); the
+modular flow and its examples; $d\varphi/d\tau = \gamma$.\\
+\textbf{Hypothesis$^\dag$} & thermal time (Connes and Rovelli); not used in the
+derivations of this book.\\
+\textbf{Not claimed} & that time is derived from entropy; that the clock supplies
+an arrow of time.\\
+\bottomrule
+\end{tabular}}
+\end{center}
