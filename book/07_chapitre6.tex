@@ -32,7 +32,9 @@ consequences in the flat-space approximation, as in \emph{Book Zero}.
 Section~\ref{sec:dS} is new: it evaluates the principle exactly on causal diamonds
 of Friedmann and de Sitter spacetimes, using their conformal Killing vectors and,
 for de Sitter space, the thermodynamic volume and the Smarr formula of Jacobson
-and Visser~\cite{JacobsonVisser2019}. All the algebra is checked by computer.
+and Visser~\cite{JacobsonVisser2019}. Section~\ref{sec:fmatter} is new as well: it tests
+the modular energy assumed for matter, and finds that the coefficient of cold
+matter in the law is $5/4$ and not $1$. All the algebra is checked by computer.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
@@ -329,6 +331,143 @@ from first principles of the entanglement of a cosmological diamond, which does
 not exist yet.
 
 % -----------------------------------------------------------------------------
+\section{The modular energy of matter with a trace}\label{sec:fmatter}
+
+\emph{This section is new.} The trace law was derived with the modular
+Hamiltonian of a conformal field, $K = 2\pi\int\frac{\ell^2-r^2}{2\ell}\,T_{00}$,
+applied to all matter. For matter with a trace this is an assumption. The
+literature and a direct computation allow it to be tested, and it does not hold
+as it stands.
+
+\subsection{Small diamonds: the trace enters the entropy}
+
+For a conformal field theory deformed by a relevant operator of dimension
+$\Delta$, the variation of the entanglement entropy of a small ball has been
+computed, holographically and in conformal perturbation
+theory~\cite{CasiniGalanteMyers2016,Speranza2016}. For $D/2<\Delta<D$,
+\begin{equation}
+  \delta S = \frac{2\pi\,\Omega_{D-2}\,\ell^{D}}{D^2-1}
+  \Big[\delta\langle T_{00}\rangle - \frac{1}{2\Delta-D}\,\delta\langle T^\mu{}_\mu\rangle\Big] ,
+  \label{eq:CGM}
+\end{equation}
+to first order in the state and for $\ell$ small compared with the scale of the
+deformation. For $\Delta = D/2$ the coefficient of the trace contains
+$\ln\ell$, and for $\Delta<D/2$ further terms dominate. In the derivation of
+Einstein's equations the additional term, being a scalar, is absorbed in the
+local value of $\Lambda$. For the dilation it is not harmless: the entropy of an
+excitation is not its conformal modular energy, it depends on its trace, and the
+coefficient depends on the operator that breaks scale invariance.
+
+\subsection{Large diamonds: a bound}
+
+The Hubble diamond is in the opposite regime: it is larger than the Compton
+wavelength of every massive particle by more than thirty orders of magnitude.
+There, one exact statement is available. For a half-space the modular
+Hamiltonian of the vacuum is the boost generator~\eqref{eq:K-rindler} in any
+quantum field theory, massive or not. A ball lies inside each of its tangent
+half-spaces, and relative entropy cannot increase when the region is reduced
+(Section~\ref{sec:entropies}). For matter at rest, localised at a distance
+$\ell - r$ from the edge, this gives
+$\Delta\langle K\rangle\le2\pi(\ell-r)E$, an instance of the bounds
+of~\cite{Arias2017}, and for a uniform density
+\begin{equation}
+  \langle K\rangle\;\le\;2\pi\!\int\!\rho\,(\ell - r)\,dV = \frac{2\pi}{4}\,\rho\,V\,\ell ,
+  \label{eq:K-bound}
+\end{equation}
+to be compared with $\tfrac{2\pi}{5}\rho V\ell$ for the conformal weight.
+
+\subsection{Large diamonds: the bound is saturated}
+
+Whether the bound is reached can be computed. For a free massive scalar on a
+lattice the modular Hamiltonian of a region follows from the two-point functions
+of the vacuum, and its expectation value in a coherent state gives the inverse
+temperature $\beta(r)$ seen by a wave packet at rest,
+$\Delta\langle K\rangle = \beta(r)\,E$. The table gives $\beta/2\pi\ell$ for
+spherical shells in a ball, in $3+1$ dimensions
+(\texttt{derivations/b1\_ch6\_modular\_ball.py}).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$r/\ell$ & $0.30$ & $0.44$ & $0.59$ & $0.74$ \\
+\midrule
+conformal weight, $(\ell^2-r^2)/2\ell^2$ & $0.456$ & $0.401$ & $0.324$ & $0.226$ \\
+half-space bound, $(\ell-r)/\ell$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
+\midrule
+lattice, $m\ell\simeq0$ & $0.478$ & $0.418$ & $0.335$ & $0.230$ \\
+lattice, $m\ell = 12$ & $0.690$ & $0.551$ & $0.405$ & $0.258$ \\
+lattice, $m\ell = 24$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
+lattice, $m\ell = 12$, angular momentum $6$ & $0.544$ & $0.476$ & $0.372$ & $0.247$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+A massless field follows the conformal weight. A massive field in a ball much
+larger than its Compton wavelength follows the half-space bound, to the accuracy
+of the lattice. The same is found for an interval in $1+1$ dimensions
+(\texttt{b1\_ch6\_modular\_interval.py}). With angular momentum the excitation
+has a transverse momentum $\sqrt{l(l+1)}/r$; where this exceeds the mass the
+matter is relativistic and the weight returns towards the conformal one.
+
+\begin{keyresult}
+\textbf{Cold matter sees the nearest horizon.} For matter at rest in a diamond
+much larger than its Compton wavelength, the modular energy is
+$2\pi\int(\ell - r)\,T_{00}$ and not the conformal expression. For a uniform
+density it is larger by a factor
+\[
+  f = \frac54 .
+\]
+This is established here for a free scalar field in flat spacetime, numerically.
+We do not have a proof, nor a computation in an expanding universe.
+\end{keyresult}
+
+\subsection{Consequences for the trace law}
+
+Let $f$ multiply the contribution of cold matter to the modular energy; $f = 1$
+is the conformal weight used so far and $f = 5/4$ the value just found.
+Radiation still drops out. The vacuum energy enters through the geometry (the
+Smarr relation of Section~\ref{sec:dS}) and is not affected by this argument. On
+the Hubble diamond,
+\begin{equation}
+  I = \frac{f\,\rho_{\rm m} + 4V}{10\,\rho_{\rm tot}}
+    = \frac{1-3w_{\rm tot}}{10} + (f-1)\,\frac{\Omega_{\rm m}(t)}{10} .
+  \label{eq:I-f}
+\end{equation}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $f = 1$ & $f = 5/4$ \\
+\midrule
+$I$ in the radiation era & $0$ & $0$ \\
+$I$ in the matter era & $1/10$ & $1/8$ \\
+$I$ today ($\Lambda$CDM) & $0.307$ & $0.315$ \\
+$I$ in de Sitter space & $2/5$ & $2/5$ \\
+identity $I = (1-q)/5 = R/30H^2$ & exact & corrected by $\Omega_{\rm m}/40$ \\
+bound $I\le2/5$ and no phantom & equivalent & equivalent, for any $f<4$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The structure of the law is unchanged: only the trace enters, radiation
+decouples, de Sitter space is the endpoint. What changes is that the
+saturation is no longer a purely kinematic quantity. It is the curvature in
+Hubble units plus a term that counts cold matter.
+
+In the remainder of the book the formulas are written for $f = 1$, which keeps
+the identities~\eqref{eq:three} of the next chapter exact, and the effect of $f$
+is given where it matters. The reader should regard $f = 1$ as the reference
+case and $f = 5/4$ as the better supported one for cold matter, including the
+dust of the clock if it is the classical limit of a massive field
+(Chapter~\ref{ch:schrodinger}).
+
+% -----------------------------------------------------------------------------
 \section{What the principle does not do}\label{sec:not}
 
 \paragraph{It does not predict $\Lambda$.} The law relates the trace, a length and
@@ -361,6 +500,10 @@ the clock slice.\\
 decoupling of radiation; the holographic scaling of $\rho_\Lambda$;
 $I = (1-3w_{\rm tot})/10$ for the Hubble diamond, with $0\le I\le2/5$ exactly when
 that diamond fits in the spacetime.\\
+\textbf{Matter coefficient} & for cold matter in a large diamond the modular
+energy follows the nearest horizon: $f = 5/4$ (lattice, free scalar, flat
+spacetime), within the rigorous bound~\eqref{eq:K-bound}; the matter era then
+has $I = 1/8$.\\
 \textbf{Alternative} & the maximal slice: closed form~\eqref{eq:Phi-dS}, the
 function $I_{\rm max}(x)$, a unique stable equilibrium inside the horizon,
 $R_{\rm eq} = 0.877\,L$ for $I=1$.\\
