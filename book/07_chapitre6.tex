@@ -426,8 +426,56 @@ density it is larger by a factor
   f = \frac54 .
 \]
 This is established here for a free scalar field in flat spacetime, numerically.
-We do not have a proof, nor a computation in an expanding universe.
+We do not have a proof. In de Sitter space the bound $f\le5/4$ holds exactly
+(next subsection); whether it is saturated there has not been computed.
 \end{keyresult}
+
+\subsection{In an expanding universe: the bound survives exactly}
+
+\emph{This subsection is new.} The bound~\eqref{eq:K-bound} used the half-spaces
+of flat spacetime. In de Sitter space of radius $L = 1/H$ the same argument can
+be made without approximation, because the regions with an exactly thermal
+vacuum are known: they are the static patches. In the Bunch--Davies state the
+modular Hamiltonian of a static patch is $2\pi$ times its Killing
+energy~\cite{GibbonsHawking1977}, for any quantum field theory. A static patch
+is the wedge $\{X\!\cdot\!(a+b)>0,\ X\!\cdot\!(a-b)>0\}$ of the hyperboloid
+$X\!\cdot\!X = L^2$ in five-dimensional Minkowski space, with $a$ spacelike, $b$
+timelike, $a\!\cdot\!b = 0$. A particle of mass $m$ at $X$ with velocity $U$ has
+Killing energy
+\begin{equation}
+  E_P = m\left[(X\!\cdot\!a)(-U\!\cdot\!b)+(U\!\cdot\!a)(X\!\cdot\!b)\right].
+\end{equation}
+Take a diamond whose edge is a sphere of proper radius $R<L$ on a slice of the
+clock, and dust at rest with respect to the clock. Monotonicity of relative
+entropy gives $\Delta K\le2\pi E_P$ for every static patch $P$ that contains the
+diamond. Two results follow, checked numerically by minimising over all patches
+(script \texttt{b1\_ch6\_desitter\_bound.py}).
+\begin{enumerate}
+\item For the patch centred on the diamond, $E_P = mL$ for every particle of
+the dust, wherever it sits. The weight is uniform. This is the weight of the
+maximal slice of Section~\ref{sec:dS}.
+\item The minimum over all patches containing the diamond is
+\begin{equation}
+  \min_P E_P = m\,(R-r),
+  \label{eq:dS-bound}
+\end{equation}
+with $r$ the proper distance to the centre on the slice of the clock. This is
+the flat result~\eqref{eq:K-bound}, with no correction in $R/L$, for every
+$R<L$.
+\end{enumerate}
+The bound $f\le5/4$ therefore holds for the dust of the clock in de Sitter
+space up to the Hubble radius. A numerical value: the script returns
+$f_{\rm bound} = 1.248$ for $R/L$ between $0.05$ and $0.99$, the difference
+from $5/4$ being the error of the quadrature. For small diamonds the bound is
+saturated, by the lattice result above. For a diamond of Hubble size we have
+the bound only. The coefficient of cold matter on the Hubble diamond is thus
+constrained to
+\[
+  f\le\frac54 ,
+\]
+with $f = 5/4$ if the saturation found in flat spacetime persists. A value
+above $5/4$ is excluded for the slice of the clock; the value $f = 5$ of the
+central static patch belongs to a different, larger region.
 
 \subsection{Consequences for the trace law}
 
@@ -507,8 +555,9 @@ $I = (1-3w_{\rm tot})/10$ for the Hubble diamond, with $0\le I\le2/5$ exactly wh
 that diamond fits in the spacetime.\\
 \textbf{Matter coefficient} & for cold matter in a large diamond the modular
 energy follows the nearest horizon: $f = 5/4$ (lattice, free scalar, flat
-spacetime), within the rigorous bound~\eqref{eq:K-bound}; the matter era then
-has $I = 1/8$.\\
+spacetime), within the rigorous bound~\eqref{eq:K-bound}, which holds unchanged
+in de Sitter space up to the Hubble radius~\eqref{eq:dS-bound}; the matter era
+then has $I = 1/8$.\\
 \textbf{Alternative} & the maximal slice: closed form~\eqref{eq:Phi-dS}, the
 function $I_{\rm max}(x)$, a unique stable equilibrium inside the horizon,
 $R_{\rm eq} = 0.877\,L$ for $I=1$.\\
