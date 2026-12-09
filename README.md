@@ -13,7 +13,7 @@ With a constant potential the dark clock is ΛCDM. The book does not predict the
 
 | Path | What it is |
 |---|---|
-| `Dark_Geometry_Book1.pdf` | The compiled book (6 × 9 in, colour, 187 pages) |
+| `Dark_Geometry_Book1.pdf` | The compiled book (6 × 9 in, colour, 189 pages) |
 | `book/main.tex` | LaTeX master file |
 | `book/*.tex` | Front matter, eighteen chapters in five parts, the epilogue, two appendices and the bibliography |
 | `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; Appendix B of the book lists them chapter by chapter |

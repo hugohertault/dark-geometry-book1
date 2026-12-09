@@ -408,9 +408,11 @@ of the lattice. In $1+1$ dimensions this behaviour is known: for a massive
 scalar the modular Hamiltonian of an interval tends, at large mass, to the
 half-line form near each end
 point~\cite{MinzTonni2025,AriasFondevila2026}, and our computation for an
-interval reproduces it (\texttt{b1\_ch6\_modular\_interval.py}). The result
-for the ball in $3+1$ dimensions, and its use in the trace law, are to our
-knowledge new. With angular momentum the excitation
+interval reproduces it (\texttt{b1\_ch6\_modular\_interval.py}). For the ball
+in $3+1$ dimensions no closed form is known; a numerical study at moderate
+mass found that the modular generator depends on the mass while staying close
+to a local form~\cite{BCM2023}. The limit of large mass for the ball, and its
+use in the trace law, are to our knowledge new. With angular momentum the excitation
 has a transverse momentum $\sqrt{l(l+1)}/r$; where this exceeds the mass the
 matter is relativistic and the weight returns towards the conformal one.
 
@@ -522,8 +524,14 @@ The saturation persists up to the Hubble radius: for $mL = 24$ the weight of
 the Hubble diamond agrees with the flat one to better than one per cent, far
 from the conformal weight and far from the uniform weight of the static patch
 (which would read $1$ in every column). For the lighter field, $mL = 12$, the
-weight falls below the bound towards the centre; the deficit decreases as the
-mass grows. For any particle proposed as cold dark matter, $mL$ exceeds
+weight falls below the bound towards the centre. Most of that deficit comes
+from the wave packet used as a probe, which is too narrow to be at rest when
+the mass is small: with a wider packet it shrinks from $4.6\%$ to $1.9\%$ at
+$r/R = 0.4$. On a finer lattice and with packets several Compton wavelengths
+wide, the ratio of the weight to the bound is constant across the ball to four
+digits in flat spacetime, equal to $1-0.06\,(ma)^2$ with $a$ the lattice
+spacing, and extrapolates to $1.000$; for the Hubble diamond it lies between
+$0.980$ and $0.993$ on the same lattices. For any particle proposed as cold dark matter, $mL$ exceeds
 $10^{10}$ today.
 
 The limits of this result are the following. The computation is for a free
