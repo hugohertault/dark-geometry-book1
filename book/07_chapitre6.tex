@@ -60,9 +60,14 @@ at fixed $\Lambda$ and fixed state.
 \end{tcolorbox}
 
 \noindent
-Up to a constant, $\Phi$ is the relative entropy~\eqref{eq:relent} of the state
-with respect to the vacuum modular state: a finite, non-negative quantity, minimal
-in equilibrium. The principle asks that the diamond be in equilibrium with respect
+$\Phi$ is a free energy, not a relative entropy. With $\sigma$ the vacuum of the
+diamond and $\hat K$ its normal-ordered modular Hamiltonian, so that
+$-\ln\sigma = \hat K + S(\sigma)$, every state $\rho$ gives exactly
+$\Phi = S(\rho\|\sigma) + K_\Lambda - S(\sigma)$, with $S(\rho\|\sigma)$ the relative
+entropy~\eqref{eq:relent}. The relative entropy is finite, non-negative, and carries
+the matter. The last two terms, the gravitating vacuum energy and the area-law
+entanglement of the vacuum, are what the equilibrium balances; at equilibrium $\Phi$
+is negative. The principle asks that the diamond be in equilibrium with respect
 to its own size, the one direction that entanglement equilibrium at fixed volume
 (Section~\ref{sec:jacobson16}) does not probe.
 
@@ -135,8 +140,8 @@ finite; $S_{\rm ent}$ requires a physical cutoff, and enters only through the
 number $I$.\\
 \textbf{Consistent weights} & Satisfied. The law compares
 $d\langle K\rangle/d\omega$ and $dS_{\rm ent}/d\omega$, and $I$ has weight zero.\\
-\textbf{Additivity} & Satisfied. $\Phi$ is a relative entropy, additive over
-independent systems.\\
+\textbf{Additivity} & Satisfied. $\Phi = \langle K\rangle - S$ is additive over
+independent systems, since both terms are.\\
 \textbf{Trace only} & Satisfied. Only $T^\mu{}_\mu$ enters. The law is a statement
 about a region and does not over-determine Einstein's equations.\\
 \bottomrule
