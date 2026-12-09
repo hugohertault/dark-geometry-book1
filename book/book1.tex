@@ -1,0 +1,125 @@
+% =============================================================================
+% Dark Geometry — Book I — Informational Relativity — master file (rebuild)
+% Compile: pdflatex book1 (x3)
+% =============================================================================
+\documentclass[11pt,openany]{book}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.95in,outer=0.6in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,float}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage[most]{tcolorbox}
+\tcbset{breakable,enhanced jigsaw}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\sloppy
+\usepackage{needspace}
+\usepackage{longtable}
+\raggedbottom
+% a heading and the table that follows it stay on the same page
+\newsavebox{\htbox}
+\newcommand{\headedtable}[2]{\par\setbox\htbox\vbox{\hsize=\linewidth #2}%
+\Needspace{\dimexpr\ht\htbox+\dp\htbox+5\baselineskip\relax}#1\par\nobreak\noindent\box\htbox\par}
+
+\newcommand{\Mpl}{M_{\text{Pl}}}
+\newcommand{\Sent}{S_{\text{ent}}}
+\newcommand{\Sbek}{S_{\text{Bek}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtcolorbox{keyresult}{colback=blue!3,colframe=blue!40!black,boxrule=0.6pt,arc=2pt}
+
+% the book has a single bibliography at the end
+\renewcommand{\bibname}{References}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\if@mainmatter\thechapter.\ \fi #1}}{}}\makeatother
+
+
+\newcommand{\partintro}[1]{\thispagestyle{empty}\vspace*{0.18\textheight}%
+\begin{quote}\itshape #1\end{quote}\cleardoublepage}
+
+\begin{document}
+\title{\Huge Dark Geometry\\[0.6em]\LARGE Book I\\[0.4em]\large Informational Relativity\\[0.2em]the Conformal Mode and Information}
+\author{Hugo Hertault}
+\date{2026}
+\frontmatter
+\maketitle
+\input{00_frontmatter}
+\tableofcontents
+\mainmatter
+\part{Volume and Information}
+\partintro{The four chapters of this part assemble the tools. Chapter~\ref{ch:trace} splits the
+metric into volume and shape and shows that the conformal mode is the variable of
+the trace. Chapter~\ref{ch:constraints} counts degrees of freedom and finds the
+clock. Chapter~\ref{ch:entropy} reviews what is known about entropy, area and
+bounds. Chapter~\ref{ch:pointwise} explains why the most direct law linking the
+two cannot hold, and what survives of it. Everything in this part is
+established.}
+\input{02_chapitre1}
+\input{03_chapitre2}
+\input{04_chapitre3}
+\input{05_chapitre4}
+\part{The Thermodynamics of Spacetime}
+\partintro{This part is the core of the book. Chapter~\ref{ch:thermo} recalls how Einstein's
+equations follow from the thermodynamics of horizons and of causal diamonds, and
+what these derivations leave undetermined. Chapter~\ref{ch:tracelaw} proposes the
+principle of conformal equilibrium$^\dag$ and derives the trace law.
+Chapter~\ref{ch:secondlaw} closes the dark clock with it, formulates a second
+law$^\dag$ and confronts it with the data. Chapter~\ref{ch:horizons} applies the
+same ideas to horizons and finds the clock of a black hole.}
+\input{06_chapitre5}
+\input{07_chapitre6}
+\input{08_chapitre7}
+\input{09_chapitre8}
+\part{Time}
+\partintro{The clock was introduced as a source of gravity. This part takes it as a time.
+Chapter~\ref{ch:time} states the problem of time and shows how the clock answers
+it, and what the two dark components have to do with two times.
+Chapter~\ref{ch:schrodinger} writes the Schr\"odinger equation of a universe in
+clock time and solves it in the simplest case. Chapter~\ref{ch:lorentz} asks what
+a physical clock field does to Lorentz invariance, and why no experiment has
+seen it.}
+\input{10_chapitre9}
+\input{11_chapitre10}
+\input{12_chapitre11}
+
+\part{Quantum Theory and Origins}
+\partintro{This part tests the framework where it is most exposed. Chapter~\ref{ch:quantum}
+examines the claim that constraining the conformal mode improves quantum gravity,
+and finds that it does not. Chapter~\ref{ch:inflation} reads inflation as a third
+release of the conformal mode and asks where the dust of the clock comes from.
+Chapter~\ref{ch:bounce}$^\dag$ considers what might replace the singularities.
+Chapter~\ref{ch:local} shows that nothing changes in the Solar System, and says
+what could be detected instead.}
+\input{13_chapitre12}
+\input{14_chapitre13}
+\input{15_chapitre14}
+\input{16_chapitre15}
+
+\part{Perspectives}
+\partintro{The last part steps back. Chapter~\ref{ch:comparison} places the book among the
+approaches from which it borrows. Chapter~\ref{ch:philosophy} asks what the results
+mean for time and for the idea that spacetime is information.
+Chapter~\ref{ch:open} lists what is not known, and how the book could be wrong.}
+\input{17_chapitre16}
+\input{18_chapitre17}
+\input{19_chapitre18}
+\input{92_epilogue}
+\appendix
+\input{90_appendixA}
+\input{91_appendixB}
+\backmatter
+\input{99_bibliography}
+\end{document}
