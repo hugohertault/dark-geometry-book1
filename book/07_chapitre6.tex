@@ -123,10 +123,9 @@ Section~\ref{sec:dS}.
 \section{The five requirements}\label{sec:five}
 
 Chapter~\ref{ch:pointwise} listed what a law for the conformal mode must satisfy.
-\begin{center}
-\renewcommand{\arraystretch}{1.25}
-\adjustbox{max width=\linewidth}{%
-\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+{\renewcommand{\arraystretch}{1.25}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}p{0.65\linewidth}@{}}
 \toprule
 \textbf{Covariance} & Satisfied. $\Phi$ is a scalar functional of a region; no
 density is equated to a scalar.\\
@@ -140,8 +139,7 @@ independent systems.\\
 \textbf{Trace only} & Satisfied. Only $T^\mu{}_\mu$ enters. The law is a statement
 about a region and does not over-determine Einstein's equations.\\
 \bottomrule
-\end{tabular}}
-\end{center}
+\end{longtable}}
 
 \noindent
 The principle passes the tests that the pointwise law failed. This does not make
@@ -265,8 +263,7 @@ one equilibrium diamond, inside the static patch, and it is a minimum of
 $\Phi_{\rm max}$. For $I = 1$ it sits at $R_{\rm eq} = 0.877\,L$, the radius at
 which $kV$ is maximal.
 
-\subsection{Comparison}
-
+\headedtable{\subsection{Comparison}}{%
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \adjustbox{max width=\linewidth}{%
@@ -278,7 +275,7 @@ $I$, clock slice & $0.0040$ & $0.036$ & $0.100$ & $0.196$ & $0.256$ & $0.324$ & 
 $I$, maximal slice & $0.0040$ & $0.039$ & $0.128$ & $0.343$ & $0.592$ & $1.22$ & $6.57$\\
 \bottomrule
 \end{tabular}}
-\end{center}
+\end{center}}
 
 \noindent
 The two choices agree for small diamonds, where both reduce to the flat law, and
@@ -600,12 +597,12 @@ conformal energy of Jacobson and Visser. It is motivated and well posed. It is
 not a theorem, and its completion by a choice of slice is part of the conjecture.
 
 % -----------------------------------------------------------------------------
+\Needspace{9\baselineskip}
 \section{Summary}\label{sec:ch6-status}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.25}
-\adjustbox{max width=\linewidth}{%
-\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+{\renewcommand{\arraystretch}{1.25}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}p{0.65\linewidth}@{}}
 \toprule
 \textbf{Conjecture$^\dag$} & the principle of conformal equilibrium, completed by
 the clock slice.\\
@@ -627,8 +624,7 @@ in a universe with matter.\\
 \textbf{Coincidence$^\ast$} & $\langle K\rangle_{\rm max} = S_{\rm GH}$ for the
 static patch, in four dimensions only.\\
 \bottomrule
-\end{tabular}}
-\end{center}
+\end{longtable}}
 
 \paragraph{How it can fail.} (a) A proof that the entropy relevant to the dilation
 has zero conformal weight: there would then be no equilibrium. (b) A

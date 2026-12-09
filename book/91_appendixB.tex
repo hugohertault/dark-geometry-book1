@@ -11,10 +11,9 @@ by computer algebra (\textsc{SymPy}) or numerically (\textsc{NumPy},
 \textsc{SciPy}). The scripts accompany the book. Each prints the quantities quoted
 in the corresponding chapter.
 
-\begin{center}
-\renewcommand{\arraystretch}{1.25}
-\small\adjustbox{max width=\linewidth}{%
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+{\renewcommand{\arraystretch}{1.25}
+\small\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
 \toprule
 \textbf{Chapter} & \textbf{Script} & \textbf{What it checks} \\
 \midrule
@@ -50,8 +49,7 @@ in the corresponding chapter.
 \ref{ch:local} & \texttt{b1\_ch15\_local.py} & local effects of the dust and of
  the potential \\
 \bottomrule
-\end{tabular}}
-\end{center}
+\end{longtable}}
 
 \noindent
 The analysis of the data in Chapter~\ref{ch:secondlaw} uses the likelihood and

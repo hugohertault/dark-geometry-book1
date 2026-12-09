@@ -14,9 +14,17 @@
 \usepackage{graphicx}
 \usepackage{adjustbox}
 \usepackage[most]{tcolorbox}
+\tcbset{breakable,enhanced jigsaw}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xurl}
 \sloppy
+\usepackage{needspace}
+\usepackage{longtable}
+\raggedbottom
+% a heading and the table that follows it stay on the same page
+\newsavebox{\htbox}
+\newcommand{\headedtable}[2]{\par\setbox\htbox\vbox{\hsize=\linewidth #2}%
+\Needspace{\dimexpr\ht\htbox+\dp\htbox+5\baselineskip\relax}#1\par\nobreak\noindent\box\htbox\par}
 
 \newcommand{\Mpl}{M_{\text{Pl}}}
 \newcommand{\Sent}{S_{\text{ent}}}
