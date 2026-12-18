@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.6: modular energy of a causal diamond in a spatially flat Friedmann universe
 # ds^2 = a(eta)^2 (-d eta^2 + dr^2 + r^2 dOmega^2). Diamond: tips at eta0 -/+ Rc on r=0, edge r=Rc at eta=eta0.
 import sympy as sp
@@ -30,9 +31,9 @@ gx=x**2/3-sp.sqrt(1-x**2)*(sp.asin(x)-x*sp.sqrt(1-x**2))/(2*x)
 K_max=3*sp.pi*L**2/G*gx
 print('(d) K_max - K_clock =',sp.series(sp.simplify((K_max-K_clock)*G/(sp.pi*L**2)),x,0,10),' in units pi L^2/G')
 print('    at the horizon x=1: K_clock = pi L^2/(5G), K_max = pi L^2/G')
-I_clock=sp.simplify(sp.diff(K_clock,x)/sp.diff(sp.pi*L**2*x**2/G,x)); print('    I_clock(x) =',I_clock,'  -> 2/5 at the horizon')
+I_flat=sp.simplify(sp.diff(K_clock,x)/sp.diff(sp.pi*L**2*x**2/G,x)); print('    I(x), flat slicing =',I_flat,'  -> 2/5 at the horizon')
 # (e) the diamond in flat slicing exists only for Rc < |eta0|, i.e. x = ell/L < 1 in de Sitter
-# (f) Hubble diamond, ell = 1/H, with Friedmann H^2 = 8 pi G rho/3 and the weights (trace law): I = (1-3w)/10
+# (f) Hubble diamond, ell = 1/H, with Friedmann H^2 = 8 pi G rho/3 and the weights (trace identity): I = (1-3w)/10
 w=sp.symbols('w'); H=sp.symbols('H',positive=True)
 I_H=sp.simplify(8*sp.pi*G*(1/H**2)*(rho*(1-3*w))/(2*15)).subs(rho,3*H**2/(8*sp.pi*G))
 print('(f) Hubble diamond on clock slices: I =',sp.simplify(I_H))

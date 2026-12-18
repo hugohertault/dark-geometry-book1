@@ -1,6 +1,7 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
-% Front matter: Author's Note, reading conventions, Opening Essay with the
+% (c) Hugo Hertault 2026, MIT License
+% Front matter: Author's Note, reading conventions, what the book adds, Opening Essay
 % =============================================================================
 
 \chapter*{Author's Note}
@@ -23,10 +24,13 @@ achievement. I do not show that spacetime is made of information, and I say so
 in the text. What I do show is narrower, and I think more useful. The
 thermodynamic derivations of gravity, which are among the deepest results of the
 last thirty years, determine nine of Einstein's ten equations and leave the
-tenth open. The tenth is the equation of the conformal mode. This book proposes
-that it is fixed by a condition of equilibrium on the entanglement of causal
-diamonds, follows that proposal as far as it goes, and confronts it with the
-data.
+tenth open. The tenth is the equation of the conformal mode. This book shows
+that along the cosmic expansion this equation is an identity between two
+variations for a causal diamond, a weighted energy and an area, and that their
+ratio is a pure number which closes the dark clock. It then asks whether that
+number is a fraction of entanglement, states the principle this would require
+as a conjecture, says what speaks against it, and confronts with the data the
+one restriction on the dark sector that the construction suggests.
 
 \medskip
 \noindent
@@ -36,15 +40,17 @@ the thermodynamics of spacetime and entanglement equilibrium to Jacobson,
 unimodular gravity to a long line beginning with Einstein. I have tried to say,
 chapter by chapter, what is theirs and what is mine, and to mark every
 conjecture as one. The part that is mine is small: an organisation of the dark
-sector by the ways in which the conformal mode can be released, one conjecture
-about the trace, a few calculations that test it, and a number of elementary
-remarks.
+sector by the ways in which the conformal mode can be released, one identity
+for the trace, two conjectures built on it, a few calculations that test them,
+and a number of elementary remarks.
 
 \medskip
 \noindent
 The book also records several failures, and they are not in an appendix. A
 pointwise law equating the volume element to a ratio of entropies does not hold.
-A second law for the saturation of the horizon fails in the early universe and
+The trace identity does not determine the cosmological constant. The reading
+of its ratio as a fraction of entanglement is not supported by the computations
+that exist. A monotonic growth of that ratio fails in the early universe and
 survives only in a restricted form. Constraining the conformal mode does not make
 quantum gravity finite. A bounce built on the clock is unstable. The abundance
 of dark matter and the value of the cosmological constant are not explained. I
@@ -86,13 +92,13 @@ this book forces. It carries no evidential weight.\\
 
 \noindent
 Each chapter opens with a box, \emph{Status of this chapter}, which says what in
-it is published, what is new, and what is conjectural, and closes with a table
+it is published, what is derived here, and what is conjectural, and closes with a table
 that sorts its statements in the same way. A reader who wishes to know only what
 the book claims can read the boxes and the tables.
 
 \medskip
 \noindent
-Results that are new are checked by computer algebra or numerically. The scripts
+Results derived in this book are checked by computer algebra or numerically. The scripts
 are listed in Appendix~\ref{app:checks}, chapter by chapter.
 
 \medskip
@@ -101,44 +107,61 @@ Units are $c = \hbar = k_B = 1$ unless a formula displays them. The signature is
 $(-,+,+,+)$. The dimension of spacetime is $D$, and $D = 4$ where numbers are
 given. The reduced Planck mass is $M_P = (8\pi G)^{-1/2}$.
 
+\medskip
+\noindent
+Two symbols must not be confused. The calligraphic $\mathcal{I}$ is the
+\emph{trace ratio} of a causal diamond, the ratio of the variations of its
+weighted energy and of its horizon entropy; it is fixed by a theorem, and
+without further specification it refers to the Hubble diamond, where
+$\mathcal{I} = (1-3w_{\rm tot})/10$. The plain $I$ is the \emph{entanglement
+coefficient}, the ratio of an entanglement entropy to a horizon entropy; it
+depends on a cutoff and on the state. That the two are equal is a
+conjecture$^\dag$.
+
 \cleardoublepage
 
-% ---------- WHAT IS NEW ----------
-\chapter*{What Is New in This Book}
-\addcontentsline{toc}{chapter}{What Is New in This Book}
-\markboth{What Is New}{What Is New}
+% ---------- WHAT THIS BOOK ADDS ----------
+\chapter*{What This Book Adds}
+\addcontentsline{toc}{chapter}{What This Book Adds}
+\markboth{What This Book Adds}{What This Book Adds}
 
 \noindent
 Most of this book assembles and orders results that are published. This page
-lists what is, to our knowledge, new, with its status and the place where it is
-derived. ``To our knowledge'' means after a search of the literature that was
-targeted and not exhaustive.
+lists what is, to our knowledge, its own contribution, with its status and the
+place where it is derived. ``To our knowledge'' means after a search of the
+literature that was targeted and not exhaustive.
 
 \subsection*{Results}
 
 \begin{enumerate}
-\item \textbf{The modular energy of cold matter in a large diamond.} For
-matter at rest in a ball much larger than its Compton wavelength, the modular
-energy is bounded by $2\pi\int(\ell-r)\,T_{00}$, for any quantum field theory.
-A lattice computation for a free massive scalar in $3+1$ dimensions shows that
-the bound is saturated. Cold matter therefore weighs $5/4$ times its conformal
-value in the first law of entanglement (Section~\ref{sec:fmatter}). The
-behaviour in $1+1$ dimensions was known.
-\item \textbf{The same statement in de Sitter space.} For every static patch
-the Killing energy of dust at rest with respect to the clock is an affine
-function on a slice of the clock; the minimum over the patches that contain a
-diamond is $m(R-r)$, with no correction in $R/L$, up to the Hubble radius
-(equations~\eqref{eq:dS-affine} and~\eqref{eq:dS-bound}, with a proof). The
-lattice shows the same saturation as in flat spacetime for a diamond of Hubble
-size.
-\item \textbf{The trace law beyond the flat approximation.} Its exact
-evaluation on the slices of the clock in a Friedmann universe, and the closed
-form for the maximal slice of de Sitter space (Section~\ref{sec:dS}).
-\item \textbf{The second law for the total saturation is refuted as a
+\item \textbf{The trace identity.} Along the flow of a comoving ball in a
+Friedmann universe, the ratio of the variations of the weighted energy and of
+the Bekenstein--Hawking entropy is $\mathcal{I} = R\ell^2/2(D^2-1)$, for any
+size and any matter content; at the Hubble radius in four dimensions,
+$\mathcal{I} = (1-3w_{\rm tot})/10$ (Theorem~\ref{thm:trace}). Its extension to
+curved slices, and its values along three families of diamonds in de Sitter
+space (Section~\ref{sec:dS}). The identity constrains only the product
+$\Lambda\ell^2$ and does not determine $\Lambda$.
+\item \textbf{The closure of the dark clock.} The potential and the dust are
+determined by $\mathcal{I}(t)$, exactly, with the bounds that their positivity
+implies (Section~\ref{sec:closure}).
+\item \textbf{A bound on the modular energy of massive fields in large
+diamonds.} For a coherent excitation of energy $E$ and first moment
+$\mathbf{M}$ in a ball of radius $\ell$,
+$0\le\Delta\langle K\rangle\le2\pi(\ell E-|\mathbf{M}|)$, for any quantum field
+theory, and its analogue in de Sitter space, where the minimum over the static
+patches that contain the diamond is $m(R-r)$ with no correction in $R/L$
+(equations~\eqref{eq:K-bound}, \eqref{eq:dS-affine} and~\eqref{eq:dS-bound}).
+Lattice computations for a free massive scalar show how closely the bound is
+approached (Section~\ref{sec:fmatter}). The behaviour in $1+1$ dimensions was
+known.
+\item \textbf{A monotonic growth of the total trace ratio is refuted as a
 universal law}, by the mass thresholds of the radiation era and by reheating
 (Section~\ref{sec:fails}).
-\item \textbf{The test of the second law on the data}, in both forms, and its
-dependence on the coefficient of cold matter (Section~\ref{sec:data}).
+\item \textbf{The test of monotonicity on the data}, for the total ratio, for
+the share of the clock and for different weights of cold matter, with three
+interpolations and a check on radial distances that uses none
+(Section~\ref{sec:data}).
 \item \textbf{The isocurvature of dust created by the potential of the clock},
 $\mathcal{S}/\zeta\simeq-3H_*/H_{\rm inf}$ (equation~\eqref{eq:isocurvature}).
 \end{enumerate}
@@ -146,22 +169,26 @@ $\mathcal{S}/\zeta\simeq-3H_*/H_{\rm inf}$ (equation~\eqref{eq:isocurvature}).
 \subsection*{Conjectures$^\dag$}
 
 \begin{enumerate}
-\item The principle of conformal equilibrium and the trace law that follows
-from it, $I = (1-3w_{\rm tot})/10$ on the Hubble diamond
-(Sections~\ref{sec:principle} and~\ref{sec:flat}).
-\item The closure of the dark clock by the saturation
-(Section~\ref{sec:closure}).
-\item The second law restricted to the share of the clock, and the bound on
-the fall of the potential to which it is equivalent
-(equation~\eqref{eq:Vdot-bound}).
+\item The stationarity principle: the modular free energy of a comoving
+diamond is stationary along the cosmic flow, so that the entanglement
+coefficient equals the trace ratio, $I = \mathcal{I}$
+(Section~\ref{sec:principle}). Existing computations of the entanglement
+entropy of comoving spheres do not support it.
+\item The weight $5/4$ of cold matter in a large diamond, which holds under an
+additivity hypothesis that the lattice does not establish
+(Section~\ref{sec:fmatter}).
+\item The monotonic growth of the trace ratio, in its total form at late times
+and in its form restricted to the share of the clock, with the bound on the
+fall of the potential to which the latter is equivalent
+(equations~\eqref{eq:secondlaw} and~\eqref{eq:Vdot-bound}).
 \end{enumerate}
 
 \subsection*{Readings}
 
-The reading of the saturation as the distance to the de Sitter fixed point of
-a flow, $I = 2/5-\beta^2/10$ (equation~\eqref{eq:I-eps}), is a translation
-into a known language. It proves nothing and is listed here only because the
-translation is ours.
+The reading of the trace ratio as the distance to the de Sitter fixed point of
+a flow, $\mathcal{I} = 2/5-\beta^2/10$ (equation~\eqref{eq:I-eps}), is a
+translation into a known language. It proves nothing and is listed here only
+because the translation is ours.
 
 \medskip
 \noindent
@@ -237,26 +264,35 @@ read as the one epoch in which the conformal mode propagated.
 
 \section*{Where information enters}
 
-If the tenth equation is free, something must fix it. The proposal of this book
-is that it is fixed in the same way as the other nine, by a condition on
-entropy.
+If the tenth equation is free, one would like something to fix it, and the
+natural hope is that it is fixed in the same way as the other nine, by a
+condition on entropy.
 
 The most direct condition of this kind, a law equating the local volume element
 to a ratio of entropies, fails, and Chapter~\ref{ch:pointwise} gives five
-independent reasons. The condition that survives is different in kind. It concerns
-a region, not a point. Jacobson showed that Einstein's equations follow if the
-entanglement entropy of every small causal diamond is stationary at fixed volume.
-The \emph{principle of conformal equilibrium}$^\dag$ asks that it be stationary
-with respect to the volume as well. This yields a \emph{trace law}: a relation
-between the trace of the stress-energy in a diamond, its size, and a pure number
-$I$, the ratio of its entanglement entropy to its horizon entropy, which we call
-the saturation.
+independent reasons. What survives is different in kind. It concerns a region,
+not a point, and it comes in two layers.
 
-On the Hubble scale the law is simple. The saturation is
-$I = (1-3w)/10$, where $w$ is the equation of state of the universe: zero for
-radiation, one tenth for matter, two fifths for vacuum energy. It determines the
-potential of the clock once its history is known, and its growth is a candidate
-for a second law.
+The first layer is a theorem. Jacobson showed that Einstein's equations follow
+if the entanglement entropy of every small causal diamond is stationary at
+fixed volume; the change of volume is the one variation that this argument
+holds fixed. In an expanding universe that variation happens by itself: a
+comoving ball is dilated by the expansion. Along this flow, the weighted energy
+of the ball and the area of its edge both change, and the ratio of the two
+variations is fixed by the trace of Einstein's equations. We call it the
+\emph{trace ratio}, $\mathcal{I}$. For the Hubble diamond it is
+$\mathcal{I} = (1-3w)/10$, where $w$ is the equation of state of the universe:
+zero for radiation, one tenth for matter, two fifths for vacuum energy. This is
+an identity. It does not predict the cosmological constant, but it turns the
+free potential of the clock into a dimensionless function with a geometric
+meaning, and the dark clock becomes a closed system driven by that function.
+
+The second layer is a conjecture$^\dag$. If the modular free energy of the
+diamond were stationary along the flow, the trace ratio would be the fraction
+of the horizon entropy carried by entanglement. The computations of
+entanglement entropy that exist for expanding universes do not show this, and
+the book says so. The same reading suggests a restriction that can be tested
+without it: that the trace ratio never decreases.
 
 \section*{What the book achieves}
 
@@ -266,12 +302,15 @@ for a second law.
   clock, the entropy bounds, the thermodynamics of diamonds, the problem of time.
 \item The reasons why a pointwise informational law cannot hold, and the one
   exact relation that survives it.
-\item A well-posed conjecture for the tenth equation, with the discovery that
-  for matter with a trace it depends on the slice, and that the slices of the
-  clock are the ones on which it is exact.
+\item An exact identity for the tenth equation along the cosmic flow, with the
+  finding that for matter with a trace its ratio depends on the family of
+  diamonds, and the closure of the dark clock that follows from it.
+\item A bound on the modular energy of massive matter in large diamonds, and a
+  clear separation between what is proved, what is computed and what is
+  assumed about it.
 \item A test against the data of the expansion, with a mixed result honestly
-  reported, and a restricted second law that is consistent from inflation to
-  the present.
+  reported, and a restricted monotonicity conjecture that is consistent from
+  inflation to the present.
 \item The proof that the dust created by a potential of the clock is adiabatic,
   and that nothing else in the standard theory can create it.
 \end{itemize}
@@ -288,10 +327,12 @@ governs it.
 
 \section*{What would break it}
 
-A dark matter particle detected by any means other than gravity. A proof that
-the modular energy of a diamond cannot be defined for traceful matter. A history
-of the expansion in which the share of the saturation carried by the clock
-decreases. Chapter~\ref{ch:open} lists these and the rest.
+A dark matter particle detected by any means other than gravity would remove
+the clock as the dark matter. A history of the expansion in which the share of
+the trace ratio carried by the clock decreases would refute the one predictive
+statement of the book. The identity and the closure cannot break, being exact;
+what can break, and on present evidence does not hold, is their informational
+reading. Chapter~\ref{ch:open} lists these and the rest.
 
 \section*{How to read this book}
 
@@ -306,9 +347,9 @@ The book has five parts.
 conformal mode and the trace; the constraints and the clock; entropy and its
 bounds; why the pointwise law fails. Entirely established.\\
 \textbf{Part II} (Chapters~\ref{ch:thermo}--\ref{ch:horizons}) & The core.
-Gravity as thermodynamics; the principle of conformal equilibrium and the trace
-law; the second law and the data; horizons. This is where the conjectures
-are.\\
+Gravity as thermodynamics; the trace identity and its reading in terms of
+entanglement; the closure of the clock, the monotonicity conjecture and the
+data; horizons. This is where the conjectures are.\\
 \textbf{Part III} (Chapters~\ref{ch:time}--\ref{ch:lorentz}) & Time. The problem
 of time and its solution by the clock; the Schr\"odinger equation of the
 universe; the preferred frame and Lorentz invariance.\\
@@ -326,11 +367,11 @@ Three routes through it are possible.
 
 \emph{The short route.} This essay, Chapter~\ref{ch:trace},
 Chapter~\ref{ch:tracelaw}, Chapter~\ref{ch:secondlaw}, and
-Chapter~\ref{ch:open}. It gives the idea, the conjecture, the test and the
+Chapter~\ref{ch:open}. It gives the idea, the identity, the conjectures, the test and the
 weaknesses.
 
 \emph{The route of the sceptic.} Chapter~\ref{ch:pointwise}, the section
-``Where the law fails'' of Chapter~\ref{ch:secondlaw}, Section~\ref{sec:no-cure},
+``Where the conjecture fails'' of Chapter~\ref{ch:secondlaw}, Section~\ref{sec:not}, Section~\ref{sec:no-cure},
 Section~\ref{sec:obstacle}, and Chapters~\ref{ch:comparison} and~\ref{ch:open}.
 It gives everything that does not work.
 

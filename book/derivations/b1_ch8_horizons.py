@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.8: horizons and the clock
 import sympy as sp, math
 T,r,th,ph,G,M,L=sp.symbols('T r theta phi G M L',positive=True)

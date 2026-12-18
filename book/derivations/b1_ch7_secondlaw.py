@@ -1,4 +1,6 @@
-# Book 1, ch.7: the saturation of the Hubble diamond I = (1-3 w_tot)/10 through cosmic history
+# (c) Hugo Hertault 2026, MIT License
+# Book 1, ch.7: the trace ratio of the Hubble diamond, I = (1-3 w_tot)/10, through cosmic history
+# (illustrative LambdaCDM parameters; the table of the chapter uses the fits of the companion repository)
 import numpy as np, sympy as sp
 from scipy.integrate import quad
 # (a) kinematic identities

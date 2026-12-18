@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.3: numbers and identities for entropy bounds (SI units, entropies in units of k_B)
 import math, sympy as sp
 G=6.67430e-11; c=2.99792458e8; hbar=1.054571817e-34; Msun=1.98847e30; Mpc=3.0856775814e22

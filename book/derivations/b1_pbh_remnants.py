@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1: primordial black holes formed in the scalaron-oscillation era, their evaporation and Planck-mass remnants.
 import math
 G,c,hb,kB=6.6743e-11,2.99792458e8,1.054572e-34,1.380649e-23

@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.12 checks.
 # (a) quadratic Hamiltonian of the clock around uniform dust in flat space: no oscillator.
 # (b) size of the leading quantum correction to Newton's potential.

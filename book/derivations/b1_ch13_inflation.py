@@ -1,4 +1,5 @@
-# Book 1, ch.13 checks: R^2 inflation numbers, reheating, dilution of the dust, saturation history.
+# (c) Hugo Hertault 2026, MIT License
+# Book 1, ch.13 checks: R^2 inflation numbers, reheating, dilution of the dust, history of the trace ratio.
 import sympy as sp, numpy as np, math
 from scipy.integrate import quad
 from scipy.optimize import brentq
@@ -32,6 +33,6 @@ rho_dm_over_s=0.12*1.0537e-5/2891.2   # GeV
 print(f'rho_dm/s = {rho_dm_over_s*1e9:.3f} eV')
 for T in (Trh,1.0,1e-3):
     print(f'  eps/rho_rad at T={T:.1e} GeV : {(4/3)*rho_dm_over_s/T:.1e}')
-# (5) saturation I = (1-3w)/10
+# (5) trace ratio of the Hubble diamond, I = (1-3w)/10
 for name,w in [('inflation',-1),('scalaron oscillations',0),('radiation',sp.Rational(1,3)),('matter',0),('de Sitter future',-1)]:
     print(f'  I({name}) = {sp.Rational(1,10)*(1-3*w)}')

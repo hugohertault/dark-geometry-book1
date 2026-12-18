@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 15: Local Tests
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % =============================================================================
@@ -131,13 +132,15 @@ potential of the clock from a cosmological constant. The distinction is
 cosmological, and it is the subject of Chapter~\ref{ch:secondlaw}.
 
 % -----------------------------------------------------------------------------
-\section{The trace law is silent locally}\label{sec:tracelaw-local}
+\section{The trace identity is silent locally}\label{sec:tracelaw-local}
 
-The trace law of Chapter~\ref{ch:tracelaw} relates the size $\ell$ of a diamond in
-equilibrium to the trace of the matter it contains,
-$I = 8\pi G\,\ell^2(-T)/30c^2$. One may ask what it requires of a ball of matter
-in the laboratory or in a star. For a uniform ball of mass $M$ and radius $R$
-the right-hand side is
+The trace identity of Chapter~\ref{ch:tracelaw} gives, for a comoving ball of
+radius $\ell$ in a Friedmann universe, the ratio
+$\mathcal{I} = 8\pi G\,\ell^2(-T)/30c^2$. It is a statement about cosmological
+solutions, and it does not apply to a ball of matter in the laboratory or to a
+star. One may still evaluate the same combination for such an object, to see
+how far local matter is from the cosmological regime. For a uniform ball of
+mass $M$ and radius $R$ it is
 \begin{equation}
   \frac{8\pi G\rho R^2}{30\,c^2} = \frac15\,\frac{GM}{Rc^2},
 \end{equation}
@@ -154,25 +157,26 @@ $\tfrac15\,GM/Rc^2$ & $6\times10^{-25}$ & $1\times10^{-10}$ & $4\times10^{-7}$ &
 \bottomrule
 \end{tabular}}
 \end{center}
-These numbers are to be compared with the cosmological value of the saturation,
-$I_0\simeq0.3$. No ball of ordinary matter comes near it. The equilibrium
-diamond for the density of the interior of the Sun would have a radius of several
-astronomical units, far larger than the Sun itself.
+These numbers are to be compared with the cosmological value of the trace
+ratio, $\mathcal{I}_0\simeq0.3$. No ball of ordinary matter comes near it. A
+ball with the density of the interior of the Sun would reach a ratio of order
+one only at a radius of several astronomical units, far larger than the Sun
+itself.
 
 \begin{keyresult}
-\textbf{Conformal equilibrium is a property of horizons, not of objects.} The
-trace law can be satisfied only by diamonds whose size is the curvature radius of
-their content. In the universe this is the Hubble scale. For every object much
-larger than its own gravitational radius, which is every object except a black
-hole, the law has no solution and imposes nothing. It does not modify
-local physics; it does not apply to it.
+\textbf{The trace ratio is of order one only at the curvature radius.} For a
+region filled with matter of a given density, this is the scale at which the
+region would be a universe of its own. In our universe it is the Hubble scale.
+For every object much larger than its own gravitational radius, which is every
+object except a black hole, the ratio is negligible, and the identity, being an
+identity, imposes nothing. It does not modify local physics.
 \end{keyresult}
 
 \noindent
-This replaces the statement, which would be meaningless here, that local
-corrections are of second order in a small saturation. There are no local
-corrections. The principle of Chapter~\ref{ch:tracelaw} constrains one function of
-time, the potential of the clock on cosmological scales, and nothing else.
+There are no local corrections to estimate. The closure of
+Chapter~\ref{ch:secondlaw} rewrites one function of time, the potential of the
+clock on cosmological scales, and the conjectures built on it constrain that
+function and nothing else.
 
 % -----------------------------------------------------------------------------
 \section{The prediction that can fail}\label{sec:detection}
@@ -224,8 +228,8 @@ centres of haloes.
 relativity, constant $G$, and the equivalence principle; the local dust is four
 orders of magnitude below the sensitivity of ephemerides; a potential is locally
 indistinguishable from a cosmological constant.\\
-\textbf{Clarification} & the trace law has no local consequences: equilibrium
-diamonds exist only at the curvature radius.\\
+\textbf{Clarification} & the trace identity has no local consequences: the
+trace ratio is of order one only at the curvature radius.\\
 \textbf{Falsifiable} & no non-gravitational detection of dark matter, if the
 clock is all of it.\\
 \textbf{Constraint on the programme} & every completion with derivative couplings

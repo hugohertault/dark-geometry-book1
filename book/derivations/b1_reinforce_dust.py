@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, reinforcement of ch.7 and ch.13.
 # (A) isocurvature of dust created by the potential V(phi), separate-universe calculation
 # (B) exact criterion for d I_clock/dt >= 0 and its consequences for dust creation

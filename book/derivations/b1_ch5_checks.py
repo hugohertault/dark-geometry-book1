@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.5: checks for "Gravity as Thermodynamics"
 import sympy as sp
 # (a) Raychaudhuri near equilibrium: theta' = -R_kk  => theta = -lam R_kk ; Clausius => T_kk = (eta/2pi) R_kk

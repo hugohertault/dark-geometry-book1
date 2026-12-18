@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 """Bound on the modular energy of comoving dust in a diamond of de Sitter space.
 
 de Sitter = hyperboloid X.X = L^2 in 5d Minkowski (-,+,+,+,+). A static patch is a wedge

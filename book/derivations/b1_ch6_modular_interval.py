@@ -1,8 +1,10 @@
+# (c) Hugo Hertault 2026, MIT License
 """Modular Hamiltonian of an interval for a massive free scalar on a lattice (1+1 d).
 K = pi N pi + phi M phi, from the vacuum correlators X=<phi phi>, P=<pi pi> restricted
 to the interval (Casini-Huerta). Effective inverse temperature seen by a localized coherent
 excitation at rest: beta_pi = bNb/(b.b), beta_phi = aMa/(a(-lap+m^2)a).
-Compared with the conformal value 2 pi x(L-x)/L and with the Rindler bound 2 pi min(x, L-x)."""
+Compared with the conformal value 2 pi x(L-x)/L and with the Rindler bound 2 pi min(x, L-x).
+usage: n  m  [dps]      e.g.  20 1.0 120"""
 import sys
 from mpmath import mp, mpf, matrix, cos, sqrt, pi, log, eigsy, exp, sin
 mp.dps = int(sys.argv[3]) if len(sys.argv) > 3 else 250

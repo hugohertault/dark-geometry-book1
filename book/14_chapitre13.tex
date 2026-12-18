@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 13: Inflation and Reheating
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % Conventions: reduced Planck mass M_P = (8\pi G)^{-1/2} = 2.4e18 GeV.
@@ -30,10 +31,11 @@ published~\cite{Starobinsky1980,GorbunovPanin2011}. Nothing in this series
 predicts the scale $M$ of inflation: it is fitted to the amplitude of the
 primordial spectrum. The reading of the scalaron as a third release of the
 conformal mode is a way of presenting known equations. The remarks on the
-alignment of the clock by inflation and on the history of the saturation are
+alignment of the clock by inflation and on the history of the trace ratio are
 elementary and ours. The production of the dust by the potential is a
 hypothesis$^\dag$; the calculation of its isocurvature and of its compatibility
-with the second law (Section~\ref{sec:origin-dust}) is new.
+with the restricted monotonicity conjecture (Section~\ref{sec:origin-dust}) is
+done here.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
@@ -209,8 +211,9 @@ those of the inflaton. Inflation selects, among the vacua of
 Section~\ref{sec:vacua}, the homogeneous one. It solves for the clock the same
 problem that it solves for everything else.
 
-\paragraph{The saturation makes a round trip.} With the relation
-$I = (1-3w)/10$ of Chapter~\ref{ch:tracelaw}, the history of the universe reads
+\paragraph{The trace ratio makes a round trip.} With the relation
+$\mathcal{I} = (1-3w_{\rm tot})/10$ of Chapter~\ref{ch:tracelaw}, the history
+of the universe reads
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \adjustbox{max width=\linewidth}{%
@@ -219,22 +222,22 @@ $I = (1-3w)/10$ of Chapter~\ref{ch:tracelaw}, the history of the universe reads
  & inflation & scalaron oscillations & radiation & matter & far future \\
 \midrule
 $w$ & $-1$ & $0$ & $1/3$ & $0$ & $-1$ \\
-$I$ & $2/5$ & $1/10$ & $0$ & $1/10$ & $2/5$ \\
+$\mathcal{I}$ & $2/5$ & $1/10$ & $0$ & $1/10$ & $2/5$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
-The universe begins at the maximal value, falls to zero at reheating, and climbs
-back. This makes definite the failure noted in Chapter~\ref{ch:secondlaw}: $I$ is
-not monotonic over the history of the universe, and a second law for it can hold
-at most from the radiation era onwards. Seen from the radiation era, the future
+The universe begins at the largest value, falls to zero at reheating, and climbs
+back. This makes definite the failure noted in Chapter~\ref{ch:secondlaw}:
+$\mathcal{I}$ is not monotonic over the history of the universe, and a
+monotonic growth can hold at most from the radiation era onwards. Seen from the radiation era, the future
 resembles the past.
 
-The restricted form of the law fares better. The value $2/5$ during inflation
+The restricted form of the conjecture fares better. The value $2/5$ during inflation
 belongs to the scalaron. The share of the clock,
-$I_{\rm clock} = (\varepsilon+4V)/10\rho_{\rm tot}$, is negligible during inflation,
+$\mathcal{I}_{\rm clock} = (\varepsilon+4V)/10\rho_{\rm tot}$, is negligible during inflation,
 when the dust is erased and the potential is negligible against the energy of
-the scalaron, and it only grows afterwards. A second law for the clock alone is not
-contradicted by inflation or by reheating.
+the scalaron, and it only grows afterwards. A monotonic growth of the share of
+the clock is not contradicted by inflation or by reheating.
 
 % -----------------------------------------------------------------------------
 \section{Where does the dust come from?}\label{sec:origin-dust}
@@ -349,17 +352,18 @@ expansion, which inflation ensures (Section~\ref{sec:clock-inflation}). It is th
 analogue, for the potential, of the result obtained for the higher-derivative
 mechanism~\cite{Ramazanov2015}.
 
-\subsection{Is it compatible with the second law for the clock?}
+\subsection{Is it compatible with the restricted monotonicity conjecture?}
 
-The restricted second law of Chapter~\ref{ch:secondlaw} bounds the rate at which
+The restricted form of the monotonicity conjecture$^\dag$ of
+Chapter~\ref{ch:secondlaw} bounds the rate at which
 the potential may fall~\eqref{eq:Vdot-bound}. This has a direct consequence.
 \begin{itemize}
-\item \textbf{A sudden drop is forbidden.} When $V$ falls by $\Delta V$ in less
+\item \textbf{A sudden drop is excluded.} When $V$ falls by $\Delta V$ in less
   than a Hubble time, the dust gains $\Delta V$ and the trace of the clock,
-  $\varepsilon+4V$, loses $3\Delta V$: $I_{\rm clock}$ decreases.
+  $\varepsilon+4V$, loses $3\Delta V$: $\mathcal{I}_{\rm clock}$ decreases.
 \item \textbf{A slow decay is allowed.} A potential that falls as a power of the
   scale factor, no faster than $a^{-16/3}$ in the radiation era, creates dust
-  while $I_{\rm clock}$ grows. The simplest example is a potential that tracks
+  while $\mathcal{I}_{\rm clock}$ grows. The simplest example is a potential that tracks
   the radiation, $V = f\rho_{\rm rad}$, which in clock time is the scale-free form
   \begin{equation}
     V(\varphi) = \Lambda + \alpha\,\frac{M_P^2}{\varphi^2},\qquad f = \tfrac43\alpha .
@@ -380,8 +384,8 @@ the potential may fall~\eqref{eq:Vdot-bound}. This has a direct consequence.
 \end{itemize}
 
 \noindent
-The two hypotheses$^\dag$ of this book, the creation of dust by the potential and
-the second law for the clock, are thus compatible, but only for a potential that
+The two hypotheses$^\dag$, the creation of dust by the potential and the
+monotonic growth of the share of the clock, are thus compatible, but only for a potential that
 decays slowly, after inflation. What remains open is stated without disguise.
 \begin{enumerate}
 \item Nothing fixes $\alpha$. The abundance of dark matter is fitted, not
@@ -389,8 +393,8 @@ decays slowly, after inflation. What remains open is stated without disguise.
   its coefficient is a very small number with no explanation. We have looked for
   a relation between $\alpha$ and the scale $M$ of inflation and found none that
   survives the uncertainty on the reheating temperature.
-\item The closure of Chapter~\ref{ch:secondlaw} gives $V(t)$ once the saturation
-  $I(t)$ is known. A principle that fixed $I_{\rm clock}(t)$ in the radiation era
+\item The closure of Chapter~\ref{ch:secondlaw} gives $V(t)$ once the trace ratio
+  $\mathcal{I}(t)$ is known. A principle that fixed $\mathcal{I}_{\rm clock}(t)$ in the radiation era
   would fix the abundance. We do not have one.
 \end{enumerate}
 The ratio of dark matter to radiation is, with the cosmological constant, one of
@@ -411,13 +415,13 @@ bounds.\\
 \textbf{Data} & excellent agreement with Planck; about $2\sigma$ low in $n_s$
 against the combinations including ACT and DESI; $r$ will decide.\\
 \textbf{Elementary remarks} & inflation aligns the clock with the cosmic rest
-frame; $I$ goes $2/5\to0\to2/5$ over cosmic history.\\
+frame; $\mathcal{I}$ goes $2/5\to0\to2/5$ over cosmic history.\\
 \textbf{Hypothesis$^\dag$} & dust produced after inflation by a slow decay of
 the potential of the clock.\\
 \textbf{Results on the hypothesis} & only a potential can create the
 dust~\eqref{eq:no-creation}; the dust so produced is adiabatic,
-$\mathcal S/\zeta\simeq-3H_*/H_{\rm inf}$; a sudden drop violates the second law for
-the clock, a slow decay does not.\\
+$\mathcal S/\zeta\simeq-3H_*/H_{\rm inf}$; a sudden drop violates the restricted
+monotonicity conjecture, a slow decay does not.\\
 \textbf{Not predicted} & the scale $M$ of inflation; the abundance of dark
 matter.\\
 \bottomrule

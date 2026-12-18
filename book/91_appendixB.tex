@@ -1,12 +1,13 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Appendix B: Checks and reproducibility
 % =============================================================================
 
 \chapter{Checks and Reproducibility}\label{app:checks}
 
 \noindent
-Every result of the book that is new, and several that are not, has been checked
+Every result derived in the book, and several that are quoted, has been checked
 by computer algebra (\textsc{SymPy}) or numerically (\textsc{NumPy},
 \textsc{SciPy}). The scripts accompany the book. Each prints the quantities quoted
 in the corresponding chapter.
@@ -27,12 +28,14 @@ in the corresponding chapter.
  relation $\sqrt{-g} = m/\varepsilon$ \\
 \ref{ch:thermo} & \texttt{b1\_ch5\_checks.py} & area deficit of a ball; first
  law of diamonds; Smarr relation \\
-\ref{ch:tracelaw} & \texttt{b1\_ch6\_desitter.py}\newline \texttt{b1\_ch6\_desitter\_bound.py}\newline \texttt{b1\_ch6\_friedmann.py}\newline \texttt{b1\_ch6\_modular\_ball.py}\newline \texttt{b1\_ch6\_modular\_desitter.py}\newline \texttt{b1\_ch6\_modular\_interval.py}
- & maximal-slice closed form in de Sitter space; exactness of the trace law on
- clock slices; modular Hamiltonian of a massive field on a lattice, in flat and de Sitter space; bound on the dust coefficient in de Sitter space \\
+\ref{ch:tracelaw} & \texttt{b1\_ch6\_identity.py}\newline \texttt{b1\_ch6\_desitter.py}\newline \texttt{b1\_ch6\_desitter\_bound.py}\newline \texttt{b1\_ch6\_friedmann.py}\newline \texttt{b1\_ch6\_modular\_ball.py}\newline \texttt{b1\_ch6\_modular\_desitter.py}\newline \texttt{b1\_ch6\_modular\_interval.py}
+ & the trace identity in $D$ dimensions and on curved slices; the three families
+ in de Sitter space and the Smarr ratio; exactness of the flat formula on clock
+ slices; modular Hamiltonian of a massive field on a lattice, in flat and de
+ Sitter space; the bound on the weight of cold matter in de Sitter space \\
 \ref{ch:secondlaw} & \texttt{b1\_ch7\_secondlaw.py}\newline \texttt{b1\_ch7\_iclock.py} &
- kinematic identities; mass thresholds; the test of both forms of the second
- law on the data \\
+ kinematic identities; mass thresholds; monotonicity of the dark-sector share
+ and of the variants $\mathcal{I}_f$ on the three chains \\
 \ref{ch:horizons} & \texttt{b1\_ch8\_horizons.py} & horizon thermodynamics;
  Painlev\'e--Gullstrand clock \\
 \ref{ch:schrodinger} & \texttt{b1\_ch10\_quantum.py} & reduction to a particle on
@@ -42,7 +45,7 @@ in the corresponding chapter.
 \ref{ch:quantum} & \texttt{b1\_ch12\_quanta.py} & quadratic Hamiltonian of the
  clock \\
 \ref{ch:inflation} & \texttt{b1\_ch13\_inflation.py}\newline \texttt{b1\_reinforce\_dust.py}\newline \texttt{b1\_scalaron\_dust.py} & $R^2$
- inflation; isocurvature of the dust; derivative of $I_{\rm clock}$;
+ inflation; isocurvature of the dust; derivative of $\mathcal{I}_{\rm clock}$;
  conservation with the $R^2$ term \\
 \ref{ch:bounce} & \texttt{b1\_ch14\_bounce.py}\newline \texttt{b1\_pbh\_remnants.py}\newline \texttt{b1\_pbh\_fraction.py} & limiting-curvature bounce; relics; fraction of
  black holes under two criteria \\
@@ -52,18 +55,21 @@ in the corresponding chapter.
 \end{longtable}}
 
 \noindent
-The lattice computations of Section~\ref{sec:fmatter} with wider probes and
-finer lattices, and the continuum extrapolation quoted there, are in a separate
-public repository, \url{https://github.com/hugohertault/massive-modular-energy},
-with the accompanying paper, \href{https://doi.org/10.5281/zenodo.25008808}{doi:10.5281/zenodo.25008808}.
+The three lattice scripts take their parameters on the command line (lattice
+size, mass, working precision, number of terms, width of the probe); the usage
+is given at the head of each file. The tables of Section~\ref{sec:fmatter},
+with wider probes, finer lattices and the continuum extrapolations, are those
+of~\cite{Hertault2026e}, whose code is public:
+\url{https://github.com/hugohertault/massive-modular-energy}.
 
 
 \noindent
 The analysis of the data in Chapter~\ref{ch:secondlaw} uses the likelihood and
 the sampler of the public code that accompanies~\cite{Hertault2026b},
 \url{https://github.com/hugohertault/dark-clock-closure}, which
-\texttt{b1\_ch7\_iclock.py} imports. The chain used in the book is stored with
-the scripts (\texttt{b1\_ch7\_chain.npz}).
+\texttt{b1\_ch7\_iclock.py} imports, together with the three posterior chains
+archived there. Its output is stored with the scripts
+(\texttt{b1\_ch7\_iclock.json}).
 
 A negative check is also recorded. The script \texttt{b1\_neutrino\_check.py}
 tests whether the neutrino mass scale can account for the abundance of the dust,

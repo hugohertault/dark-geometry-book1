@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.10: flat FLRW + dark clock in clock time (units 8 pi G = hbar = c = 1)
 import sympy as sp, numpy as np
 # (a) canonical map: x = (2 sqrt6/3) sqrt(V0) a^{3/2}  =>  H_phys = -p^2/2 + (3 Lambda/8) x^2,  x^2 = (8/3) v

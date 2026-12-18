@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Appendix A: Formula reference
 % =============================================================================
 
@@ -24,7 +25,7 @@ Hamiltonian constraint & $\displaystyle \mathcal H^G + p_\varphi\sqrt{1+h^{ij}\p
 Physical Hamiltonian & $\displaystyle \mathcal H_{\rm phys} = \mathcal H^G + \sqrt h\,V(t) + \mathcal H^{\rm m}$ & Ch.~\ref{ch:constraints} \\[0.5ex]
 Relative entropy & $\displaystyle S(\rho\|\sigma) = \Delta\langle K\rangle - \Delta S\ge0$ & Ch.~\ref{ch:entropy} \\[0.5ex]
 Horizon entropy & $\displaystyle S_{\rm BH} = A/4G$ & Ch.~\ref{ch:entropy} \\[0.5ex]
-Saturation & $\displaystyle I\equiv S_{\rm ent}/S_{\rm BH}$ & Ch.~\ref{ch:entropy} \\[0.5ex]
+Entanglement coefficient & $\displaystyle I\equiv S_{\rm ent}/S_{\rm BH}$ & Ch.~\ref{ch:entropy} \\[0.5ex]
 Grain of truth & $\displaystyle \sqrt{-g} = m(\mathbf x)/\varepsilon\quad\text{in clock coordinates}$ & Ch.~\ref{ch:pointwise} \\[0.5ex]
 \bottomrule
 \end{tabular}}
@@ -39,14 +40,16 @@ Grain of truth & $\displaystyle \sqrt{-g} = m(\mathbf x)/\varepsilon\quad\text{i
 Clausius on horizons & $\displaystyle G_{ab} + \Lambda g_{ab} = 8\pi G\,T_{ab},\ \ \Lambda\ \text{free}$ & Ch.~\ref{ch:thermo} \\[0.5ex]
 Non-conserved matter & $\displaystyle \partial_b\Lambda = 8\pi G\,\nabla^aT_{ab}$ & Ch.~\ref{ch:thermo} \\[0.5ex]
 First law of diamonds & $\displaystyle \delta H_{\rm m} = -\tfrac{\kappa}{8\pi G}(\delta A - k\,\delta V) - \tfrac{V_\kappa}{8\pi G}\,\delta\Lambda$ & Ch.~\ref{ch:thermo} \\[0.5ex]
-Trace law$^\dag$ & $\displaystyle I = \frac{8\pi G\,\ell^2(-T^\mu{}_\mu)}{(D-2)(D^2-1)}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
-Hubble diamond & $\displaystyle I = \frac{1-3w_{\rm tot}}{10} = \frac{1-q}{5} = \frac{R}{30H^2}$ & Ch.~\ref{ch:tracelaw}, \ref{ch:secondlaw} \\[0.5ex]
-Cold matter, large diamond & $\displaystyle \langle K\rangle = 2\pi\!\int(\ell-r)\,T_{00} = \tfrac54\cdot\tfrac{2\pi}{5}\rho V\ell,\quad I = \tfrac{1-3w_{\rm tot}}{10} + \tfrac{\Omega_{\rm m}}{40}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
-Maximal slice, de Sitter & $\displaystyle \Phi_{\rm max} = (1-I)\frac{A}{4G} - \frac{3kV}{8G}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
-Closure$^\dag$ & $\displaystyle V = \tfrac14\big[10\,I\rho_{\rm tot} - \rho_b - \varepsilon\big]$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
-Second law$^\dag$ & $\displaystyle dI/dt\ge0\iff j\ge q(1+2q)$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
-Share of the clock & $\displaystyle I_{\rm clock} = \frac{\varepsilon+4V}{10\,\rho_{\rm tot}}$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
-Its derivative & $\displaystyle \dot I_{\rm clock} = \frac{3}{10\rho_{\rm tot}}\big[\dot V + H(w_{\rm tot}\varepsilon + 4(1+w_{\rm tot})V)\big]$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Trace identity & $\displaystyle \mathcal{I}\equiv\frac{dK}{dS_{\rm BH}} = \frac{8\pi G\,\ell^2(-T^\mu{}_\mu)}{(D-2)(D^2-1)} = \frac{R\,\ell^2}{2(D^2-1)}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
+Hubble diamond & $\displaystyle \mathcal{I} = \frac{1-3w_{\rm tot}}{10} = \frac{1-q}{5} = \frac{R}{30H^2}$ & Ch.~\ref{ch:tracelaw}, \ref{ch:secondlaw} \\[0.5ex]
+Stationarity principle$^\dag$ & $\displaystyle d(K - S_{\rm ent}) = 0\ \text{along the flow}\iff I = \mathcal{I}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
+Massive field, large diamond & $\displaystyle 0\le\Delta\langle K\rangle\le2\pi\big(RE - |\mathbf M|\big)$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
+Cold matter, weight $5/4$ (hypothesis) & $\displaystyle \mathcal{I}_{5/4} = \tfrac{1-3w_{\rm tot}}{10} + \tfrac{\Omega_{\rm m}}{40}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
+Maximal slice, de Sitter & $\displaystyle K_\Lambda = \frac{A}{4G} - \frac{3kV}{8G}$ & Ch.~\ref{ch:tracelaw} \\[0.5ex]
+Closure & $\displaystyle 3V = (10\,\mathcal{I}-1)\rho_{\rm tot} + \rho_r,\quad \tfrac{d}{dt}(1/H) = 2-5\,\mathcal{I}$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Monotonicity conjecture$^\dag$ & $\displaystyle d\mathcal{I}/dt\ge0\iff dq/dt\le0\iff j\ge q(1+2q)$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Share of the clock & $\displaystyle \mathcal{I}_{\rm clock} = \frac{\varepsilon+4V}{10\,\rho_{\rm tot}} = \mathcal{I} - \frac{\Omega_b}{10}$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
+Its derivative & $\displaystyle \dot{\mathcal{I}}_{\rm clock} = \frac{3}{10\rho_{\rm tot}}\big[\dot V + H(w_{\rm tot}\varepsilon + 4(1+w_{\rm tot})V)\big]$ & Ch.~\ref{ch:secondlaw} \\[0.5ex]
 Black-hole clock & $\displaystyle ds^2 = -dT^2 + \big(dr + \sqrt{2GM/r}\,dT\big)^2 + r^2d\Omega^2,\ \ \varphi = T$ & Ch.~\ref{ch:horizons} \\[0.5ex]
 \bottomrule
 \end{tabular}}
@@ -81,7 +84,7 @@ Dust conservation & $\displaystyle \tfrac{d}{dt}(\varepsilon a^3) = -a^3\,\dot V
 Isocurvature & $\displaystyle \mathcal S = -3H_*\,\delta t_0\simeq-3\,\zeta\,H_*/H_{\rm inf}$ & Ch.~\ref{ch:inflation} \\[0.5ex]
 Limiting curvature$^\dag$ & $\displaystyle 3H^2 = \varepsilon\,(1-\varepsilon/\varepsilon_m)$ & Ch.~\ref{ch:bounce} \\[0.5ex]
 Minimal horizon entropy & $\displaystyle S_{\min} = \tfrac32\,\rho_{\rm Pl}/\varepsilon_m$ & Ch.~\ref{ch:bounce} \\[0.5ex]
-Local saturation & $\displaystyle \frac{8\pi G\rho R^2}{30} = \frac15\,\frac{GM}{R}$ & Ch.~\ref{ch:local} \\[0.5ex]
+Trace ratio of an object & $\displaystyle \frac{8\pi G\rho R^2}{30} = \frac15\,\frac{GM}{R}$ & Ch.~\ref{ch:local} \\[0.5ex]
 \bottomrule
 \end{tabular}}
 \end{center}}
@@ -94,9 +97,10 @@ Local saturation & $\displaystyle \frac{8\pi G\rho R^2}{30} = \frac15\,\frac{GM}
 \toprule
 \textbf{Quantity} & \textbf{Value} & \textbf{Where} \\
 \midrule
-saturation today & $I_0 = 0.295\pm0.011$ & Ch.~\ref{ch:secondlaw} \\
-$\chi^2$, $\Lambda$CDM and free potential & $1422.0$, $1410.0$ & Ch.~\ref{ch:secondlaw} \\
-fraction of the posterior obeying the second law & $0.48$ (total), $0.51$ (clock) & Ch.~\ref{ch:secondlaw} \\
+trace ratio today (reference spline) & $\mathcal{I}_0 = 0.295\pm0.011$ & Ch.~\ref{ch:secondlaw} \\
+$\chi^2$, $\Lambda$CDM and free potential (reference spline) & $1422.03$, $1409.89$ & Ch.~\ref{ch:secondlaw} \\
+cost of monotonicity, three splines & $\Delta\chi^2 = 0.02$, $0.69$, $0$ & Ch.~\ref{ch:secondlaw} \\
+fraction of monotonic posterior samples, three splines & $0.38$, $0.18$, $0.70$ & Ch.~\ref{ch:secondlaw} \\
 scalaron mass & $M\simeq1.3\times10^{-5}M_P$ & Ch.~\ref{ch:inflation} \\
 reheating temperature & $T_{\rm rh}\simeq3\times10^{9}$~GeV & Ch.~\ref{ch:inflation} \\
 dark matter per unit entropy & $\rho_{\rm dm}/s = 0.44$~eV & Ch.~\ref{ch:inflation} \\

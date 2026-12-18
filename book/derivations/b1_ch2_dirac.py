@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.2: canonical analysis of the dark clock (mimetic scalar with multiplier)
 import sympy as sp
 # --- (a) elimination of the multiplier -------------------------------------

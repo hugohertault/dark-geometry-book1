@@ -1,11 +1,12 @@
 \documentclass[12pt]{article}
 % ============================================================
 %  FULL COVER — Dark Geometry, Book One: Informational Relativity
-%  189 pages, KDP colour interior (0.002347 in/page) => spine 0.4436"
-%  Total width = 0.125 + 6 + 0.4436 + 6 + 0.125 = 12.6936"
+%  (c) Hugo Hertault 2026, MIT License
+%  204 pages, KDP colour interior (0.002347 in/page) => spine 0.4788"
+%  Total width = 0.125 + 6 + 0.4788 + 6 + 0.125 = 12.7288"
 %  Total height = 9 + 2*0.125 = 9.25"
 % ============================================================
-\usepackage[paperwidth=12.6936in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage[paperwidth=12.7288in, paperheight=9.25in, margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{calc}
 \usepackage{amsmath, amssymb}
@@ -25,9 +26,9 @@
 \noindent%
 \begin{tikzpicture}[x=1cm, y=1cm]
 
-\pgfmathsetmacro{\PW}{12.6936*2.54}
+\pgfmathsetmacro{\PW}{12.7288*2.54}
 \pgfmathsetmacro{\PH}{9.25*2.54}
-\pgfmathsetmacro{\spW}{0.4436*2.54}
+\pgfmathsetmacro{\spW}{0.4788*2.54}
 \pgfmathsetmacro{\pgW}{6*2.54}
 \pgfmathsetmacro{\bl}{0.125*2.54}
 
@@ -58,7 +59,7 @@
 
 \node[text=lightgold, font=\fontsize{20}{24}\selectfont]
   at (\FCX, {0.52*\PH})
-  {$\displaystyle I \;=\; \frac{S_{\text{ent}}}{S_{\text{BH}}} \;=\; \frac{1-3w}{10} \;=\; \frac{R}{30\,H^2}$};
+  {$\displaystyle \mathcal{I} \;=\; \frac{dK}{dS_{\text{BH}}} \;=\; \frac{1-3w}{10} \;=\; \frac{R}{30\,H^2}$};
 
 \node[text=silvergray, font=\fontsize{11}{14}\selectfont]
   at (\FCX, {0.42*\PH})
@@ -119,28 +120,31 @@ Its variable is the conformal mode of the metric. Released by a constant,
 it gives a vacuum energy; released by a function, a cold and invisible
 dust; and each is conjugate to a time. Together they form
 \textcolor{lightgold}{\textbf{the dark clock}} of \emph{Book Zero}. Here the
-question is what fixes it. The proposal is a condition of equilibrium on the
-entanglement of causal diamonds, which yields a
-\textcolor{lightgold}{\textbf{trace law}}$^\dagger$ and a number, the
-saturation of the horizon, whose history the data on the expansion can test.
+question is what fixes it. Along the cosmic expansion the tenth equation turns
+out to be an identity for causal diamonds: a
+\textcolor{lightgold}{\textbf{trace ratio}}, one pure number whose history
+closes the dark clock. Whether that number is a fraction of entanglement is a
+conjecture$^\dagger$; whether it only ever grows, the data on the expansion
+can test.
 };
 
 \node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
-  at (\BCX, {0.445*\PH}) {%
+  at (\BCX, {0.437*\PH}) {%
 The book follows the idea through the problem of time, the Schr\"odinger
 equation of the universe, Lorentz invariance, inflation, the origin of dark
 matter and the fate of singularities, and it reports what fails: a pointwise
-law between volume and entropy, a universal second law, the hope that a
-constrained conformal mode would tame quantum gravity. It does not predict
-the amount of dark matter or the cosmological constant. If dark energy is
-constant, the dark clock is the standard model under another name; if it
-varies, there is a law to test. Every new result is checked by open code.
+law between volume and entropy, a universal law of growth for the trace
+ratio, the hope that a constrained conformal mode would tame quantum gravity.
+It does not predict the amount of dark matter or the cosmological constant.
+If dark energy is constant, the dark clock is the standard model under another
+name; if it varies, there is a conjecture to test. Every result derived here
+is checked by open code.
 };
 
 \node[text=lightgold, font=\fontsize{9.5}{13}\selectfont]
   at (\BCX, {0.305*\PH}) {$\displaystyle
-  I = \frac{1-3w}{10}\,,\quad
-  V = \tfrac14\big[10\,I\rho_{\rm tot} - \rho_b - \varepsilon\big]\,,\quad
+  \mathcal{I} = \frac{1-3w}{10}\,,\quad
+  3V = (10\,\mathcal{I}-1)\,\rho_{\rm tot} + \rho_r\,,\quad
   \frac{\mathcal S}{\zeta} \simeq -\frac{3H_*}{H_{\rm inf}}$};
 
 \node[text=dimgold, font=\fontsize{8.5}{12}\selectfont\itshape, text width=12cm, align=center]

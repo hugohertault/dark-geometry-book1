@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 8: Horizons
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit.
@@ -20,8 +21,8 @@ book would be incomplete without asking what the dark clock does there. This
 chapter treats the two horizons of our universe, the cosmological one and those of
 black holes. It shows that the thermodynamics of the cosmological horizon gives
 the Friedmann equations with the same gap as in Chapter~\ref{ch:thermo}; that the
-clock passes through horizons without noticing them; and that the trace law of
-Chapter~\ref{ch:tracelaw} is silent about black holes. It also says what this
+clock passes through horizons without noticing them; and that the trace identity
+of Chapter~\ref{ch:tracelaw} is silent about black holes. It also says what this
 book does \emph{not} claim about the information problem.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
@@ -137,7 +138,7 @@ space,
 which is the expanding flat slicing written with the proper radius: the clock
 observers recede with velocity $Hr$, and cross the cosmological horizon at
 $r = L$. The slices of the clock are again flat and regular at the horizon. This
-is the slicing on which the modular energy was evaluated in
+is the slicing on which the weighted energy was evaluated in
 Section~\ref{sec:dS}; the static slicing, which ends at the horizon, is the
 alternative.
 
@@ -163,23 +164,25 @@ formula~\cite{Wald1993} then gives the same entropy as in general relativity,
 for any horizon of the theory.
 
 % -----------------------------------------------------------------------------
-\section{What the trace law says at a horizon}\label{sec:trace-horizon}
+\section{What the trace identity says at a horizon}\label{sec:trace-horizon}
 
 \paragraph{Black holes: nothing.} Outside a black hole in vacuum the stress tensor
-vanishes, and so does its trace. The trace law~\eqref{eq:tracelaw-flat} then gives
-no equilibrium condition for diamonds near the horizon. The principle of
-Chapter~\ref{ch:tracelaw} is a statement about the cosmological trace. It has
-nothing to say about black-hole horizons, and this book makes no claim that it
-does.
+vanishes, and so does its trace. The trace identity~\eqref{eq:tracelaw-flat}
+concerns comoving balls in a Friedmann universe and has no content for diamonds
+near the horizon of a black hole. Neither it nor the stationarity
+principle$^\dag$ of Chapter~\ref{ch:tracelaw} has anything to say about
+black-hole horizons, and this book makes no claim that they do.
 
-\paragraph{The cosmological horizon.} Here the law applies, and
-Chapter~\ref{ch:tracelaw} gave two versions. On the slices of the clock, the
-diamond that fills the horizon is in equilibrium for $I = 2/5$. On the static
-slice, the modular energy of the vacuum equals the Gibbons--Hawking
-entropy$^\ast$, $\langle K\rangle = \pi L^2/G$, and the equilibrium diamond lies
-strictly inside the horizon. On the slices of the clock, de Sitter space is the
-endpoint of the history of $I$, in agreement with its being the state of maximal
-entropy.
+\paragraph{The cosmological horizon.} Here Chapter~\ref{ch:tracelaw} gave
+several numbers, and they belong to different families. On the slices of the
+clock, the comoving ball that fills the horizon has the trace ratio
+$\mathcal{I} = 2/5$; this is the end point of the history of $\mathcal{I}$ in a
+universe that tends to de Sitter space. On the closed slicing the ratio of the
+horizon-sized ball is $2$. On the maximal slice of the static patch, the
+weighted energy of the vacuum equals the Gibbons--Hawking entropy$^\ast$,
+$K_\Lambda = \pi L^2/G$, and the Smarr ratio is one. None of these values is
+singled out as a condition on the horizon: a saturation of the horizon by
+entanglement is not established.
 
 % -----------------------------------------------------------------------------
 \section{Evaporation and information}\label{sec:evaporation}
@@ -217,15 +220,17 @@ general relativity, and a caustic at the centre that calls for a completion.
 \toprule
 \textbf{Chapter 5} & Thermodynamics of horizons gives the trace-free equations.
 The trace, $\Lambda$, is left free; for the clock it is the potential.\\
-\textbf{Chapter 6} & A principle$^\dag$ for the dilation gives a law for the trace.
-On the slices of the clock it is exact, and gives
-$I = (1-3w_{\rm tot})/10$ for the Hubble diamond.\\
-\textbf{Chapter 7} & The clock is closed by $I(t)$. A second law$^\dag$ for $I$ is
-compatible with the data at $z<3$ and predicts the end of thawing; it cannot hold
-at all epochs, but its restriction to the share of the clock can.\\
+\textbf{Chapter 6} & A theorem: along the flow of a comoving ball the ratio of
+the variations of the weighted energy and of the area is fixed by the trace, and
+equals $\mathcal{I} = (1-3w_{\rm tot})/10$ for the Hubble diamond. A
+principle$^\dag$ would read this ratio as a fraction of entanglement entropy.\\
+\textbf{Chapter 7} & The clock is closed by $\mathcal{I}(t)$, exactly. A
+monotonicity conjecture$^\dag$ for $\mathcal{I}$ is compatible with the data at
+$z\le2$ and is not tested by them at a significant level; it cannot hold at all
+epochs, but its restriction to the share of the clock can.\\
 \textbf{Chapter 8} & The Hubble horizon gives Friedmann's equations with the same
-gap. The clock crosses horizons smoothly. The trace law is silent about black
-holes.\\
+gap. The clock crosses horizons smoothly. The trace identity is silent about
+black holes.\\
 \bottomrule
 \end{longtable}}
 

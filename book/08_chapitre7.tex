@@ -1,11 +1,12 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
-% Chapter 7: A Second Law for the Clock, and the Data
+% (c) Hugo Hertault 2026, MIT License
+% Chapter 7: Closing the Dark Clock, and the Data
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = k_B = 1; units 8\pi G = 1 where stated.
 % =============================================================================
 
-\chapter{A Second Law for the Clock, and the Data}\label{ch:secondlaw}
+\chapter{Closing the Dark Clock, and the Data}\label{ch:secondlaw}
 
 \begin{flushright}\itshape
 ``A law that cannot be wrong\\
@@ -15,274 +16,448 @@ has told you nothing.''
 \bigskip
 
 \noindent
-The trace law of Chapter~\ref{ch:tracelaw} does not predict the dark energy. It
-changes the question. Instead of a free potential $V(t)$, the dark clock now has a
-free function $I(t)$, the entanglement saturation of the Hubble diamond, and this
-function has a meaning. This chapter describes the history of $I$ in our
-universe, asks what law it might obey, states the simplest candidate, a second
-law, and confronts it with the data. It then looks for the places where that law
+The trace identity of Chapter~\ref{ch:tracelaw} does not predict the dark
+energy. It changes the variable in which the question is asked. Instead of a
+free potential $V(t)$, the dark clock can be described by a free function
+$\mathcal{I}(t)$, the trace ratio of the Hubble diamond, which is dimensionless,
+bounded, and equal to a simple number in each era. This chapter writes the dark
+clock in that variable, describes the history of $\mathcal{I}$ in our universe,
+states the simplest restriction one can put on it, a monotonic growth, and
+confronts it with the data. It then looks for the places where that restriction
 breaks, and finds two.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-The closure of Section~\ref{sec:closure} follows from the
-principle$^\dag$ of Chapter~\ref{ch:tracelaw}. The second law of
-Section~\ref{sec:law} is a further conjecture$^\dag$. The data analysis of
-Section~\ref{sec:data} is that of~\cite{Hertault2026b}, repeated independently
-for this book. Section~\ref{sec:fails} is new: it shows that the law cannot hold
-at all epochs, and tests a restricted form of it.
+The closure of Section~\ref{sec:closure} is exact: it uses the trace identity
+and nothing else. The monotonicity of Section~\ref{sec:law} is a
+conjecture$^\dag$ about the expansion history. The data analysis of
+Section~\ref{sec:data} is that of~\cite{Hertault2026b}; the figures for the
+dark-sector share and for the weight of cold matter are computed for this book
+on the same chains. Section~\ref{sec:fails} shows that the conjecture cannot
+hold at all epochs for the total ratio, and examines a restricted form.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
-\section{Closing the dark clock$^\dag$}\label{sec:closure}
+\section{Closing the dark clock}\label{sec:closure}
 
-The dark-clock fluid has density $\varepsilon + V$ and pressure $-V$. Its trace is
-$-T^\mu{}_\mu = \varepsilon + 4V$; baryons add $\rho_b$, and radiation adds nothing.
-On the slices of the clock, the trace law for the Hubble diamond is
-exact (Section~\ref{sec:dS}) and reads
+The dark-clock fluid has density $\varepsilon + V$ and pressure $-V$, and its
+two parts exchange energy, $\dot\varepsilon + 3H\varepsilon = -\dot V$. Its
+trace is $-T^\mu{}_\mu = \varepsilon + 4V$. Baryons of density $\rho_b$ add
+$\rho_b$, and radiation of density $\rho_r$, separately conserved, adds nothing.
+The trace ratio of the Hubble diamond~\eqref{eq:I-w-exact} is therefore
 \begin{equation}
-  I = \frac{\rho_{\rm tot} - 3p_{\rm tot}}{10\,\rho_{\rm tot}}
-    = \frac{1 - 3w_{\rm tot}}{10}
-  \quad\Longleftrightarrow\quad
-  V(t) = \frac{10\,I(t)\,\rho_{\rm tot} - \rho_b - \varepsilon}{4}.
+  \mathcal{I} = \frac{\rho_b + \varepsilon + 4V}{10\,\rho_{\rm tot}}
+  = \frac{1 - 3w_{\rm tot}}{10},
+  \qquad \rho_{\rm tot} = \rho_b + \rho_r + \varepsilon + V .
+\end{equation}
+Solving the two relations for the potential and the dust gives the
+\emph{closure}:
+\begin{equation}
+  3V = (10\,\mathcal{I}-1)\,\rho_{\rm tot} + \rho_r ,\qquad
+  3\varepsilon = (4-10\,\mathcal{I})\,\rho_{\rm tot} - 3\rho_b - 4\rho_r ,
   \label{eq:closure}
 \end{equation}
-Together with Friedmann's equation and the exchange law
-$\dot\varepsilon + 3H\varepsilon = -\dot V$, the system is closed once $I(t)$ is
-given.
-
-\subsection{Three readings of $I$}
-
-For the reference coefficient $f = 1$ of Section~\ref{sec:fmatter}, the same
-number has three equivalent expressions, each exact:
+and Friedmann's equation with the conservation of the total fluid gives, on the
+expanding branch,
 \begin{equation}
-  I = \frac{1-3w_{\rm tot}}{10} = \frac{1-q}{5} = \frac{R}{30H^2},
+  \frac{d}{dt}\Big(\frac1H\Big) = 2 - 5\,\mathcal{I}(t),\qquad
+  \rho_{\rm tot} = \frac{3H^2}{8\pi G} .
+  \label{eq:closed-system}
+\end{equation}
+Given $a$, $H$, $\rho_b$ and $\rho_r$ at one time, a continuous function
+$\mathcal{I}(t)$ determines $H$, $a$, $V$ and $\varepsilon$ for as long as $H$
+remains finite and non-zero. The exchange law is then satisfied identically,
+because it is the conservation of the total fluid.
+
+Conversely, any $V(t)$ determines $\mathcal{I}(t)$. The closure is a change of
+variable, and it requires no hypothesis beyond Einstein's equations: the
+free function $V(t)$ of the dark clock is traded for the free function
+$\mathcal{I}(t)$. It has two uses. It expresses the freedom of the model in a
+quantity with a geometric meaning, and it makes restrictions on the model easy
+to state.
+
+\subsection{Three readings of $\mathcal{I}$}
+
+The same number has three equivalent expressions, each exact:
+\begin{equation}
+  \mathcal{I} = \frac{1-3w_{\rm tot}}{10} = \frac{1-q}{5} = \frac{R}{30H^2},
   \label{eq:three}
 \end{equation}
 where $q = -\ddot aa/\dot a^2$ is the deceleration parameter and $R$ the scalar
-curvature. The saturation of the Hubble diamond is the curvature of spacetime in
-Hubble units, and it measures acceleration:
+curvature. The trace ratio of the Hubble diamond is the curvature of spacetime
+in Hubble units, and it measures acceleration:
 \begin{equation}
-  \text{the expansion accelerates}\quad\Longleftrightarrow\quad I > \tfrac15 .
+  \text{the expansion accelerates}\quad\Longleftrightarrow\quad
+  \mathcal{I} > \tfrac15 .
 \end{equation}
 
-\headedtable{\subsection{The history of $I$}}{%
+\headedtable{\subsection{The history of $\mathcal{I}$}}{%
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
-epoch & radiation & $z=3400$ & $1100$ & $10$ & $2$ & $1$ & $0.64$ & today & de Sitter\\
+$z$ & $1100$ & $10$ & $2$ & $1$ & $0.783$ & $0.5$ & $0.2$ & $0$ & $-0.5$\\
 \midrule
-$I$ ($\Lambda$CDM) & $0$ & $0.050$ & $0.076$ & $0.100$ & $0.123$ & $0.165$ & $0.200$ & $0.307$ & $0.400$\\
+$\mathcal{I}$ ($\Lambda$CDM) & $0.076$ & $0.100$ & $0.123$ & $0.167$ & $0.186$ & $0.221$ & $0.271$ & $0.309$ & $0.384$\\
+$\mathcal{I}$ (CPL) & $0.076$ & $0.100$ & $0.122$ & $0.173$ & $0.194$ & $0.228$ & $0.263$ & $0.275$ & $0.177$\\
 \bottomrule
 \end{tabular}}
 \end{center}}
 
 \noindent
-In the standard history the saturation rises from zero in the radiation era to a
-plateau $I = 1/10$ in the matter era, crosses $1/5$ when acceleration begins, and
-tends to $2/5$. Two properties of the dark clock are expressed by the endpoints.
+The table gives $\mathcal{I}(z)$ for the best fits of flat $\Lambda$CDM and of
+the Chevallier--Polarski--Linder (CPL) form $w = w_0 + w_a(1-a)$ to the data of
+Section~\ref{sec:data}; negative redshifts are the extrapolation of the fitted
+form into the future. The ratio is zero in a pure radiation era, $0.076$ at
+recombination, where radiation still contributes, reaches the plateau $1/10$ of
+the matter era, crosses $1/5$ when acceleration begins, and in $\Lambda$CDM
+tends to $2/5$.
+
+\subsection{Positivity}
+
+Three bounds follow from~\eqref{eq:closure}, for $\rho_{\rm tot}>0$ and with
+$\Omega_i = \rho_i/\rho_{\rm tot}$ at the epoch considered.
 \begin{itemize}
-\item \textbf{No phantom.} The dust has $\varepsilon\ge0$, hence
-  $w_{\rm tot}\ge-1$, hence $I\le2/5$: the bound on the saturation and the absence
-  of phantom behaviour are the same statement, and both are the condition for the
-  Hubble diamond to fit inside the event horizon (Section~\ref{sec:dS}).
-\item \textbf{No early dark energy.} In the radiation era $I\to0$: the law leaves
-  no room for a potential, in agreement with the failure of mimetic early dark
-  energy to raise $H_0$ (\emph{Book Zero}, Chapter~9).
+\item \textbf{No phantom component.} $\mathcal{I}\le2/5$ if and only if
+  $w_{\rm tot}\ge-1$. This is the condition for the Hubble diamond to fit inside
+  the event horizon (Section~\ref{sec:flat}).
+\item \textbf{Positive dust.} $\varepsilon\ge0$ if and only if
+  \begin{equation}
+    \mathcal{I}\le\frac25-\frac{3\,\Omega_b}{10}-\frac{2\,\Omega_r}{5} ,
+    \label{eq:dustbound}
+  \end{equation}
+  which today reads $\mathcal{I}\le0.385$. A positive dust implies
+  $w_{\rm tot}\ge-1$, since
+  $\rho_{\rm tot}+p_{\rm tot} = \rho_b+\tfrac43\rho_r+\varepsilon$; the converse
+  fails, and the bound on the dust is the stronger of the two.
+\item \textbf{Positive potential.} $V\ge0$ if and only if
+  $\mathcal{I}\ge(1-\Omega_r)/10$.
 \end{itemize}
+
+\noindent
+Differentiating the first relation of~\eqref{eq:closure}, with a prime for
+$d/d\ln a$,
+\begin{equation}
+  \frac{3V'}{\rho_{\rm tot}}
+  = 10\,\mathcal{I}' + (10\,\mathcal{I}-1)(10\,\mathcal{I}-4) - 4\,\Omega_r .
+\end{equation}
+Where $1/10<\mathcal{I}<2/5$ the product is negative, so an extremum of the
+potential requires $\mathcal{I}'>0$. The maximum of $V$, where the flow of
+energy between dust and potential reverses (\emph{Book Zero}, Chapter~3), always
+occurs while the trace ratio is rising. In the reconstruction of the CPL fit it
+is at $z = 0.783$, where $\mathcal{I} = 0.194$.
 
 \subsection{What the closure does not do}
 
-It does not fix $\Lambda$. A constant $I$ gives a vacuum energy that follows
-$H^2$, which the data exclude; a function $I(t)$ that rises from $0.1$ to $0.3$
-around $z\sim1$ encodes the cosmic coincidence without explaining it. Nor does it
-separate the dust from the potential: only the combination $\varepsilon + 4V$
-enters, so the dark degeneracy of \emph{Book Zero} remains. The closure becomes
-predictive only with a law for $I(t)$.
+\paragraph{It does not fix $\Lambda$.} If $\mathcal{I}$ were constant,
+\eqref{eq:closed-system} would give a single power law,
+$H^2\propto a^{10\mathcal{I}-4}$. No constant value describes a universe that
+passes from $\mathcal{I}\simeq0$ in the radiation era to $1/10$ in the matter
+era and to $0.3$ today. A viable history needs $\mathcal{I}(t)$ to rise from
+$0.1$ to $0.3$ around $z\sim1$: the cosmic coincidence is encoded in this
+function, not explained by it.
+
+\paragraph{It does not exclude a potential at early times.} For radiation and a
+constant potential, $\mathcal{I} = 2V/5(\rho_r+V)$, which tends to zero when
+$\rho_r\gg V$ whatever the value of $V$. A small trace ratio means that the
+potential is subdominant, not that it is absent. Whether an early potential
+can ease the Hubble tension is a separate question, examined
+in~\cite{Hertault2026d} and in \emph{Book Zero}, Chapter~9.
+
+\paragraph{It does not lift the dark degeneracy.} Within the dark clock, with
+$\rho_b$ and $\rho_r$ given, \eqref{eq:closure} fixes the split of the dark
+sector into dust and potential, because the fluid has the specific pressure
+$-V$. Background data determine only the total dark stress
+tensor~\cite{Kunz2009}, and another model could divide the same total
+differently.
+
+\paragraph{It does not fix the conformal factor.} The ratio is positive in the
+matter and dark-energy eras, and one may be tempted to identify it with the
+conformal factor $P$ of the mimetic metric, $g = P\,\tilde g$. Under
+$\tilde g\to\Omega^2\tilde g$ at fixed clock field, $P\to\Omega^{-2}P$ while $g$
+and $\mathcal{I}$ are unchanged. The condition $P = \mathcal{I}$ can be imposed
+wherever both are positive, for any history: it is a choice of Weyl gauge and
+carries no physical content, like the normalisation~\eqref{eq:e2sigma}.
+
+\medskip\noindent
+The closure becomes predictive only with a law for $\mathcal{I}(t)$.
 
 % -----------------------------------------------------------------------------
-\section{A second law$^\dag$}\label{sec:law}
+\section{A monotonicity conjecture$^\dag$}\label{sec:law}
 
-If $I$ measures how much of the entropy of a horizon is carried by entanglement,
-the simplest conjecture is that it does not decrease:
+The simplest restriction is that the trace ratio of the Hubble diamond does not
+decrease:
 \begin{equation}
-  \frac{dI}{dt}\ge0
-  \quad\Longleftrightarrow\quad
+  \frac{d\mathcal{I}}{dt}\ge0
+  \;\Longleftrightarrow\;
   \frac{dw_{\rm tot}}{dt}\le0
-  \quad\Longleftrightarrow\quad
+  \;\Longleftrightarrow\;
+  \frac{dq}{dt}\le0
+  \;\Longleftrightarrow\;
   j\ge q\,(1+2q),
   \label{eq:secondlaw}
 \end{equation}
-with $j = \dddot a\,a^2/\dot a^3$ the jerk. The three forms are equivalent
-by~\eqref{eq:three}. The last one involves only the kinematics of the expansion
-and can be tested without any model.
+with $j = \dddot a\,a^2/\dot a^3$ the jerk; the last form uses the cosmographic
+relation $\dot q/H = q+2q^2-j$~\cite{Visser2004}. The forms are equivalent
+by~\eqref{eq:three}. They involve only the kinematics of the expansion and can
+be tested without any model.
 
-This is not the generalised second law of Chapter~\ref{ch:entropy}. That law
-concerns the area of the horizon, $A = 4\pi/H^2$, which grows whenever
-$\dot H\le0$, that is for $w_{\rm tot}\ge-1$: it is the no-phantom condition. The
-conjecture~\eqref{eq:secondlaw} is stronger. It is a statement about the
-\emph{ratio} $I$, and it has no proof.
+\paragraph{Motivation.} Under the stationarity principle$^\dag$ of
+Section~\ref{sec:principle}, $\mathcal{I}$ would be the fraction of the horizon
+entropy carried by entanglement, and a quantity of that kind suggests a growth
+law by analogy with the second law of thermodynamics. The analogy is no
+derivation. The conjecture is not the generalised second law of
+Chapter~\ref{ch:entropy}: that law concerns the area of the horizon,
+$A = 4\pi/H^2$, which grows whenever $\dot H\le0$, that is for
+$w_{\rm tot}\ge-1$. The conjecture~\eqref{eq:secondlaw} is a statement about a
+\emph{ratio} of two variations, it is stronger, and it has no proof. We treat it
+as a hypothesis on the expansion history. Its test bears on $q(t)$ and neither
+supports nor undermines the entanglement reading. Whether the deceleration
+parameter rises again at low redshift is an old observational
+question~\cite{SSS2009}; the conjecture states that it does not, at any epoch.
 
-\paragraph{The law as a flow.} With $\epsilon_H = -\dot H/H^2 = 1+q$ the
-saturation is
+\paragraph{The conjecture as a flow.} With $\epsilon_H = -\dot H/H^2 = 1+q$,
 \begin{equation}
-  I = \frac{2-\epsilon_H}{5} .
+  \mathcal{I} = \frac{2-\epsilon_H}{5} .
   \label{eq:I-eps}
 \end{equation}
-This rewriting connects the two statements above to known ones. When the
-expansion is driven by a single scalar field, its evolution can be written as a
-renormalisation group equation, $d\phi/d\ln a = \beta(\phi)$ in units
-$8\pi G = 1$, with $\epsilon_H = \beta^2/2$ and de Sitter space as the fixed
-point $\beta = 0$~\cite{Binetruy2015}; in holographic descriptions of
-cosmology the departure from de Sitter space is the departure of a dual field
-theory from conformal invariance~\cite{Strominger2001,McFaddenSkenderis2010}.
-In that language
+This connects the statements above to known ones. When the expansion is driven
+by a single scalar field, its evolution can be written as a renormalisation
+group equation, $d\phi/d\ln a = \beta(\phi)$ in units $8\pi G = 1$, with
+$\epsilon_H = \beta^2/2$ and de Sitter space as the fixed point
+$\beta = 0$~\cite{Binetruy2015}; in holographic descriptions of cosmology the
+departure from de Sitter space is the departure of a dual field theory from
+conformal invariance~\cite{Strominger2001,McFaddenSkenderis2010}. In that
+language
 \[
-  I = \frac25-\frac{\beta^2}{10} :
+  \mathcal{I} = \frac25-\frac{\beta^2}{10} :
 \]
-the saturation measures the distance to the fixed point. The bound $I\le2/5$ is
-$\epsilon_H\ge0$, the null energy condition, which is also the condition for
-the holographic $c$-function $\propto1/GH^2$ to be
+the trace ratio measures the distance to the fixed point. The bound
+$\mathcal{I}\le2/5$ is $\epsilon_H\ge0$, the null energy condition, which is
+also the condition for the holographic $c$-function $\propto1/GH^2$ to be
 monotonic~\cite{Strominger2001}. The conjecture~\eqref{eq:secondlaw} is
 $\dot\epsilon_H\le0$: the flow approaches the fixed point without ever turning
 back. No theorem requires this; a $c$-theorem constrains the sign of $\dot H$,
-not that of $\ddot H$. The translation is ours and adds no proof. It says
-what a proof would have to be: a monotonicity statement for $\beta^2$, not
-for $c$.
+not that of $\ddot H$. The translation adds no proof. It says what a proof would
+have to be: a monotonicity statement for $\beta^2$, not for $c$.
 
-In $\Lambda$CDM, with matter, radiation and a constant, $w_{\rm tot}$ falls
-monotonically from $1/3$ to $-1$ and the law is satisfied at all times. A dark
-energy that ``thaws'', whose equation of state rises back towards zero, would
-violate it once it dominates.
+\paragraph{An equivalent form on distances.} With $X = \ln(1+z)$ and
+$D_H = 1/H$,
+\begin{equation}
+  \frac{d\ln D_H}{dX} = 5\,\mathcal{I}-2,\qquad
+  \frac{d^2\ln D_H}{dX^2} = 5\,\frac{d\mathcal{I}}{dX}\le0 :
+  \label{eq:concave}
+\end{equation}
+the conjecture states that $\ln D_H$ is a concave function of $\ln(1+z)$.
+
+\paragraph{What it constrains.} The conjecture bears on the total fluid. In
+$\Lambda$CDM with a constant number of relativistic species, $w_{\rm tot}$ falls
+monotonically from $1/3$ to $-1$ and the conjecture holds at all times. It does
+not require dark energy to stop evolving. A dark energy conserved separately
+from pressureless matter, with $w_{\rm DE} = -1 + c\,\Omega_{\rm DE}$ and
+$0<c<1/2$, has an equation of state that rises at every finite time, while
+$w_{\rm tot}$ falls throughout: \emph{dark energy may keep thawing with
+$\mathcal{I}$ increasing}. This background has a dark-clock realisation with
+positive dust and potential. What the conjecture excludes is a rise of the
+\emph{total} equation of state. The CPL fit is monotonic over the whole past;
+extrapolated into the future, its trace ratio reaches a maximum of $0.276$ at
+$z = -0.044$ and then decreases (table above). The conjecture excludes this
+declining branch, which is a statement about one continuation of a two-parameter
+form beyond the data.
 
 % -----------------------------------------------------------------------------
 \section{The test against the data}\label{sec:data}
 
-The law was confronted with DESI DR2 baryon acoustic
+The conjecture was confronted with DESI DR2 baryon acoustic
 oscillations~\cite{DESI2025}, the Pantheon+ supernovae~\cite{Brout2022} and
-Planck distance priors~\cite{Chen2019}, in~\cite{Hertault2026b}. The dark-energy
-density is left free at four nodes ($z = 0.5,\,1,\,1.5,\,2.5$) joined by a cubic
-spline, so that no parametric form such as $w_0w_a$ is imposed and $w$ is
-continuous.
+Planck distance priors~\cite{Chen2019}, in~\cite{Hertault2026b}. The logarithm
+of the dark-energy density is a cubic spline in $\ln a$ through four free nodes,
+so that no parametric form is imposed and $d\mathcal{I}/dt$ is continuous.
+Because the dark clock reproduces any late
+history~\cite{Hertault2026c}, this is also a
+parametrisation of the dark clock.
+
+The sign of $\mathcal{I}'$ depends in part on the interpolation. With
+$F = \ln\rho_{\rm DE}$, logarithmic slopes $s_i$ of the components and
+$L = \ln\rho_{\rm tot}$,
+\begin{equation}
+  10\,\mathcal{I}' = \sum_i\Omega_i\,(s_i-L')^2 + \Omega_{\rm DE}\,F'' .
+\end{equation}
+The first term is a variance and is positive. Monotonicity can fail only where
+$F''$ is sufficiently negative, and a spline with the natural condition
+$F'' = 0$ at $z = 0$ has $\mathcal{I}'>0$ today for every value of its
+parameters. Three spline families are therefore used, which differ by one
+ingredient each: a \emph{reference} family with nodes at
+$z = 0.5,\,1,\,1.5,\,2.5$ and the natural condition; a family with
+\emph{shifted nodes}, $z = 0.4,\,0.8,\,1.4,\,2.5$; and a family with the
+reference nodes and the \emph{not-a-knot} condition, which leaves the present
+curvature of $F$ free.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \adjustbox{max width=\linewidth}{%
-\begin{tabular}{@{}lr@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-$\chi^2_{\min}$, $\Lambda$CDM & $1422.0$ \\
-$\chi^2_{\min}$, free nodes (four more parameters) & $1410.0$ \\
-$\chi^2_{\min}$, free nodes with the law imposed & $1410.0$ \\
-fraction of the posterior obeying the law on $0<z<2$ & $0.48$ \\
-redshift of the violations & $0.76$--$0.81$ \\
-relative drop of $I$ in the violations (median) & $0.9\%$ \\
-$I$ today & $0.294\pm0.011$ \\
-fraction of the posterior with $I$ increasing today & $1.00$ \\
+ & reference & shifted nodes & not-a-knot\\
+\midrule
+$\chi^2_{\min}$, free nodes & $1409.89$ & $1408.20$ & $1410.11$ \\
+$\chi^2_{\min}$, monotonic nodes & $1409.91$ & $1408.89$ & $1410.11$ \\
+cost of monotonicity, $\Delta\chi^2$ & $0.02$ & $0.69$ & $0$ \\
+\midrule
+monotonic fraction of the posterior & $0.38$ & $0.18$ & $0.70$ \\
+fraction rising today & $1^{\star}$ & $1^{\star}$ & $0.97$ \\
+$\mathcal{I}$ today & $0.295\pm0.011$ & $0.301\pm0.013$ & $0.318\pm0.026$ \\
+\midrule
+largest drop of $\mathcal{I}$ (median) & $6.0\%$ & $11.1\%$ & $0.8\%$ \\
+redshift of steepest decrease & $0.80$ & $0.71$ & $0.64$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
 
 \noindent
-Four conclusions.
+Monotonicity is required on $0\le z\le2$. The last two lines concern the
+non-monotonic samples: the largest decrease of $\mathcal{I}$ in time, relative
+to its earlier maximum, and the redshift at which the decrease is steepest.
+$^{\star}$Fixed by the natural condition, not a result. For reference, flat
+$\Lambda$CDM has $\chi^2_{\min} = 1422.03$ on the same data. Four conclusions.
 \begin{enumerate}
-\item \textbf{The law costs nothing.} The best fit obeys it. The preference of
-  the data for dynamical dark energy is obtained without violating it.
-\item \textbf{The data do not decide.} About half of the posterior obeys the law.
-  The other half violates it only slightly, and always at the same place.
-\item \textbf{The sensitive place is $z\simeq0.8$,} where $I$ shows a plateau
-  between $z\simeq0.5$ and $1$. This is where the reconstructed potential of the
-  clock reaches its maximum and the flow of energy between dust and potential
-  reverses (\emph{Book Zero}, Chapter~3). A real dip of $I$ there would refute the
-  law. A plateau is allowed.
-\item \textbf{Today $I$ is increasing,} in every sample.
+\item \textbf{The cost is below one unit of $\chi^2$} in the three families,
+  and zero in one of them. The preference of the data for an evolving dark
+  energy does not rely on a decrease of $\mathcal{I}$.
+\item \textbf{The posterior fractions are not robust.} They vary by a factor of
+  four with the interpolation, far more than their Monte Carlo errors. They
+  measure the interplay of the data with the prior on functions that each spline
+  carries, and none of them is a probability for the conjecture. Flat priors on
+  the nodes produce strongly oscillating histories, of which fewer than one in
+  two thousand is monotonic; the ratio of posterior to prior fractions reflects
+  this and is not a Bayes factor.
+\item \textbf{The departures are not located by the data.} The steepest decrease
+  sits near $z = 0.80$, $0.71$ and $0.64$ in the three families: it moves with
+  the nodes, to where the interpolation has the most freedom, and should not be
+  read as a feature at a definite redshift. In the non-monotonic samples the
+  drop is not uniformly small. On the same histories the maximum of the
+  potential lies earlier, near $z\simeq1$, where $\mathcal{I}$ is rising in
+  every sample, as it must.
+\item \textbf{Today $\mathcal{I}$ is increasing} in $97\%$ of the samples of the
+  one family in which the present slope is free.
 \end{enumerate}
 
+\paragraph{A check without interpolation.} The form~\eqref{eq:concave} can be
+tested on the radial distances alone. For three successive measurements of
+$Y = \ln(D_H/r_d)$ at $X_1<X_2<X_3$, with $\lambda = (X_2-X_1)/(X_3-X_1)$,
+concavity requires
+\begin{equation}
+  C\equiv Y_2-(1-\lambda)\,Y_1-\lambda\,Y_3\ge0 ,
+\end{equation}
+a contrast that depends neither on the sound horizon $r_d$ nor on any
+parametrisation. The six radial distances of DESI DR2 give four successive
+triplets, with $C/\sigma = -0.53$, $+1.88$, $+0.42$ and $-0.18$. The distance of
+the six measurements to the nearest concave sequence, in the metric of their
+covariance, is $\chi^2 = 0.31$. The radial distances show no significant
+departure from concavity. A decrease of $\mathcal{I}$ confined to an interval
+narrower than the spacing of the measurements would remain invisible, and the
+check says nothing about $z<0.5$.
+
 \begin{keyresult}
-\textbf{Prediction$^\dag$.} If the second law holds at late times, the thawing of
-dark energy suggested by extrapolating the $w_0w_a$ fit must stop: $w_{\rm tot}$
-cannot rise in the future. Equivalently, $j\ge q(1+2q)$ at $z<0.3$. Low-redshift
-supernovae and the next data releases can test this.
+\textbf{Reading.} The monotonicity conjecture$^\dag$ is compatible with the
+data and is not tested by them at a significant level. It is falsifiable: a
+contrast $C$ significantly below zero in future radial distances would refute
+it whatever the model of dark energy, and so would $j<q(1+2q)$ at low redshift.
+Positive contrasts would not confirm it.
 \end{keyresult}
 
+\paragraph{The weight of cold matter.} If cold matter carried the conditional
+weight $f = 5/4$ of Section~\ref{sec:fmatter}, the ratio to be tested would be
+the variant~\eqref{eq:I-f}, $\mathcal{I}_f = \mathcal{I} + (f-1)\,\Omega_m/10$.
+On the same three chains, the fraction of the posterior for which
+$\mathcal{I}_f$ is monotonic on $0\le z\le2$ is
+(\texttt{derivations/b1\_ch7\_iclock.py}):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & reference & shifted nodes & not-a-knot\\
+\midrule
+$f = 1/2$ & $0.47$ & $0.25$ & $0.79$\\
+$f = 1$ (the trace ratio) & $0.38$ & $0.18$ & $0.70$\\
+$f = 5/4$ & $0.34$ & $0.15$ & $0.64$\\
+$f = 3/2$ & $0.29$ & $0.13$ & $0.57$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \noindent
-The analysis was repeated from scratch for this book, with the same data and an
-independent chain. It reproduces the figures of the table: $\chi^2_{\min} =
-1410.0$, a fraction $0.48$ of the posterior obeying the law, violations at
-$z = 0.79\pm0.03$, and $I = 0.295\pm0.011$ today.
-
-The test depends only mildly on the coefficient $f$ of cold matter
-(Section~\ref{sec:fmatter}). With the saturation~\eqref{eq:I-f}, the fraction of
-the same posterior that obeys the law on $0<z<2$ is $0.57$ for $f = 1/2$,
-$0.48$ for $f = 1$, $0.42$ for $f = 5/4$ and $0.37$ for $f = 3/2$. The conclusion
-that the data do not decide holds over the whole allowed range.
-
-One caution on the statistics. The prior on four free nodes produces very wiggly
-histories, almost none of which is monotonic. The ratio of posterior to prior
-fractions is therefore large, but it is not a Bayes factor in favour of the law
-and should not be quoted as one.
+The dependence on $f$ is mild and smaller than the dependence on the spline.
+The reading above holds for every weight in this range.
 
 % -----------------------------------------------------------------------------
-\section{Where the law fails}\label{sec:fails}
+\section{Where the conjecture fails}\label{sec:fails}
 
-\emph{This section is new.} A law of nature should hold at all epochs. The second
-law~\eqref{eq:secondlaw}, taken literally, does not.
+A law of nature should hold at all epochs. The
+conjecture~\eqref{eq:secondlaw}, taken literally for the total ratio, does not.
 
 \subsection{Mass thresholds in the radiation era}
 
 In the radiation era $w_{\rm tot} = 1/3$ only while all the particles in the
 plasma are relativistic. Each time the temperature falls through the mass of a
 species, that species has $p<\rho/3$ for a while, and then annihilates. During
-the episode $w_{\rm tot}$ dips below $1/3$ and comes back. For the
-electron--positron pairs, in a plasma of photons, pairs and neutrinos already
-decoupled (so that the photons are heated and the neutrinos are not),
-\begin{equation}
-  I:\quad 0\;\longrightarrow\;0.0100\ \ (\text{at } T\simeq m_e/3.2)\;\longrightarrow\;0 ,
-\end{equation}
-that is, $w_{\rm tot}$ falls to $0.300$ and returns to $1/3$. The saturation rises
-and then \emph{falls}. The same happens, more strongly, at the QCD transition and
-at every other threshold of the Standard Model. These are small effects, but they
-are certain, and each one violates $dI/dt\ge0$.
+the episode $w_{\rm tot}$ dips below $1/3$ and comes back, so that
+$\mathcal{I}$ rises and then \emph{falls}. With the equation of state of the
+Standard Model plasma and an exact treatment of the annihilation of
+electron--positron pairs with decoupled neutrinos~\cite{Hertault2026d},
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lc@{}}
+\toprule
+episode & maximum of $\mathcal{I}$\\
+\midrule
+electroweak crossover & $0.004$\\
+QCD transition ($T\simeq176$~MeV) & $0.031$\\
+$e^\pm$ annihilation ($T\simeq m_e/3.2$) & $0.010$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the ratio returns towards zero after each episode, a total decrease of
+$0.045$ over the radiation era. These are small effects, but they are certain,
+and each one violates $d\mathcal{I}/dt\ge0$.
 
 \subsection{Reheating}
 
 If the universe went through a phase of inflation, then $w_{\rm tot}\simeq-1$ and
-$I\simeq2/5$ during it, and $w_{\rm tot} = 1/3$, $I = 0$ after reheating. The
-saturation drops from its maximal value to zero. This is the largest possible
-violation.
+$\mathcal{I}\simeq2/5$ during it, and $w_{\rm tot} = 1/3$, $\mathcal{I} = 0$ after
+reheating. The ratio drops from its largest value to zero. This is the largest
+possible violation.
 
-\subsection{What remains of the law}
+\subsection{What remains of the conjecture}
 
-The honest conclusion is that $dI/dt\ge0$ is not a universal law for the total
-saturation of the Hubble diamond. Three weaker statements remain possible.
+The monotonic growth of the total trace ratio is not a universal law. Three
+weaker statements remain possible.
 \begin{enumerate}
-\item \textbf{A late-time regularity.} The law holds from the end of the last
-  threshold to today in the standard model, and the data of
-  Section~\ref{sec:data} are compatible with it. The prediction above then
-  stands as an empirical conjecture about the dark sector at $z<3$.
-\item \textbf{A law for the clock alone.} The violations above come from visible
-  matter. One may ask that the share of the saturation due to the clock,
+\item \textbf{A late-time regularity.} In the standard model the total ratio is
+  monotonic from the end of the last threshold to today, and the data of
+  Section~\ref{sec:data} are compatible with this. The conjecture then stands as
+  an empirical statement about the expansion at $z\lesssim10^5$.
+\item \textbf{A restricted form, for the dark sector alone.} The violations
+  above come from visible matter. One may ask that the share of the trace ratio
+  due to the clock,
   \begin{equation}
-    I_{\rm clock} = \frac{\varepsilon + 4V}{10\,\rho_{\rm tot}}
-    = I - \frac{\rho_b}{10\,\rho_{\rm tot}},
+    \mathcal{I}_{\rm clock} = \frac{\varepsilon + 4V}{10\,\rho_{\rm tot}}
+    = \mathcal{I} - \frac{\Omega_b}{10},
+    \label{eq:Iclock-def}
   \end{equation}
   never decrease. As long as the potential is negligible,
   $d\ln(\varepsilon/\rho_{\rm tot})/d\ln a = 3w_{\rm tot}>0$, so this quantity
-  grows through every threshold of the radiation era. Tested on the same chain
-  as the total law, it behaves in the same way: no cost in $\chi^2$, a fraction
-  $0.51$ of the posterior obeying it on $0<z<2$, violations at the same redshift
-  $z\simeq0.8$ with a median relative drop of $0.5\%$, and growth today in every
-  sample. The present data do not distinguish the two forms.
+  grows through every threshold of the radiation era.
 
-  With the exchange equation $\dot\varepsilon+3H\varepsilon = -\dot V$, the
-  derivative can be written exactly:
+  With the exchange law, the derivative can be written exactly:
   \begin{equation}
-    \frac{dI_{\rm clock}}{dt} = \frac{3}{10\,\rho_{\rm tot}}
+    \frac{d\mathcal{I}_{\rm clock}}{dt} = \frac{3}{10\,\rho_{\rm tot}}
     \Big[\dot V + H\big(w_{\rm tot}\,\varepsilon + 4(1+w_{\rm tot})\,V\big)\Big].
     \label{eq:Iclock-dot}
   \end{equation}
-  The restricted law is therefore a bound on how fast the potential may fall:
+  The restricted form is therefore a bound on how fast the potential may fall:
   \begin{equation}
     \dot V\;\ge\;-H\big[w_{\rm tot}\,\varepsilon + 4(1+w_{\rm tot})\,V\big].
     \label{eq:Vdot-bound}
@@ -292,17 +467,31 @@ saturation of the Hubble diamond. Three weaker statements remain possible.
   $V\propto a^{-4(1+w_{\rm tot})}$, that is, no faster than $a^{-16/3}$ in the
   radiation era and $a^{-4}$ in the matter era. Today, with
   $w_{\rm tot}\simeq-0.7$, the bound is $d\ln V/d\ln a\gtrsim-0.9$.
-\item \textbf{No law at all.} The saturation is a useful variable, with the clear
-  meanings~\eqref{eq:three}, and its history is simply what it is.
+
+  At late times the two forms are close. Since
+  $\mathcal{I}_{\rm clock}' = \mathcal{I}' + \Omega_b\,(10\,\mathcal{I}-1)/10$,
+  a history with $\mathcal{I}\ge1/10$ that satisfies the total form satisfies
+  the restricted one, which therefore costs no more in $\chi^2$. On the three
+  chains of Section~\ref{sec:data} the fraction of the posterior for which
+  $\mathcal{I}_{\rm clock}$ is monotonic on $0\le z\le2$ is $0.41$, $0.20$ and
+  $0.74$, against $0.38$, $0.18$ and $0.70$ for the total ratio, with departures
+  at the same redshifts. The present data do not distinguish the two forms. On
+  chains that use the CPL form with the full CMB likelihood, about a quarter of
+  the samples violate the restricted form, always at
+  $z = 0$~\cite{Hertault2026d}: a measurement of $w_0$ and $w_a$ that tightened
+  around the present central values would decide.
+\item \textbf{No law at all.} The trace ratio is a useful variable, with the
+  clear meanings~\eqref{eq:three}, and its history is simply what it is.
 \end{enumerate}
-Reheating is fatal to the law for the total saturation as a statement about
+Reheating is fatal to the conjecture for the total ratio as a statement about
 all epochs, and leaves the first statement what it says it is, a regularity of
-late times. It is not fatal to the second: if inflation
-is driven by another field and the clock is a spectator
-(Chapter~\ref{ch:inflation}), then $I_{\rm clock}$ is negligible during inflation
-and at reheating, and grows from then on. The restricted law is, as far as we can
-tell, compatible with the whole history of the universe, the plateau at
-$z\simeq0.8$ being the one place where the data could contradict it.
+late times. It is not fatal to the second: if inflation is driven by another
+field and the clock is a spectator (Chapter~\ref{ch:inflation}), then
+$\mathcal{I}_{\rm clock}$ is negligible during inflation and at reheating, and
+grows from then on. The restricted form is, as far as we can tell, compatible
+with the whole history of the universe. It remains a conjecture$^\dag$, with no
+derivation, and the low-redshift expansion is where the data could contradict
+it.
 
 % -----------------------------------------------------------------------------
 \Needspace{373pt}
@@ -312,20 +501,26 @@ $z\simeq0.8$ being the one place where the data could contradict it.
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}p{0.65\linewidth}@{}}
 \toprule
-\textbf{Exact} & the identities $I = (1-3w_{\rm tot})/10 = (1-q)/5 = R/30H^2$;
-acceleration $\Leftrightarrow I>1/5$; no phantom $\Leftrightarrow I\le2/5$.\\
-\textbf{From the principle$^\dag$} & the closure~\eqref{eq:closure} of the dark
-clock.\\
-\textbf{Conjecture$^\dag$} & the second law~\eqref{eq:secondlaw}, as a late-time
-statement.\\
-\textbf{Data} & the law costs nothing in $\chi^2$; half of the posterior obeys
-it; violations cluster at $z\simeq0.8$ and are small; $I$ increases today.\\
-\textbf{Refuted as universal} & $dI/dt\ge0$ at all epochs: violated at every mass
-threshold of the radiation era, and at reheating.\\
-\textbf{Restricted form$^\dag$} & $dI_{\rm clock}/dt\ge0$: survives the thresholds,
-inflation and reheating, passes the same test against the data, and is
-equivalent to the bound~\eqref{eq:Vdot-bound} on the fall of the potential.\\
-\textbf{Open} & what fixes $I_{\rm clock}(t)$; the origin of the rise of $I$ at
-$z\sim1$.\\
+\textbf{Exact} & the identities
+$\mathcal{I} = (1-3w_{\rm tot})/10 = (1-q)/5 = R/30H^2$; the
+closure~\eqref{eq:closure} of the dark clock; acceleration
+$\Leftrightarrow\mathcal{I}>1/5$; no phantom component
+$\Leftrightarrow\mathcal{I}\le2/5$; positive dust
+$\Leftrightarrow$~\eqref{eq:dustbound}.\\
+\textbf{Conjecture$^\dag$} & the monotonic growth~\eqref{eq:secondlaw} of the
+trace ratio, equivalent to a deceleration parameter that never increases and to
+the concavity of $\ln D_H$ in $\ln(1+z)$.\\
+\textbf{Data} & monotonicity costs between $0$ and $0.7$ in $\chi^2$ depending
+on the spline; the posterior fractions ($0.18$ to $0.70$) depend on the
+interpolation and are not a measure of support; the radial distances of DESI
+DR2 show no departure from concavity.\\
+\textbf{Refuted as universal} & $d\mathcal{I}/dt\ge0$ at all epochs: violated at
+every mass threshold of the radiation era, and at reheating.\\
+\textbf{Restricted form$^\dag$} & $d\mathcal{I}_{\rm clock}/dt\ge0$: survives
+the thresholds, inflation and reheating, is indistinguishable from the total
+form on present late-time data, and is equivalent to the
+bound~\eqref{eq:Vdot-bound} on the fall of the potential.\\
+\textbf{Not obtained} & the value of $\Lambda$; a law for $\mathcal{I}(t)$; the
+origin of its rise at $z\sim1$.\\
 \bottomrule
 \end{longtable}}

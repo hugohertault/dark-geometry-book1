@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1: does the neutrino mass scale fix the abundance of the dust or the vacuum energy?  (hbar=c=k=1, eV)
 import math
 h=0.674; rho_c=1.0537e-5*h*h*1e9/ (1.0/ (1.97327e-5)**3)   # eV^4 : GeV/cm^3 -> eV * (eV^3 per cm^-3)

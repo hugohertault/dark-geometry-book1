@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Check of the e+e- threshold of Book One, ch.7 (shared with Book Two, ch.7): I = (1-3 w_tot)/10 through the thermal history
 # T > 10 MeV: w(T) from Saikawa & Shirai (2018, updated 2024), data file eos_w.dat (lattice QCD + perturbative SM), sampled values below.
 # T < 10 MeV: e+e- annihilation computed here with exact Fermi-Dirac statistics and entropy conservation.

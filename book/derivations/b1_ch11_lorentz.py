@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.11 checks: clock configurations in Minkowski space and their symmetries.
 import sympy as sp
 t,x,y,z,v,w=sp.symbols('t x y z v w',real=True)

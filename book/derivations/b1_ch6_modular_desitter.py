@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 """Modular Hamiltonian of a ball on a slice of the clock in de Sitter space, massive free scalar,
 Bunch-Davies state, angular momentum l = 0 (radial lattice, comoving, spacing 1 at a = 1).
 

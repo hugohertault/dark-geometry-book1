@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1: can the scalaron create the dust of the clock?  Robustness of the coincidence rho_dm/s ~ 3 (M/M_P)^4 T_rh.
 import sympy as sp, numpy as np, math
 from scipy.integrate import solve_ivp

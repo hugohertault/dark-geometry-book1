@@ -1,8 +1,10 @@
+# (c) Hugo Hertault 2026, MIT License
 """Modular Hamiltonian of a ball for a massive free scalar in 3+1 d, angular momentum l (radial lattice).
 H_l = 1/2 sum_j [ pi_j^2 + (j+1/2)^2 (phi_{j+1}/(j+1) - phi_j/j)^2 + (l(l+1)/j^2 + m^2) phi_j^2 ],  j = 1..NT.
 Ball = sites 1..n. K = pi N pi + phi M phi. A spherical shell at rest at radius r sees
 beta = 2 b N b / b.b ; compared with the conformal value 2 pi (R^2-r^2)/(2R) and with the
-Rindler bound 2 pi (R - r)."""
+Rindler bound 2 pi (R - r).
+usage: n  m  dps  NT  s  [l]      e.g.  12 1.0 60 60 1.5"""
 import sys
 from mpmath import mp, mpf, matrix, sqrt, pi, log, eigsy, exp
 n = int(sys.argv[1]); m = mpf(sys.argv[2]); mp.dps = int(sys.argv[3]); NT = int(sys.argv[4]); s = mpf(sys.argv[5]); ell = int(sys.argv[6]) if len(sys.argv) > 6 else 0

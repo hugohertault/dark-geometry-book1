@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 18: Open Questions
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % =============================================================================
@@ -33,14 +34,17 @@ easy to find.
 If the following have good answers, the reading of the dark sector proposed here
 is physics. If they do not, it is a notation.
 
-\paragraph{1. What fixes the saturation?} The principle of conformal equilibrium
-relates the potential of the clock to one function of time, the saturation
-$I(t)$, and says nothing about that function (Chapters~\ref{ch:tracelaw}
-and~\ref{ch:secondlaw}). A second law bounds it from one side. The theory is
-closed only when $I(t)$, or $I_{\rm clock}(t)$, is given by a principle.
-\emph{An answer would be:} a microscopic computation of the entanglement entropy
-of a Hubble diamond relative to its horizon entropy, as a function of the matter
-content; or a variational principle that selects the history of $I$.
+\paragraph{1. What fixes the trace ratio?} The closure relates the potential
+of the clock to one function of time, the trace ratio $\mathcal{I}(t)$ of the
+Hubble diamond, and says nothing about that function
+(Chapters~\ref{ch:tracelaw} and~\ref{ch:secondlaw}). A monotonicity
+conjecture$^\dag$ bounds it from one side. The theory is predictive only when
+$\mathcal{I}(t)$, or $\mathcal{I}_{\rm clock}(t)$, is given by a principle.
+\emph{An answer would be:} a variational principle that selects the history of
+$\mathcal{I}$; or, if the stationarity principle$^\dag$ is to be kept, a
+computation of the entanglement entropy of a Hubble diamond whose area-law
+coefficient follows the equation of state, which existing computations do not
+show.
 
 \paragraph{2. Where does the dust come from?} Inflation erases it, and no
 conserved form of matter can recreate it (Chapter~\ref{ch:inflation}). Two
@@ -51,13 +55,16 @@ be evaluated at present (Chapter~\ref{ch:bounce}). \emph{An answer would be:} a
 value of $\alpha$ from a principle; or a simulation of the collapse of scalaron
 structures that gives the fraction turned into black holes.
 
-\paragraph{3. Which slice?} For matter with a trace, the modular energy of a
-diamond depends on the slice on which the ball is drawn
-(Chapter~\ref{ch:tracelaw}). This book adopts the slices of the clock, on which
-the flat-space formula is exact in a Friedmann universe. The alternative, the
-maximal slice, gives a different law. \emph{An answer would be:} a derivation of
-the modular Hamiltonian of a diamond in a Friedmann universe that does not assume
-a slice; or an observable that distinguishes the two completions.
+\paragraph{3. Which family, and which weight?} For matter with a trace, the
+weighted energy of a diamond depends on the slice on which the ball is drawn,
+and the ratio of variations on the family of diamonds
+(Chapter~\ref{ch:tracelaw}). This book adopts comoving balls on the slices of
+the clock, on which the flat-space formula is exact in a Friedmann universe;
+other families give other numbers. For massive matter the weighted energy is
+moreover not the modular energy, and the weight $5/4$ of cold matter rests on a
+hypothesis. \emph{An answer would be:} a derivation of the modular Hamiltonian
+of a diamond in a Friedmann universe for matter with a trace; or an observable
+that distinguishes the families.
 
 % -----------------------------------------------------------------------------
 \section{Calculations that can be done}\label{sec:doable}
@@ -65,15 +72,19 @@ a slice; or an observable that distinguishes the two completions.
 These require work and no new idea.
 
 \begin{enumerate}
-\item \textbf{The maximal-slice law with matter.} The closed form of
-  Chapter~\ref{ch:tracelaw} holds in de Sitter space. Its extension to a universe
-  with matter and vacuum energy would allow a comparison of the two completions
-  on the data.
+\item \textbf{The maximal slice with matter.} The closed forms of
+  Chapter~\ref{ch:tracelaw} for the maximal slice hold in de Sitter space. Their
+  extension to a universe with matter and vacuum energy would allow a comparison
+  of the families on the data.
+\item \textbf{The modular energy of massive fields on an evolving
+  background.} The bound and the lattice computations of
+  Section~\ref{sec:fmatter} are for Minkowski and de Sitter space. The weight of
+  cold matter in a Friedmann diamond has not been computed.
 \item \textbf{Perturbations with a varying potential.} The analysis of the data
   in Chapter~\ref{ch:secondlaw} uses distances only. The growth of structure
   with a potential $V(\varphi)$ that exchanges energy with the dust is treated in
   \emph{Book Zero}, Chapter~4, for a reconstructed potential. It has not been
-  redone with the closure and the second law of this book imposed.
+  redone with the closure and the monotonicity conjecture of this book imposed.
 \item \textbf{Isocurvature beyond the leading order.} The result
   $\mathcal S/\zeta\simeq-3H_*/H_{\rm inf}$ of Chapter~\ref{ch:inflation} holds
   on super-horizon scales. The corrections for modes that are inside the horizon
@@ -101,14 +112,16 @@ These require work and no new idea.
 contradict it} \\
 \midrule
 Expansion history at $z<3$ (baryon acoustic oscillations, supernovae) &
- if the second law for the clock holds$^\dag$: $I_{\rm clock}$ never decreases;
- the thawing of dark energy stops; $d\ln V/d\ln a\gtrsim-0.9$ today &
- a real dip of the saturation near $z\simeq0.8$; a potential falling faster
- than the bound \\
+ if the monotonicity conjecture holds$^\dag$: $\mathcal{I}$ and
+ $\mathcal{I}_{\rm clock}$ never decrease; $\ln D_H$ is concave in $\ln(1+z)$;
+ $d\ln V/d\ln a\gtrsim-0.9$ today &
+ a significantly negative concavity contrast in radial distances; a deceleration
+ parameter that rises at low redshift; a potential falling faster than the
+ bound \\
 Dark energy constant after all & the clock reduces to $\Lambda$CDM & nothing:
  the reading would remain, without a test \\
-Direct and indirect searches for dark matter & nothing is found
- (Chapter~\ref{ch:local}) & a confirmed non-gravitational detection \\
+Direct and indirect searches for dark matter & nothing is found, if the dust
+ is all of the dark matter (Chapter~\ref{ch:local}) & a confirmed non-gravitational detection \\
 Tensor modes in the microwave background & $r\simeq0.003$ to $0.004$ for the
  scalaron (Chapter~\ref{ch:inflation}) & $r$ well above or below; this would
  concern the model of inflation, not the clock \\
@@ -163,11 +176,13 @@ of dark matter are fitted. In the language of this book they are the constant
 part of the potential and either the coefficient $\alpha$ or the fraction of
 black holes. Renaming them has not explained them.
 
-\paragraph{The cutoff.} The saturation is the ratio of an entanglement entropy to
-a horizon entropy, and the first is defined only with a short-distance cutoff
-(Chapter~\ref{ch:entropy}). The book treats the ratio as a physical number. That
-it is one, independent of the regulator, is an assumption that only a theory of
-quantum gravity could justify.
+\paragraph{The cutoff.} The entanglement coefficient $I$ is the ratio of an
+entanglement entropy to a horizon entropy, and the first is defined only with a
+short-distance cutoff (Chapter~\ref{ch:entropy}). The stationarity
+principle$^\dag$ treats this ratio as a physical number that can vary with the
+epoch. That it is one, independent of the regulator, is an assumption that only
+a theory of quantum gravity could justify. The trace ratio $\mathcal{I}$ does
+not have this problem: it is defined by classical quantities.
 
 % -----------------------------------------------------------------------------
 \section{How this book could be wrong}\label{sec:wrong}
@@ -177,13 +192,14 @@ A summary for the reader in a hurry, in decreasing order of severity.
 \begin{enumerate}
 \item \textbf{A dark matter particle is detected.} The clock is then not the
   dark matter, and the organisation of the book loses its second pillar.
-\item \textbf{The principle of conformal equilibrium is shown to be
-  inconsistent,} for example because the modular Hamiltonian of a diamond with
-  traceful matter cannot be given a meaning independent of the slice. Part~II
-  then reduces to a review of the thermodynamics of spacetime.
-\item \textbf{The data require a history of the saturation that violates the
-  second law for the clock.} The principle may survive; the only predictive
-  statement attached to it does not.
+\item \textbf{The stationarity principle is false.} This is the present
+  indication of the computations of entanglement entropy in expanding
+  universes. The trace identity and the closure are unaffected, being exact,
+  but they then carry no informational meaning: Part~II reduces to a review of
+  the thermodynamics of spacetime, with one identity added.
+\item \textbf{The data require a history of the trace ratio that violates
+  the monotonicity conjecture,} in its restricted form. The only predictive
+  statement attached to the closure then fails.
 \item \textbf{Dark energy turns out to be constant.} Nothing is refuted, and
   nothing is left to test.
 \end{enumerate}
@@ -200,12 +216,13 @@ likely. A reader should weigh the book accordingly.
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}p{0.65\linewidth}@{}}
 \toprule
-\textbf{Decisive} & what fixes $I(t)$; the origin of the dust; the choice of
-slice.\\
-\textbf{Doable} & the maximal-slice law with matter; perturbations with a varying
+\textbf{Decisive} & what fixes $\mathcal{I}(t)$; the origin of the dust; the
+choice of family and the weight of massive matter.\\
+\textbf{Doable} & the maximal slice with matter; the modular energy of massive
+fields on an evolving background; perturbations with a varying
 potential; sub-horizon isocurvature; induced Lorentz violation; positivity in
 the quantum theory.\\
-\textbf{Observable} & the history of the saturation at $z<3$; the absence of any
+\textbf{Observable} & the history of the trace ratio at $z<3$; the absence of any
 non-gravitational signal of dark matter.\\
 \textbf{Out of reach} & a derived completion at caustics; the ultraviolet; the
 singularity; the two constants; the cutoff.\\

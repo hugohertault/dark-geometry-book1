@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.1: conformal weights under a constant rescaling g -> e^{2w} g in D dimensions
 import sympy as sp
 D,w,W=sp.symbols('D w W')  # W: equation of state

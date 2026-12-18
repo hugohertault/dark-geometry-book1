@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.4: checks for "Why a pointwise law fails"
 import sympy as sp, random
 # (a) composition: ratio of the union is a weighted mean, never the product (for ratios in (0,1))

@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.14 checks (units 8 pi G = 1 unless stated).
 import sympy as sp, math
 t,em,w=sp.symbols('t epsilon_m w',positive=True)

@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 16: Comparison with Other Approaches
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % =============================================================================
@@ -50,11 +51,11 @@ Value of $\Lambda$ & fitted & fitted; an integration constant
 Dynamical dark energy & requires an extension & natural: $V$ may vary, and energy
  is exchanged with the dust \\
 Fit to DESI, supernovae, CMB distances & $\chi^2 = 1422.0$ &
- $\chi^2 = 1410.0$ with four more parameters (Chapter~\ref{ch:secondlaw}) \\
+ $\chi^2 = 1409.9$ with four more parameters (Chapter~\ref{ch:secondlaw}) \\
 $H_0$ and $S_8$ tensions & present & present, not resolved
  (\emph{Book Zero}) \\
-Direct detection & expected for many candidates & none
- (Chapter~\ref{ch:local}) \\
+Direct detection & expected for many candidates & none, if the dust is all of
+ the dark matter (Chapter~\ref{ch:local}) \\
 Small scales & cold dark matter, with baryonic physics & identical until
  caustics; needs a completion beyond \\
 \bottomrule
@@ -65,8 +66,9 @@ The dark clock is not a more economical description of the data than
 $\Lambda$CDM. With a constant potential it is the same model. Its claim is of
 another kind: that the two dark components are not two unrelated substances but
 the two ways in which one variable of the metric can be released, and that this
-relation suggests a law, the conformal equilibrium, which the data can test. If
-that law fails, what remains is $\Lambda$CDM in another notation.
+relation supplies a variable, the trace ratio of the Hubble diamond, in which
+restrictions on the dark sector can be stated and tested. If no such restriction
+holds, what remains is $\Lambda$CDM with a free function, in another notation.
 
 % -----------------------------------------------------------------------------
 \section{The neighbours}\label{sec:neighbours}
@@ -116,11 +118,13 @@ differs} \\
 Thermo\-dynamics of horizons \cite{Jacobson1995} & Einstein's equations from the
  Clausius relation; the trace is left free & we ask what fixes the trace \\
 Entanglement equilibrium \cite{Jacobson2016,JacobsonVisser2019} & the framework
- of Part~II and the first law of diamonds & equilibrium there is at fixed volume;
- ours$^\dag$ is with respect to the volume \\
+ of Part~II and the first law of diamonds & stationarity there is at fixed
+ volume; the principle$^\dag$ of Chapter~\ref{ch:tracelaw} is along the cosmic
+ flow, in which the volume changes \\
 Holographic dark energy \cite{CKN1999,Li2004} & the scaling
- $\rho_\Lambda\propto1/G\ell^2$ & obtained here as an output, with a variable
- saturation instead of a fixed coefficient \\
+ $\rho_\Lambda\propto1/G\ell^2$ & the scaling is that of the trace identity,
+ which fixes only the product $\Lambda\ell^2$; the coefficient is a function of
+ time, not a constant \\
 Entropic gravity \cite{Verlinde2011,Verlinde2017} & nothing in the main line &
  dark matter there is an elastic response without particles or dust; here it is
  dust, and behaves as cold dark matter \\
@@ -137,10 +141,10 @@ scale and a constant coefficient, holographic dark energy has the equation of
 state of the dominant component and cannot accelerate the
 expansion~\cite{Hsu2004}; this is why the future event horizon is used
 instead~\cite{Li2004}. In the language of this book, the difficulty is the
-relation $I = (1-3w_{\rm tot})/10$ of Chapter~\ref{ch:tracelaw}: a constant
-saturation on the Hubble diamond means a constant equation of state. The trace
-law avoids the problem because $I$ is not a constant of nature but a function of
-time, and the question becomes what governs its evolution. That is the open
+relation $\mathcal{I} = (1-3w_{\rm tot})/10$ of Chapter~\ref{ch:tracelaw}: a
+constant trace ratio on the Hubble diamond means a constant equation of state.
+Here $\mathcal{I}$ is not a constant of nature but a function of time, and the
+question becomes what governs its evolution. That is the open
 problem of Chapter~\ref{ch:secondlaw}, not a solved one.
 
 \paragraph{Modified Newtonian dynamics and emergent gravity.} These approaches
@@ -168,20 +172,24 @@ the present approach. Each item is given with its status.
   identification of the volume element with a ratio of entropies cannot hold;
   what survives is $\sqrt{-g} = m/\varepsilon$ in clock coordinates
   (Chapter~\ref{ch:pointwise}). \emph{Established.}
-\item \textbf{The principle of conformal equilibrium and the trace
-  law$^\dag$.} A diamond is in equilibrium with respect to its own size; this
-  fixes the trace that the thermodynamic derivations leave free
-  (Chapter~\ref{ch:tracelaw}). \emph{A conjecture, well posed.}
-\item \textbf{The dependence on the slice, and the clock-slice
-  completion$^\dag$.} For matter with a trace the modular energy depends on the
-  slice; the clock supplies one (Chapter~\ref{ch:tracelaw}). \emph{The dependence
-  is a result; the choice is a hypothesis.}
-\item \textbf{The closure and the second law$^\dag$.} The saturation determines
-  the potential of the clock. The growth of the total saturation fails in the
-  early universe; the growth of the share of the clock survives the whole
-  history and bounds the rate at which the potential may fall
-  (Chapters~\ref{ch:secondlaw} and~\ref{ch:inflation}). \emph{A conjecture,
-  refuted in its first form, open in its restricted form.}
+\item \textbf{The trace identity.} Along the flow of a comoving ball, the
+  ratio of the variations of the weighted energy and of the area is fixed by
+  the trace that the thermodynamic derivations leave free; at the Hubble radius
+  it is $(1-3w_{\rm tot})/10$ (Chapter~\ref{ch:tracelaw}). \emph{A theorem. It
+  does not determine $\Lambda$.}
+\item \textbf{The dependence on the family, and the stationarity
+  principle$^\dag$.} For matter with a trace the weighted energy depends on the
+  slice, and the ratio on the family of diamonds; the clock supplies one. Reading
+  the ratio as a fraction of entanglement entropy requires a principle that
+  existing computations do not support (Chapter~\ref{ch:tracelaw}). \emph{The
+  dependence is a result; the principle is a conjecture.}
+\item \textbf{The closure and the monotonicity conjecture$^\dag$.} The trace
+  ratio determines the potential of the clock, exactly. The growth of the total
+  ratio fails in the early universe; the growth of the share of the clock
+  survives the whole history and bounds the rate at which the potential may
+  fall (Chapters~\ref{ch:secondlaw} and~\ref{ch:inflation}). \emph{The closure
+  is exact; the conjecture is refuted as universal in its first form and open in
+  its restricted form.}
 \item \textbf{Elementary remarks.} The black-hole clock is the
   Painlev\'e--Gullstrand time; the dust created by the potential is adiabatic;
   the clock has no quanta; inflation aligns it; the
@@ -208,7 +216,8 @@ function otherwise; no fewer parameters.\\
 \textbf{Borrowed} & the mimetic theory, dust time, unimodular gravity, the
 thermodynamics of diamonds, $R^2$ inflation.\\
 \textbf{Specific} & the organisation by releases and conjugate times; the trace
-law$^\dag$ and its closure; the test of a second law.\\
+identity and the closure; the stationarity principle$^\dag$; the test of a
+monotonicity conjecture$^\dag$.\\
 \textbf{Absent} & any derivation of a cosmological parameter.\\
 \bottomrule
 \end{longtable}}

@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1, ch.15 checks: orders of magnitude of the local effects of the clock.
 import math
 G,c,Msun,AU,yr=6.6743e-11,2.99792458e8,1.98847e30,1.495978707e11,3.15576e7
@@ -13,7 +14,7 @@ for name,a,e,P in [('Mercury',0.3871,0.2056,0.2408),('Earth',1.0,0.0167,1.0),('S
     dw_L=math.pi*Lam*c**2*am**3*math.sqrt(1-e*e)/(G*Msun)
     print(f'{name:8s} M_dm(<a)={Min:.1e} Msun  precession dm={dw_dm*100/P*arc:.1e} "/cy  Lambda={dw_L*100/P*arc:.1e} "/cy  (H0 r/c)^2={(H0*am/c)**2:.1e}')
 print('GR precession of Mercury: 42.98 "/cy')
-# local saturation I = 8 pi G rho l^2/(30 c^2) = (1/5) G M/(R c^2) for a uniform ball
+# the combination 8 pi G rho l^2/(30 c^2) = (1/5) G M/(R c^2) for a uniform ball
 print('laboratory, water ball of 1 m :',f'{8*math.pi*G*1000*1/(30*c*c):.1e}')
 for name,M,R in [('Earth',5.972e24,6.371e6),('Sun',Msun,6.957e8),('white dwarf',0.6*Msun,8.8e6),('neutron star',1.4*Msun,1.2e4)]:
     print(f'{name:13s} GM/Rc^2={G*M/(R*c*c):.2e}   I = {G*M/(5*R*c*c):.1e}')

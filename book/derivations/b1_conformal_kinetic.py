@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 import sympy as sp
 t,x,y,z=sp.symbols('t x y z'); X=[t,x,y,z]
 s=sp.Function('s')(t,x,y,z)

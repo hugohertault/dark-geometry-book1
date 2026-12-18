@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 1: fraction of the scalaron condensate that collapses to black holes before reheating.
 # Two published criteria are applied to the Starobinsky numbers. Units M_P (reduced) = 1 unless stated.
 import math

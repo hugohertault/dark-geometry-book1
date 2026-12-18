@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 4: Why a Pointwise Law Fails
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit.
@@ -20,7 +21,7 @@ information is a single equation. It says that the volume
 element of spacetime, at each point, is the fraction of the Bekenstein bound that
 entanglement actually uses:
 \begin{equation}
-  e^{4\sigma(x)} \stackrel{?}{=} \mathcal I(x) \equiv \frac{S_{\rm ent}(x)}{S_{\rm Bek}(x)} .
+  e^{4\sigma(x)} \stackrel{?}{=} \mathcal{B}(x) \equiv \frac{S_{\rm ent}(x)}{S_{\rm Bek}(x)} .
   \label{eq:axiom}
 \end{equation}
 The idea is attractive. It ties the one component of the metric that general
@@ -45,17 +46,17 @@ The equation~\eqref{eq:axiom} can be supported by an argument that makes it look
 inevitable. It runs as follows.
 \begin{enumerate}
 \item The volume factor should depend only on the dimensionless ratio,
-  $e^{4\sigma} = F(\mathcal I)$, with $F(1) = 1$ at saturation.
+  $e^{4\sigma} = F(\mathcal{B})$, with $F(1) = 1$ at saturation.
 \item Two independent regions $A$ and $B$ are described by a product state. If the
   ratio of the pair is the product of the ratios, and the volume factor of the pair
   is the product of the volume factors, then
   \begin{equation}
-    F(\mathcal I_A\,\mathcal I_B) = F(\mathcal I_A)\,F(\mathcal I_B).
+    F(\mathcal{B}_A\,\mathcal{B}_B) = F(\mathcal{B}_A)\,F(\mathcal{B}_B).
     \label{eq:cauchy}
   \end{equation}
 \item The continuous solutions of the multiplicative Cauchy
-  equation~\eqref{eq:cauchy} are the power laws $F(\mathcal I) =
-  \mathcal I^{\,n}$~\cite{Aczel1966}.
+  equation~\eqref{eq:cauchy} are the power laws $F(\mathcal{B}) =
+  \mathcal{B}^{\,n}$~\cite{Aczel1966}.
 \item Matching to the Bekenstein--Hawking entropy at saturation selects $n = 1$.
 \end{enumerate}
 Step 3 is a correct theorem. The argument fails at step 2, and the other steps
@@ -89,11 +90,11 @@ Bekenstein bound limits the entropy of a state \emph{in excess of} the vacuum,
 \end{equation}
 and says nothing about the entropy of the vacuum itself. In the vacuum the energy
 is zero, the bound is zero, and the entanglement entropy is not. The ratio
-$\mathcal I$ is therefore not confined to the interval $(0,1]$; for the vacuum it
+$\mathcal{B}$ is therefore not confined to the interval $(0,1]$; for the vacuum it
 is not defined at all.
 
 One may try to repair this by using the finite quantities,
-$\mathcal I\to\Delta S/\Delta\langle K\rangle$. This ratio does lie between $0$ and
+$\mathcal{B}\to\Delta S/\Delta\langle K\rangle$. This ratio does lie between $0$ and
 $1$. But it is a property of an excitation in a region, it tends to $1$ for any
 small perturbation (the first law of entanglement, $\delta S =
 \delta\langle K\rangle$), and it is undefined in empty space, where the volume
@@ -124,12 +125,12 @@ For independent regions in a product state, entropies add:
 $S_{A\cup B} = S_A + S_B$. Energies add, and so do the bounds of the two regions
 taken separately. The ratio of the pair is then
 \begin{equation}
-  \mathcal I_{A\cup B} = \frac{S_A + S_B}{S_{{\rm Bek},A} + S_{{\rm Bek},B}}
-  = \frac{S_{{\rm Bek},A}\,\mathcal I_A + S_{{\rm Bek},B}\,\mathcal I_B}
+  \mathcal{B}_{A\cup B} = \frac{S_A + S_B}{S_{{\rm Bek},A} + S_{{\rm Bek},B}}
+  = \frac{S_{{\rm Bek},A}\,\mathcal{B}_A + S_{{\rm Bek},B}\,\mathcal{B}_B}
          {S_{{\rm Bek},A} + S_{{\rm Bek},B}} ,
 \end{equation}
-a weighted \emph{mean} of $\mathcal I_A$ and $\mathcal I_B$. It lies between the
-two. The product $\mathcal I_A\mathcal I_B$ is smaller than both. Volumes behave
+a weighted \emph{mean} of $\mathcal{B}_A$ and $\mathcal{B}_B$. It lies between the
+two. The product $\mathcal{B}_A\mathcal{B}_B$ is smaller than both. Volumes behave
 in the same way: the spacetime volumes of disjoint regions add, and the local
 factor $e^{4\sigma}$ of the union is not the product of two local factors.
 
@@ -155,8 +156,7 @@ on, and the function $F$ is not determined.
 \section{Fifth failure: over-determination}\label{sec:fail-overdet}
 
 Suppose all the previous difficulties were solved, and a well-defined scalar
-$\mathcal I(x)$ were available. A local equation $\sigma(x) = \tfrac14\ln\mathcal
-I(x)$ would be an eleventh equation for the ten components of the metric, in
+$\mathcal{B}(x)$ were available. A local equation $\sigma(x) = \tfrac14\ln\mathcal{B}(x)$ would be an eleventh equation for the ten components of the metric, in
 addition to Einstein's ten. The conformal mode already has its equation: the
 trace~\eqref{eq:trace-eq}. Either the new law is a consequence of the trace
 equation, and then it is not new; or it is independent, and then the system is
@@ -245,7 +245,9 @@ conformal mode to information.
 \noindent
 Part~II builds on these requirements. It starts from the thermodynamic
 derivations of Einstein's equations, identifies the direction they leave free, and
-states an equilibrium principle for causal diamonds$^\dag$ that satisfies all
-five. Its outcome is a relation of the same family as~\eqref{eq:axiom}, with a
-different exponent, a different ratio and a different domain of validity:
-$e^{2\sigma} = I$, for a causal diamond as a whole (Section~\ref{sec:flat}).
+finds what can be said about it. The outcome is in two parts. The first is a
+theorem: an identity that ties the trace to a ratio of variations for a causal
+diamond as a whole (Section~\ref{sec:flat}). The second is a
+conjecture$^\dag$: a stationarity principle that would give this ratio a meaning
+in terms of entanglement (Section~\ref{sec:principle}). Neither is a pointwise
+law of the form~\eqref{eq:axiom}, and both satisfy the five requirements.

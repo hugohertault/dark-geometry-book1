@@ -1,5 +1,6 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 1: Volume, Shape and the Trace
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit, D = spacetime dimension.
@@ -237,7 +238,8 @@ area-law entanglement (physical cutoff) & $D-2$ & $2$ \\
 
 \noindent
 The weight of the modular energy and of the Bekenstein bound is $D$ for the vacuum,
-$1$ for dust and $0$ for radiation: once more, radiation drops out. These numbers
+$1$ for dust and $0$ for radiation, when the fluid is transported adiabatically:
+once more, radiation drops out. These numbers
 are derived in \texttt{derivations/b1\_weights.py}.
 
 The table gives a quick consistency test. A relation between quantities of
@@ -246,10 +248,12 @@ ratio of an area-law entanglement entropy to the Bekenstein bound has weight
 $(D-1)(1+w)-2$, which is $1+3w$ in four dimensions, while $e^{D\sigma}$ has weight
 $D = 4$. The two match only for $w = 1$. A pointwise law
 $e^{4\sigma} = S_{\rm ent}/S_{\rm Bek}$ therefore fails the weight test for every
-ordinary form of matter. Chapter~\ref{ch:tracelaw} shows that the correct
-treatment of the weights leads instead to a relation $e^{2\sigma} = I$ for a
-causal diamond as a whole: the exponent $2$ is the difference between the weight
-$D$ of the vacuum modular energy and the weight $D-2$ of the area.
+ordinary form of matter. Chapter~\ref{ch:tracelaw} shows what the correct
+treatment of the weights leads to instead: an identity for a causal diamond as a
+whole, in which the ratio of the variations of the weighted energy and of the
+area is fixed by the trace. For the vacuum that ratio scales as $\ell^2$, the
+exponent $2$ being the difference between the weight $D$ of the vacuum modular
+energy and the weight $D-2$ of the area.
 
 % -----------------------------------------------------------------------------
 \section{Releasing the conformal mode}\label{sec:release}

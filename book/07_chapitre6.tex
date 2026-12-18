@@ -1,11 +1,12 @@
 % =============================================================================
 % Dark Geometry — Book I — Informational Relativity
-% Chapter 6: Entanglement Equilibrium and the Trace Law
+% (c) Hugo Hertault 2026, MIT License
+% Chapter 6: The Trace Identity and Entanglement
 % Markers: none = established, ^\dag = conjecture, ^\ast = numerical coincidence.
 % Conventions: signature (-,+,+,+), c = \hbar = k_B = 1, G explicit, D = spacetime dimension.
 % =============================================================================
 
-\chapter{Entanglement Equilibrium and the Trace Law}\label{ch:tracelaw}
+\chapter{The Trace Identity and Entanglement}\label{ch:tracelaw}
 
 \begin{flushright}\itshape
 ``What the horizon cannot see,\\
@@ -17,330 +18,488 @@ the diamond can still weigh.''
 \noindent
 Chapter~\ref{ch:thermo} ended with a precise gap. The thermodynamic derivations of
 gravity fix the shape of spacetime and leave its volume free, because the one
-variation they do not use is the dilation. This chapter states a principle for
-that variation, works out what it implies, and then tests it harder than was done
-in \emph{Book Zero}: against the five requirements of Chapter~\ref{ch:pointwise},
-and beyond the flat-space approximation in which it was first derived. The second
-test uncovers an ambiguity that the approximation hides, and shows how the clock
-removes it.
+variation they do not use is the dilatation. This chapter follows that variation.
+It has three parts, of different status. The first is a theorem of general
+relativity: along the expansion of the universe, the weighted energy of a comoving
+ball and the horizon entropy of its edge grow in a ratio fixed by the trace of
+the stress tensor. The second is a conjecture: that this ratio is a fraction of
+entanglement entropy. The third is a test of the weight used for matter, which
+shows what is proved, what is computed and what is assumed when cold matter is
+placed in a large diamond.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-The principle of Section~\ref{sec:principle} is a conjecture$^\dag$, proposed
-in~\cite{Hertault2026a}. Sections~\ref{sec:flat} and~\ref{sec:five} derive its
-consequences in the flat-space approximation, as in \emph{Book Zero}.
-Section~\ref{sec:dS} is new: it evaluates the principle exactly on causal diamonds
-of Friedmann and de Sitter spacetimes, using their conformal Killing vectors and,
-for de Sitter space, the thermodynamic volume and the Smarr formula of Jacobson
-and Visser~\cite{JacobsonVisser2019}. Section~\ref{sec:fmatter} is new as well: it tests
-the modular energy assumed for matter, and finds that the coefficient of cold
-matter in the law is $5/4$ and not $1$. All the algebra is checked by computer.
+The \emph{trace identity} of Section~\ref{sec:flat} is a theorem: it follows from
+Einstein's equations and the conservation of the total stress tensor, and is
+derived in~\cite{Hertault2026a}. Its evaluations in de Sitter space
+(Section~\ref{sec:dS}) use the geometry of causal diamonds of Jacobson and
+Visser~\cite{JacobsonVisser2019}. The \emph{stationarity principle} of
+Section~\ref{sec:principle}, which reads the identity as a statement about
+entanglement, is a conjecture$^\dag$. Section~\ref{sec:fmatter} summarises the
+results of~\cite{Hertault2026e} on the modular energy of massive fields: a bound
+that is proved, lattice computations for a free scalar, and a factor $5/4$ for
+cold matter that holds under a stated hypothesis. All the algebra is checked by
+computer.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
-\section{The principle$^\dag$}\label{sec:principle}
+\section{A dilatation that stays on the solutions}\label{sec:family}
 
-Consider a causal diamond whose edge is a sphere of radius $\ell$, and let its
-conformal mode be shifted uniformly, $\sigma\to\sigma+\omega$. Two dimensionless
-quantities respond.
-\begin{itemize}
-\item The \emph{modular energy} $\langle K\rangle$ of the matter and vacuum energy
-  it contains (Section~\ref{sec:entropies}).
-\item The \emph{entanglement entropy} across its edge, $S_{\rm ent} = I\,A/4G$,
-  with $I$ the saturation defined in~\eqref{eq:I-def}.
-\end{itemize}
+A homothety of the whole metric at fixed $\Lambda$ is not a symmetry of general
+relativity. If $g$ solves the vacuum equations with cosmological constant
+$\Lambda$, then $b^2g$ solves them with $\Lambda/b^2$: at fixed $\Lambda$ the
+dilatation leaves the space of solutions. This is why $\Lambda$ should not be
+called the constant mode of the conformal factor. It is an integration constant
+of the trace equation, and a rescaling changes it.
+
+There is, however, a homogeneous dilatation at fixed $\Lambda$ that every
+cosmological solution performs by itself. In a Friedmann universe the spatial
+metric is multiplied by $a^2(t)$, each fluid is diluted according to its own
+conservation law, and $\Lambda$ does not change. A ball of fixed comoving radius
+is carried along a one-parameter family of configurations, labelled by
+$\sigma = \ln a$, and every member of the family is a slice of the same
+solution. This is the family along which the trace can be probed without
+leaving the solutions of Einstein's equations. Its slices are the surfaces of
+constant cosmic time, which in the dark-clock theory are the surfaces of
+constant clock field.
+
+\subsection{The weighted energy}
+
+Consider a causal diamond whose edge is a sphere of radius $\ell$ bounding a ball
+$B$ of volume $V$ and area $A$, and let $\zeta$ be the conformal Killing vector
+that preserves the diamond, normalised to unit surface gravity. For a conformal
+field theory in its vacuum the modular Hamiltonian of the ball is
+local~\cite{HislopLongo1982,CHM2011},
+\begin{equation}
+  K = 2\pi\int_B\frac{\ell^2-r^2}{2\ell}\,T_{00}\,dV ,
+  \label{eq:K-def}
+\end{equation}
+the weight being the norm of $\zeta$ on the slice. The statement extends to the
+conformal vacuum of any conformally flat spacetime, for a diamond of any size,
+and Friedmann universes are conformally flat.
+
+\paragraph{Definition.} For an arbitrary stress tensor we take~\eqref{eq:K-def} as
+the \emph{definition} of the weighted energy of the ball, with $T_{00}$ the total
+energy density measured on the slice, vacuum energy included. It is $2\pi$ times
+the conformal Killing energy. For a conformal field it is the modular
+Hamiltonian. For other matter it is not known to be, and
+Section~\ref{sec:fmatter} examines the difference. The identity below is a
+statement about the weighted energy.
+
+\paragraph{Weights.} Since $\langle r^2\rangle_B = (D-1)\ell^2/(D+1)$, a uniform
+density gives $K = 2\pi\rho V\ell/(D+1)$. What happens to $K$ when the ball is
+dilated, $\ell\to e^{\omega}\ell$, depends on what is done with the fluid. If the
+ball is simply enlarged in the same homogeneous state, $\rho$ is constant and
+$dK/d\omega = D\,K$ for every fluid. If the fluid is transported adiabatically,
+$d\rho/d\omega = -(D-1)(\rho+p)$, the weights are those of
+Section~\ref{sec:weights}: $D$ for the vacuum, $1$ for dust, $0$ for radiation,
+and summing over components
+\begin{equation}
+  \frac{dK}{d\omega} = \frac{2\pi\ell V}{D+1}\,\big(\rho-(D-1)p\big)
+  = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big).
+  \label{eq:dK}
+\end{equation}
+The two prescriptions agree for the vacuum and for no other equation of state.
+The appearance of the trace is a property of adiabatic transport, not of the
+dilatation alone, and it needs only the conservation of the \emph{total} stress
+tensor.
+
+% -----------------------------------------------------------------------------
+\section{The trace identity}\label{sec:flat}
+
+In a spatially flat Friedmann universe, on a slice of constant cosmic time,
+\begin{equation}
+  K = 2\pi\int\frac{R_c^2-r^2}{2R_c}\,a\,\rho\;a^3d^3x
+  = \frac{2\pi}{D+1}\,\rho\,V\,\ell
+  \label{eq:K-clock}
+\end{equation}
+for a comoving ball of coordinate radius $R_c$ and proper radius $\ell = aR_c$:
+the flat-ball formula holds exactly, for a ball of any size. The
+Bekenstein--Hawking entropy of its edge is $S_{\rm BH} = A/4G$.
+
+\begin{theorem}[Trace identity]\label{thm:trace}
+Along the flow of a comoving ball in a spatially flat Friedmann solution of
+Einstein's equations in $D$ dimensions,
+\begin{equation}
+  \mathcal{I}\equiv\frac{dK}{dS_{\rm BH}}
+  = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D^2-1)}
+  = \frac{R\,\ell^2}{2(D^2-1)} ,
+  \label{eq:tracelaw-flat}
+\end{equation}
+for any size $\ell$ of the ball and any matter content. In four dimensions
+$\mathcal{I} = R\,\ell^2/30$.
+\end{theorem}
+
+\begin{proof}
+At fixed comoving radius $\ell\propto a$, so the ball is dilated with
+$d\omega = d\ln a$, and the contracted Bianchi identity gives
+$d\rho/d\ln a = -(D-1)(\rho+p)$ for the total fluid. By~\eqref{eq:dK},
+$dK/d\ln a = 2\pi\ell V(-T^\mu{}_\mu)/(D+1)$, while
+$dS_{\rm BH}/d\ln a = (D-2)A/4G$. Their ratio is the first expression, using
+$A\ell = (D-1)V$. The second follows from the trace of Einstein's
+equations~\eqref{eq:trace-eq}.
+\end{proof}
+
+\noindent
+We call $\mathcal{I}$ the \emph{trace ratio} of the diamond. Four remarks fix its
+meaning.
+
+\begin{enumerate}
+\item \textbf{The family is on the solutions.} Nothing is varied away from the
+  solution; the dilatation is the expansion itself. $\Lambda$ is fixed because it
+  is a constant of the solution, and the vacuum term of $K$ grows because the
+  weighted volume does.
+\item \textbf{The matter content is arbitrary.} Only the conservation of the
+  total stress tensor is used. Components may exchange energy, as the dust and
+  the potential of the dark clock do.
+\item \textbf{Radiation does not contribute.} A component with
+  $p = \rho/(D-1)$ that is separately conserved has a constant $K$ along the
+  flow. This is conditional on adiabatic transport, which the flow provides, and
+  it concerns a classical traceless fluid. The trace anomaly of quantum fields
+  (Section~\ref{sec:anomaly-sigma}) is a separate contribution to
+  $T^\mu{}_\mu$, which enters like any other.
+\item \textbf{The Hubble radius.} In four dimensions
+  $R = 6(\dot H + 2H^2)$, and for the comoving ball that has the Hubble radius
+  at a given time, $\ell = 1/H$,
+  \begin{equation}
+    \mathcal{I} = \frac25 + \frac{\dot H}{5H^2} = \frac{1-3w_{\rm tot}}{10}
+    = \frac{1-q}{5} ,
+    \label{eq:I-w-exact}
+  \end{equation}
+  with $q$ the deceleration parameter: $0$ for radiation, $1/10$ for dust and
+  $2/5$ for de Sitter space. From here on, $\mathcal{I}$ without further
+  specification denotes this \emph{trace ratio of the Hubble diamond}.
+\end{enumerate}
+
+\noindent
+The Hubble radius is a choice of size, convenient because it turns $R$ into a
+pure number. There is a geometric reason for the range
+of~\eqref{eq:I-w-exact}. For constant $w_{\rm tot}$ the Hubble sphere fits inside
+the particle horizon if and only if $w_{\rm tot}\le1/3$, and inside the event
+horizon if and only if $w_{\rm tot}\ge-1$. The Hubble diamond is therefore a
+genuine causal diamond, with both tips inside the spacetime, exactly when
+\begin{equation}
+  0\le\mathcal{I}\le\frac25 .
+\end{equation}
+At $\mathcal{I} = 0$ (radiation) its past tip touches the initial singularity; at
+$\mathcal{I} = 2/5$ (de Sitter) its future tip touches future infinity.
+
+\paragraph{Curved slices.} With spatial curvature $k$ the identity keeps its
+form. For a comoving ball of areal radius $\ell = a\,s_k(\chi_0)$ in four
+dimensions,
+\begin{equation}
+  \mathcal{I} = \frac{R\,a^2}{6}\,g_k(\chi_0),\qquad
+  g_0 = \frac{\chi_0^2}{5},\qquad
+  g_{+1} = 1 - \frac{3\cot\chi_0\,J(\chi_0)}{\sin^2\chi_0},
+  \label{eq:curved}
+\end{equation}
+with $J(\chi) = \chi/2 - \sin(2\chi)/4$, and the analogous expression with
+hyperbolic functions for $k = -1$. In each case $g_k\to\chi_0^2/5$ for small
+balls and $\mathcal{I}\to R\ell^2/30$
+(\texttt{derivations/b1\_ch6\_identity.py}).
+
+\paragraph{What the identity does not give.} For the vacuum the identity reads
+$\mathcal{I} = \tfrac{2}{15}\Lambda\ell^2$ in four dimensions. It depends on
+$\Lambda$ only through the product $\Lambda\ell^2$: if $(\Lambda,\ell)$ gives a
+value of $\mathcal{I}$, so does $(\Lambda/b^2,b\ell)$ for every $b>0$. This is the
+homothety of Section~\ref{sec:family}. No relation of this kind can determine
+$\Lambda$. Doing so would require an input that breaks the scaling: a length
+fixed independently, a boundary condition, or a pure number such as the total
+entropy of the static patch. None is supplied here.
+
+% -----------------------------------------------------------------------------
+\section{De Sitter space: the ratio depends on the family}\label{sec:dS}
+
+De Sitter space of radius $L$ is the one spacetime in which the ratio can be
+computed along several families, and the comparison shows what the theorem
+fixes and what it leaves open. The reason for the differences is general. The
+weighted energy is the flux of the current $J^a = T^{ab}\zeta_b$ through a slice
+of the diamond, and
+\begin{equation}
+  \nabla_aJ^a = \alpha\,T^\mu{}_\mu ,
+\end{equation}
+where $\alpha$ is the conformal factor of $\zeta$. For traceless matter the flux
+is the same through every slice. For matter with a trace it is not, and the
+trace is exactly what this chapter is about: \emph{for dust and vacuum energy,
+the weighted energy of a diamond is defined only once a slice is chosen.}
+
+\subsection{Flat slicing}
+
+On the flat slices, which are the slices of the clock, the
+theorem gives $\mathcal{I} = \tfrac25(\ell/L)^2$. The diamond of the ball lies
+within the spacetime for $\ell\le L$, and at $\ell = L$, where its future tip
+reaches future infinity, $\mathcal{I} = 2/5$.
+
+\subsection{Closed slicing}
+
+At the moment of time symmetry the slice is a three-sphere of radius $L$. A ball
+has areal radius $\ell = L\sin\theta$, and the edge $\theta = \pi/2$ is the
+horizon of the static patch. By~\eqref{eq:curved},
+\begin{equation}
+  \mathcal{I} = 2 - \frac{6\cot\theta\,J(\theta)}{\sin^2\theta} .
+  \label{eq:I-closed}
+\end{equation}
+At that moment $dK$ and $dS_{\rm BH}$ both vanish with $da$, and $\mathcal{I}$ is
+the limit of their ratio on the neighbouring slices; it coincides with the ratio
+obtained from a homothety of the slice at fixed $\Lambda$. It rises from
+$\tfrac25(\ell/L)^2$ for small balls to $2$ on the horizon, and equals $1$ at
+$\ell = 0.956\,L$.
+
+\subsection{The maximal slice and the Smarr relation}
+
+The same slice is the maximal slice of the diamond, on which $\zeta$ is
+instantaneously a Killing vector and for which the first
+law~\eqref{eq:diamond-first-law} holds~\cite{JacobsonVisser2019}. In static
+coordinates, $ds^2 = -f\,dt^2 + dr^2/f + r^2d\Omega^2$ with $f = 1-r^2/L^2$, it
+is $t = 0$, and on it
+\begin{equation}
+  |\zeta| = \frac{\kappa L^2}{R}\Big(\sqrt{1-r^2/L^2} - \sqrt{1-R^2/L^2}\Big),
+\end{equation}
+where $R$ is the radius of the edge. The weighted energy of a uniform density
+is $(2\pi/\kappa)\rho V_\zeta$, with $V_\zeta = \int|\zeta|\,dV$ the thermodynamic
+volume. For vacuum energy, $\rho_\Lambda = 3/(8\pi GL^2)$, and with
+$x\equiv R/L$,
+\begin{equation}
+\begin{aligned}
+  K_\Lambda &= \frac{3\pi L^2}{G}\,g(x),\\
+  g(x) &= \frac{x^2}{3} - \frac{\sqrt{1-x^2}}{2x}\Big(\arcsin x - x\sqrt{1-x^2}\Big)
+  = \frac{x^4}{15} + \frac{4x^6}{105} + \dots
+\end{aligned}
+\end{equation}
+The Smarr formula for causal diamonds~\cite{JacobsonVisser2019}, which in four
+dimensions reads $2\kappa A = 3\kappa kV + 2V_\zeta\Lambda$, turns this into a
+closed form,
+\begin{equation}
+  K_\Lambda = \frac{A}{4G} - \frac{3\,kV}{8G},
+  \label{eq:Phi-dS}
+\end{equation}
+where $A = 4\pi R^2$, $V$ is the proper volume of the slice and
+$k = (2/R)\sqrt{1-R^2/L^2}$ the mean curvature of the edge. In $D$ dimensions
+the relation is $2K_\Lambda = (D-2)\,S_{\rm BH} - (D-1)\,kV/4G$, which suggests the
+\emph{Smarr ratio}
+\begin{equation}
+  \mathcal{I}_{\rm S}\equiv\frac{2K_\Lambda}{(D-2)\,S_{\rm BH}}
+  = 1 - \frac{(D-1)\,kV}{(D-2)\,A} .
+  \label{eq:smarr-ratio}
+\end{equation}
+It is an identity for every ball. For small balls in four dimensions it is
+$R\ell^2/60$, half of the trace ratio, the factor $D/2$ between the two coming
+from the term in $kV$. On the horizon of the static patch $k = 0$ and
+$\mathcal{I}_{\rm S} = 1$ exactly, for every $\Lambda$: in four dimensions the
+weighted vacuum energy of the static patch equals its Gibbons--Hawking entropy,
+$K_\Lambda = \pi L^2/G$. In $D$ dimensions the same computation gives
+$\tfrac{D-2}{2}\,A/4G$; the equality of the two numbers holds in four dimensions
+only$^\ast$. The Smarr ratio belongs to a family of solutions in which $\Lambda$
+scales as $\ell^{-2}$, and it involves no entanglement entropy.
+
+\subsection{Displacing the edge in the static patch}
+
+A third family keeps the geometry and moves the edge: $R$ varies at fixed $L$.
+Since vacuum energy does not dilute, this is also a dilatation at fixed
+$\Lambda$. The ratio of the variations of $K_\Lambda$ and of $S_{\rm BH}$ is then
+\begin{equation}
+  \mathcal{I}_{\rm edge}(x) = \frac{3\,g'(x)}{2x}
+  = \frac25\,x^2 + \frac{12}{35}\,x^4 + \dots
+  \label{eq:I-exact}
+\end{equation}
+It increases monotonically from $0$ to infinity on $0<x<1$, diverging as
+$\tfrac{3\pi}{8}(1-x^2)^{-1/2}$ at the horizon, and equals $1$ at
+$R = 0.877\,L$, the radius at which $kV$ is maximal.
+
+\headedtable{\subsection{Comparison}}{%
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Family} & \textbf{Status} & $\ell/L$ at ratio $1$ & ratio at $\ell = L$\\
+\midrule
+comoving ball, flat slicing & theorem & none (formally $1.581$) & $2/5$\\
+comoving ball, closed slicing & theorem & $0.956$ & $2$\\
+edge displaced in the static patch & geometry & $0.877$ & none\\
+\midrule
+Smarr ratio $\mathcal{I}_{\rm S}$ & identity & $1$ & $1$\\
+\bottomrule
+\end{tabular}}
+\end{center}}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\ell/L$ & $0.1$ & $0.3$ & $0.5$ & $0.7$ & $0.8$ & $0.9$ & $0.99$\\
+\midrule
+flat slicing & $0.0040$ & $0.036$ & $0.100$ & $0.196$ & $0.256$ & $0.324$ & $0.392$\\
+closed slicing & $0.0040$ & $0.038$ & $0.117$ & $0.279$ & $0.428$ & $0.695$ & $1.44$\\
+edge displaced & $0.0040$ & $0.039$ & $0.128$ & $0.343$ & $0.592$ & $1.22$ & $6.57$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The families agree for small balls, where all give
+$\tfrac25(\ell/L)^2$, and separate at the curvature scale. None of them places
+the value one on the horizon. The only statement that does is the Smarr
+relation, which is an identity and involves no entropy of matter or of the
+vacuum state.
+
+% -----------------------------------------------------------------------------
+\section{From the identity to entanglement$^\dag$}\label{sec:principle}
+
+The identity involves the Bekenstein--Hawking entropy as a geometric quantity.
+A statement about entanglement needs a hypothesis on the entanglement entropy
+itself. With a physical cutoff the area law~\eqref{eq:arealaw} has conformal
+weight $D-2$, and the number $I = S_{\rm ent}/S_{\rm BH}$ of~\eqref{eq:I-def}
+measures it in units of the horizon entropy: $I = 1$ is induced gravity, and
+$I<1$ means that the entanglement of the fields below the cutoff accounts for
+part of the horizon entropy only. Throughout the book $I$ denotes this
+\emph{entanglement coefficient}, which is a hypothesis about the state, and
+$\mathcal{I}$ the trace ratio, which is a property of the geometry.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.6pt,
-  title={\bfseries Principle$^\dag$ (conformal equilibrium of causal diamonds)}]
-The conformal mode of a causal diamond extremises its modular free energy
+  title={\bfseries Principle$^\dag$ (stationarity along the cosmic flow)}]
+Along the flow of a comoving ball, with a pure area law
+$S_{\rm ent} = I\,A/4G$ whose coefficient is constant along the flow, the
+functional
 \[
-  \Phi = \langle K\rangle - S_{\rm ent}
+  \Phi = K - S_{\rm ent}
 \]
-at fixed $\Lambda$ and fixed state.
+is stationary.
 \end{tcolorbox}
 
 \noindent
-$\Phi$ is a free energy, not a relative entropy. With $\sigma$ the vacuum of the
-diamond and $\hat K$ its normal-ordered modular Hamiltonian, so that
-$-\ln\sigma = \hat K + S(\sigma)$, every state $\rho$ gives exactly
-$\Phi = S(\rho\|\sigma) + K_\Lambda - S(\sigma)$, with $S(\rho\|\sigma)$ the relative
-entropy~\eqref{eq:relent}. The relative entropy is finite, non-negative, and carries
-the matter. The last two terms, the gravitating vacuum energy and the area-law
-entanglement of the vacuum, are what the equilibrium balances; at equilibrium $\Phi$
-is negative. The principle asks that the diamond be in equilibrium with respect
+By Theorem~\ref{thm:trace} the principle is equivalent to
+\begin{equation}
+  I = \mathcal{I} :
+\end{equation}
+for a given $I$ it selects the comoving balls, and the times, at which the trace
+ratio takes that value. It asks that the diamond be in equilibrium with respect
 to its own size, the one direction that entanglement equilibrium at fixed volume
 (Section~\ref{sec:jacobson16}) does not probe.
 
-% -----------------------------------------------------------------------------
-\section{The trace law in the flat approximation}\label{sec:flat}
+$\Phi$ has the form of a free energy. With $\sigma$ the vacuum state of the
+diamond and $\hat K$ its modular Hamiltonian with the vacuum value subtracted,
+so that $-\ln\sigma = \hat K + S(\sigma)$, every state $\rho$ gives exactly
+\begin{equation}
+  \langle\hat K\rangle_\rho = S(\rho\|\sigma) + S(\rho) - S(\sigma) ,
+  \label{eq:K-relent}
+\end{equation}
+with $S(\rho\|\sigma)$ the relative entropy~\eqref{eq:relent}.
 
-For a diamond small compared with the curvature radius, the modular Hamiltonian is
-that of a ball in flat space, and for a uniform density
-$\langle K\rangle = 2\pi\rho V\ell/(D+1)$. The conformal weights of
-Section~\ref{sec:weights} give at once
+\paragraph{What the principle assumes.} It is a postulate, and it adds three
+ingredients to the identity. (a) The entanglement entropy is a pure area law
+whose coefficient does not vary along the flow. (b) $K$ is defined with the
+positive temperature of the vacuum state, and the entropy enters with the sign
+of a free energy, whereas the first law of causal
+diamonds~\eqref{eq:diamond-first-law} assigns the diamond a negative
+temperature. (c) No term in the mean curvature of the edge is included, whereas
+in the first law the variations of the area and of the volume cancel for a flat
+ball (Section~\ref{sec:jacobson16}). $\Phi$ resembles the free conformal energy
+of Jacobson and Visser, with the entanglement entropy in the place of $A/4G$,
+but it is a different object.
+
+\paragraph{What follows from it.} For a pure vacuum of positive energy density,
+$\Phi = k\,e^{D\omega} - s\,e^{(D-2)\omega}$ has a unique stationary point, which
+is a minimum, with $\Phi_* = -2S_*/D$. With dust the uniqueness is lost: in four
+dimensions the second derivative at a stationary point is $8K_\Lambda - K_{\rm m}$,
+and a second stationary point, a local maximum, appears in the range dominated
+by dust. For the vacuum the stationarity condition gives
 \begin{equation}
-  \frac{d\langle K\rangle}{d\omega} = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big),
-  \qquad
-  \frac{dS_{\rm ent}}{d\omega} = (D-2)\,S_{\rm ent},
+  \rho_\Lambda = \frac{(D-2)(D^2-1)}{8\pi G\,D}\,\frac{I}{\ell^2}
+  \;\xrightarrow{D=4}\;
+  \rho_\Lambda = \frac{15\,I}{16\pi G\,\ell^2} .
 \end{equation}
-and the principle becomes the \textbf{trace law}
+This has the form $\rho_\Lambda\propto1/(G\ell^2)$ proposed by Cohen, Kaplan and
+Nelson~\cite{CKN1999} and used in holographic dark energy~\cite{Li2004},
+$\rho_\Lambda = 3c^2/(8\pi G\ell^2)$ with $c^2 = 5I/2$. In those works $\ell$ is
+identified with a definite cosmological length. Here it is not fixed: the
+relation is a statement about $\Lambda\ell^2$.
+
+\paragraph{The relation announced in Part~I.} At a given vacuum density the
+stationary radius is proportional to $\sqrt I$. If $\ell_{\rm sat}$ is the
+stationary radius for $I = 1$,
 \begin{equation}
-  (D-2)\,S_{\rm ent} = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big)
-  \quad\Longleftrightarrow\quad
-  I = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D^2-1)} .
-  \label{eq:tracelaw-flat}
-\end{equation}
-The derivation, with the proof that the stationary point is a minimum when the
-vacuum dominates, is given in \emph{Book Zero}, Chapter~10. Its consequences, in
-four dimensions:
-\begin{enumerate}
-\item \textbf{Radiation drops out}, because it is traceless.
-\item \textbf{The holographic scaling} $\rho_\Lambda\propto I/(G\ell^2)$ of the
-  vacuum energy~\cite{CKN1999} is an output.
-\item \textbf{Curvature form:} with the trace of Einstein's equation,
-  $I = R\,\ell^2/30$.
-\item \textbf{The equilibrium is at the horizon scale:} for $I = 1$ and vacuum
-  energy only, $\ell_{\rm eq}^2 = \tfrac52\,L^2$, where $L$ is the de Sitter
-  radius.
-\end{enumerate}
-\paragraph{The relation announced in Part~I.} For a given trace the law says
-that $I\propto\ell^2$, in any dimension. Let $\ell_1$ be the size at which it
-would give $I = 1$ (for vacuum energy, $\ell_1 = \ell_{\rm eq}$), and write the
-size of the diamond as $\ell = e^{\sigma}\ell_1$, with $\sigma$ a uniform
-conformal factor measured from that reference. Then
-\begin{equation}
-  e^{2\sigma} = I .
+  \Big(\frac{\ell}{\ell_{\rm sat}}\Big)^2 = I .
   \label{eq:e2sigma}
 \end{equation}
-This is what replaces the pointwise law~\eqref{eq:axiom}. The exponent is $2$
-and not $4$: it is the difference between the weight $D$ of the modular energy
-of the vacuum and the weight $D-2$ of the area. The ratio is
-$S_{\rm ent}/S_{\rm BH}$ and not $S_{\rm ent}/S_{\rm Bek}$. And $\sigma$ is the
-conformal factor of a region, not of a point. Equation~\eqref{eq:e2sigma} is the
-trace law written in another variable, and contains nothing more.
+Taking the diamond with $I = 1$ as the reference, $\ell = e^{\sigma}\ell_{\rm sat}$,
+this reads $e^{2\sigma} = I$. This is what remains of the pointwise
+law~\eqref{eq:axiom}. The exponent is $2$ and not $4$: it is the difference
+between the weight $D$ of the vacuum term and the weight $D-2$ of the area. The
+ratio is $S_{\rm ent}/S_{\rm BH}$ and not $S_{\rm ent}/S_{\rm Bek}$. And $\sigma$ is the
+conformal factor of a region measured from a reference, not a field: the form
+$e^{2\sigma} = I$ is a normalisation convention, and in the flat slicing of de
+Sitter space the reference lies outside the range $\ell\le L$. In de Sitter
+space the stationary point with $I = 1$ depends on the family along which the
+principle is imposed, by the table of Section~\ref{sec:dS}, and never sits on
+the horizon. That horizons are surfaces of saturated entanglement is not
+established by this principle.
 
-The last line of the list contains a warning. The equilibrium diamond comes out \emph{larger}
-than the de Sitter horizon, where no causal diamond exists. At that scale the
-flat approximation has to be replaced by an exact computation. This is done in
-Section~\ref{sec:dS}.
+\paragraph{What does not support it.} Reading $\mathcal{I}$ as the fraction
+$S_{\rm ent}/S_{\rm BH}$ of the total entanglement entropy is not supported by
+computations of that entropy. For a comoving sphere in a Friedmann background
+the leading term is an area law with a cutoff fixed in physical units, with
+corrections that depend on
+$H\ell$~\cite{MaldacenaPimentel2013,GiataganasTetradis2021}: its coefficient is
+a constant of the theory and does not follow $w_{\rm tot}$. With a constant $I$
+the principle then holds only for balls of one particular size at each time,
+$\ell^2 = 2(D^2-1)\,I/R$.
+
+\paragraph{A better-supported reading.} Macroscopic matter carries an entropy of
+order one per particle and a weighted energy much larger, so
+in~\eqref{eq:K-relent} $\langle\hat K\rangle$ is dominated by the relative
+entropy, in agreement with Casini's form of the Bekenstein bound
+(Section~\ref{sec:casini}). If the expansion is adiabatic, the identity reads
+\begin{equation}
+  \mathcal{I}\;dS_{\rm BH} = d\big[S(\rho\|\sigma) + K_\Lambda\big] :
+\end{equation}
+the trace ratio is the growth of the distinguishability of the content of the
+diamond from its vacuum, plus the growth of the vacuum term, per unit of
+horizon entropy. This holds to the extent that $K$ is the modular energy, which
+is established for conformal fields only. Section~\ref{sec:fmatter} takes up
+the case of matter with a mass.
 
 % -----------------------------------------------------------------------------
 \section{The five requirements}\label{sec:five}
 
 \Needspace{238pt}
 Chapter~\ref{ch:pointwise} listed what a law for the conformal mode must satisfy.
+The stationarity principle can be measured against the list.
 {\renewcommand{\arraystretch}{1.25}
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}p{0.65\linewidth}@{}}
 \toprule
 \textbf{Covariance} & Satisfied. $\Phi$ is a scalar functional of a region; no
-density is equated to a scalar.\\
-\textbf{Finite quantities} & Satisfied with one assumption. $\langle K\rangle$ is
-finite; $S_{\rm ent}$ requires a physical cutoff, and enters only through the
-number $I$.\\
-\textbf{Consistent weights} & Satisfied. The law compares
-$d\langle K\rangle/d\omega$ and $dS_{\rm ent}/d\omega$, and $I$ has weight zero.\\
-\textbf{Additivity} & Satisfied. $\Phi = \langle K\rangle - S$ is additive over
-independent systems, since both terms are.\\
-\textbf{Trace only} & Satisfied. Only $T^\mu{}_\mu$ enters. The law is a statement
-about a region and does not over-determine Einstein's equations.\\
+density is equated to a scalar. The slices are those of the clock field.\\
+\textbf{Finite quantities} & Satisfied with one assumption. $K$ is finite;
+$S_{\rm ent}$ requires a physical cutoff, and enters only through the number
+$I$.\\
+\textbf{Consistent weights} & Satisfied. The principle compares $dK$ and
+$dS_{\rm ent}$ along the flow, and $I$ has weight zero.\\
+\textbf{Additivity} & Satisfied. $\Phi = K - S$ is additive over independent
+systems, since both terms are.\\
+\textbf{Trace only} & Satisfied. Only $T^\mu{}_\mu$ enters. The principle is a
+statement about a region and does not over-determine Einstein's equations.\\
 \bottomrule
 \end{longtable}}
 
 \noindent
 The principle passes the tests that the pointwise law failed. This does not make
-it true. It makes it a well-posed conjecture.
-
-% -----------------------------------------------------------------------------
-\section{Beyond the flat approximation}\label{sec:dS}
-
-\emph{This section is new.} It uses only published geometry; the application to
-the principle, and its conclusions, are original to this book.
-
-\subsection{The modular energy depends on the slice}
-
-A causal diamond in a conformally flat spacetime is preserved by a conformal
-Killing vector $\zeta$, and for conformal matter the modular Hamiltonian of the
-vacuum is the flux of the current $J^a = T^{ab}\zeta_b$ through any slice of the
-diamond, $K = (2\pi/\kappa)\int J^a d\Sigma_a$. The current obeys
-\begin{equation}
-  \nabla_aJ^a = \alpha\,T^\mu{}_\mu ,
-\end{equation}
-where $\alpha$ is the conformal factor of $\zeta$. For traceless matter the flux
-is the same through every slice. For matter with a trace it is not. But the trace
-is exactly what the principle is about: dust and vacuum energy are the sources
-that count. \emph{For these sources the modular energy of a diamond is defined
-only once a slice is chosen.} In the flat approximation the question does not
-arise. At the horizon scale it does, and the two natural answers differ.
-
-\subsection{First choice: the slice of the clock}
-
-In a spatially flat Friedmann universe,
-$ds^2 = a^2(\eta)(-d\eta^2 + dr^2 + r^2d\Omega^2)$, take a diamond whose edge is the
-sphere of comoving radius $R_c$ on the slice $\eta = \eta_0$. Its conformal Killing
-vector is that of flat space,
-\begin{equation}
-  \zeta = \frac{1}{2R_c}\Big[\big(R_c^2 - (\eta-\eta_0)^2 - r^2\big)\partial_\eta
-  - 2(\eta-\eta_0)\,r\,\partial_r\Big].
-\end{equation}
-The slices of constant $\eta$ are the slices of constant clock field. On the one
-that contains the edge, with $\rho$ the density measured by comoving observers and
-$\ell = aR_c$ the proper radius,
-\begin{equation}
-  \langle K\rangle_{\rm clock} = 2\pi\int\frac{R_c^2-r^2}{2R_c}\,a\rho\;a^3d^3x
-  = \frac{2\pi}{5}\,\rho\,V\,\ell .
-\end{equation}
-
-\begin{keyresult}
-\textbf{On the slices of the clock, the flat formula is exact.} In any spatially
-flat Friedmann universe, for any size of the diamond, the modular energy of a
-uniform density is $2\pi\rho V\ell/5$, and the trace
-law~\eqref{eq:tracelaw-flat} holds without approximation.
-\end{keyresult}
-
-\noindent
-For the Hubble diamond, $\ell = 1/H$, Friedmann's equation then gives exactly
-\begin{equation}
-  I = \frac{1-3w_{\rm tot}}{10},
-  \label{eq:I-w-exact}
-\end{equation}
-the relation of \emph{Book Zero}. In de Sitter space, $I = \tfrac25(\ell/L)^2$, which
-reaches $2/5$ for the diamond that fills the horizon.
-
-There is a geometric reason for the range of~\eqref{eq:I-w-exact}. For constant
-$w_{\rm tot}$ the Hubble sphere fits inside the particle horizon if and only if
-$w_{\rm tot}\le1/3$, and inside the event horizon if and only if
-$w_{\rm tot}\ge-1$. The Hubble diamond is therefore a genuine causal diamond, with
-both tips inside the spacetime, exactly when
-\begin{equation}
-  0\le I\le\frac25 .
-\end{equation}
-At $I = 0$ (radiation) its past tip touches the initial singularity; at
-$I = 2/5$ (de Sitter) its future tip touches future infinity.
-
-\subsection{Second choice: the maximal slice}
-
-A diamond also has a slice of its own, defined without reference to matter: the
-slice of maximal volume, on which $\zeta$ is instantaneously a Killing vector. In
-maximally symmetric spacetimes this is the slice for which the first
-law~\eqref{eq:diamond-first-law} holds~\cite{JacobsonVisser2019}. In static
-coordinates de Sitter space is $ds^2 = -f\,dt^2 + dr^2/f + r^2d\Omega^2$ with
-$f = 1 - r^2/L^2$, the maximal slice of a diamond centred at the origin is $t = 0$,
-and on it
-\begin{equation}
-  |\zeta| = \frac{\kappa L^2}{R}\Big(\sqrt{1-r^2/L^2} - \sqrt{1-R^2/L^2}\Big),
-\end{equation}
-where $R$ is the radius of the edge. The modular energy of a uniform density is
-$\langle K\rangle = (2\pi/\kappa)\rho V_\zeta$, with $V_\zeta = \int|\zeta|\,dV$ the
-thermodynamic volume. For vacuum energy, $\rho_\Lambda = 3/(8\pi GL^2)$, and with
-$x\equiv R/L$,
-\begin{equation}
-  \langle K\rangle_{\rm max} = \frac{3\pi L^2}{G}\,g(x),
-\end{equation}
-\begin{equation}
-  g(x) = \frac{x^2}{3} - \frac{\sqrt{1-x^2}}{2x}\Big(\arcsin x - x\sqrt{1-x^2}\Big)
-  = \frac{x^4}{15} + \frac{4x^6}{105} + \dots
-\end{equation}
-The Smarr formula for causal diamonds~\cite{JacobsonVisser2019}, which in four
-dimensions reads $2\kappa A = 3\kappa kV + 2V_\zeta\Lambda$, turns this into a closed
-form,
-\begin{equation}
-  \langle K\rangle_{\rm max} = \frac{A}{4G} - \frac{3\,kV}{8G},
-  \qquad
-  \boxed{\;\Phi_{\rm max} = (1 - I)\,\frac{A}{4G} - \frac{3\,kV}{8G}\;}
-  \label{eq:Phi-dS}
-\end{equation}
-where $A = 4\pi R^2$, $V$ is the proper volume of the slice and
-$k = (2/R)\sqrt{1-R^2/L^2}$ the mean curvature of the edge. For the static patch,
-$k = 0$ and $\langle K\rangle_{\rm max} = \pi L^2/G$: the modular energy of the
-vacuum energy equals the Gibbons--Hawking entropy. In $D$ dimensions the same
-computation gives $\tfrac{D-2}{2}\,A/4G$; the equality holds in four dimensions
-only$^\ast$.
-
-For vacuum energy, which does not dilute, a dilation at fixed $\Lambda$ is a
-change of $R$ at fixed $L$. Stationarity of $\Phi_{\rm max}$ gives
-\begin{equation}
-  I_{\rm max}(x) = \frac{3\,g'(x)}{2x} = \frac25\,x^2 + \frac{12}{35}\,x^4 + \dots
-  \label{eq:I-exact}
-\end{equation}
-This function increases monotonically from $0$ to infinity on $0<x<1$, diverging
-as $\tfrac{3\pi}{8}(1-x^2)^{-1/2}$ at the horizon. For every $I>0$ there is exactly
-one equilibrium diamond, inside the static patch, and it is a minimum of
-$\Phi_{\rm max}$. For $I = 1$ it sits at $R_{\rm eq} = 0.877\,L$, the radius at
-which $kV$ is maximal.
-
-\headedtable{\subsection{Comparison}}{%
-\begin{center}
-\renewcommand{\arraystretch}{1.15}
-\adjustbox{max width=\linewidth}{%
-\begin{tabular}{@{}cccccccc@{}}
-\toprule
-$R/L$ & $0.1$ & $0.3$ & $0.5$ & $0.7$ & $0.8$ & $0.9$ & $0.99$\\
-\midrule
-$I$, clock slice & $0.0040$ & $0.036$ & $0.100$ & $0.196$ & $0.256$ & $0.324$ & $0.392$\\
-$I$, maximal slice & $0.0040$ & $0.039$ & $0.128$ & $0.343$ & $0.592$ & $1.22$ & $6.57$\\
-\bottomrule
-\end{tabular}}
-\end{center}}
-
-\noindent
-The two choices agree for small diamonds, where both reduce to the flat law, and
-separate at the horizon scale. They describe the same diamond and the same
-conformal Killing vector; they differ by the flux of trace between the two
-slices.
-
-\begin{center}
-\renewcommand{\arraystretch}{1.25}
-\adjustbox{max width=\linewidth}{%
-\begin{tabular}{@{}lll@{}}
-\toprule
-& \textbf{Clock slice} & \textbf{Maximal slice} \\
-\midrule
-defined by & the clock field & the diamond alone \\
-available in & any flat Friedmann universe & maximally symmetric spaces \\
-law & flat law, exact & $I_{\rm max}(x)$, eq.~\eqref{eq:I-exact} \\
-range of $I$ in de Sitter & $0<I\le2/5$ & $0<I<\infty$ \\
-horizon-sized diamond & equilibrium for $I = 2/5$ & never an equilibrium \\
-$I = 1$ & no equilibrium & $R_{\rm eq} = 0.877\,L$ \\
-\bottomrule
-\end{tabular}}
-\end{center}
-
-\subsection{The choice made in this book$^\dag$}
-
-The principle of Section~\ref{sec:principle} is incomplete until the slice is
-specified. In this series we complete it as follows.
-
-\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.6pt,
-  title={\bfseries Completion of the principle$^\dag$}]
-The modular energy of a diamond is evaluated on the slice of constant clock
-field that contains its edge.
-\end{tcolorbox}
-
-\noindent
-There are three reasons. First, the theory has a preferred slicing, and
-Chapter~\ref{ch:pointwise} showed that a covariant law for the conformal mode
-needs a field to define its volume form: the clock is that field, and here it
-enters explicitly. Second, the densities that appear in the law are then those
-measured by the observers who move with the dust. Third, the completion is
-available in an expanding universe with matter, where it gives the exact
-law~\eqref{eq:I-w-exact}; the maximal-slice version is so far defined only around
-maximally symmetric spaces.
-
-The alternative is not excluded. It has the merit of being tied to an identity of
-general relativity, the first law of causal diamonds, and of allowing the
-induced-gravity value $I = 1$. Deciding between the two requires a computation
-from first principles of the entanglement of a cosmological diamond, which does
-not exist yet.
+it true. It makes it a well-posed conjecture, whose content beyond the identity
+is the reading of $\mathcal{I}$ as a property of entanglement.
 
 % -----------------------------------------------------------------------------
 \section{The modular energy of matter with a trace}\label{sec:fmatter}
 
-\emph{This section is new.} The trace law was derived with the modular
-Hamiltonian of a conformal field, $K = 2\pi\int\frac{\ell^2-r^2}{2\ell}\,T_{00}$,
-applied to all matter. For matter with a trace this is an assumption. The
-literature and a direct computation allow it to be tested, and it does not hold
-as it stands.
+The identity uses the weight of a conformal field,
+$(\ell^2-r^2)/2\ell$, for all matter. As a statement about the weighted energy
+this is a definition. As a statement about modular Hamiltonians it is an
+assumption for everything except conformal fields, and conformal matter is
+exactly the matter that does not contribute to $\mathcal{I}$. The literature and
+direct computations allow the assumption to be tested. The results of this
+section are those of~\cite{Hertault2026e}; they are of three kinds, proved,
+computed and conditional, and are kept apart.
 
 \subsection{Small diamonds: the trace enters the entropy}
 
@@ -357,11 +516,11 @@ to first order in the state and for $\ell$ small compared with the scale of the
 deformation. For $\Delta = D/2$ the coefficient of the trace contains
 $\ln\ell$, and for $\Delta<D/2$ further terms dominate. In the derivation of
 Einstein's equations the additional term, being a scalar, is absorbed in the
-local value of $\Lambda$. For the dilation it is not harmless: the entropy of an
-excitation is not its conformal modular energy, it depends on its trace, and the
-coefficient depends on the operator that breaks scale invariance.
+local value of $\Lambda$. For the dilatation it is not harmless: the entropy of
+an excitation is not its conformal weighted energy, it depends on its trace, and
+the coefficient depends on the operator that breaks scale invariance.
 
-\subsection{Large diamonds: a bound}
+\subsection{Large diamonds: what monotonicity proves}
 
 The Hubble diamond is in the opposite regime: it is larger than the Compton
 wavelength of every massive particle by more than thirty orders of magnitude.
@@ -369,81 +528,107 @@ There, one exact statement is available. For a half-space the modular
 Hamiltonian of the vacuum is the boost generator~\eqref{eq:K-rindler} in any
 quantum field theory, massive or not. A ball lies inside each of its tangent
 half-spaces, and relative entropy cannot increase when the region is reduced
-(Section~\ref{sec:entropies}). For matter at rest, localised at a distance
-$\ell - r$ from the edge, this gives
-$\Delta\langle K\rangle\le2\pi(\ell-r)E$, an instance of the bounds
-of~\cite{Arias2017}, and for a uniform density
+(Section~\ref{sec:entropies}). For an excitation created by a unitary operator
+inside a ball of radius $\ell$, with energy $E$ and first moment
+$\mathbf{M} = \int\mathbf{x}\,\Delta\langle T_{00}\rangle$, optimising over the
+tangent half-spaces gives
 \begin{equation}
-  \langle K\rangle\;\le\;2\pi\!\int\!\rho\,(\ell - r)\,dV = \frac{2\pi}{4}\,\rho\,V\,\ell ,
+  0\;\le\;\Delta\langle K\rangle\;\le\;2\pi\big(\ell E - |\mathbf{M}|\big),
   \label{eq:K-bound}
 \end{equation}
-to be compared with $\tfrac{2\pi}{5}\rho V\ell$ for the conformal weight.
+without assuming that the energy density is positive everywhere or that the
+excitation is at rest. For an excitation localised within a distance $\delta$
+of a point at radius $r_0$ this is
+$\Delta\langle K\rangle\le2\pi(\ell-r_0+\delta)E$, an instance of the bounds
+of~\cite{Arias2017}. The weight $2\pi(\ell-r)$ is that of the half-space tangent
+to the ball at the nearest point of its edge; we call it the
+\emph{tangent-wedge weight}.
 
-\subsection{Large diamonds: the bound is saturated}
+The bound compares the ball with a single half-space. For an extended state it
+does not give the integral of the pointwise bounds: two packets at opposite
+points have $\mathbf{M} = 0$, and the bound is $2\pi\ell E$. The pointwise weight
+is implied only for a statistical mixture of localised excitations, for which
+$\Delta\langle K\rangle$ is linear. For a uniform density in four dimensions the
+three expressions are
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lc@{}}
+\toprule
+conformal weight & $\tfrac{2\pi}{5}\,\rho V\ell$ \\
+tangent-wedge weight, added point by point & $\tfrac{2\pi}{4}\,\rho V\ell$ \\
+bound~\eqref{eq:K-bound} for a coherent state & $2\pi\,\rho V\ell$ \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-Whether the bound is reached can be computed. For a free massive scalar on a
-lattice the modular Hamiltonian of a region follows from the two-point functions
-of the vacuum, and its expectation value in a coherent state gives the inverse
-temperature $\beta(r)$ seen by a wave packet at rest,
-$\Delta\langle K\rangle = \beta(r)\,E$. The table gives $\beta/2\pi\ell$ for
-spherical shells in a ball, in $3+1$ dimensions
-(\texttt{derivations/b1\_ch6\_modular\_ball.py}).
+\subsection{Large diamonds: what the lattice shows}
+
+Whether the tangent-wedge weight is reached can be computed. For a free massive
+scalar on a lattice the modular Hamiltonian of a region follows from the
+two-point functions of the vacuum, and its expectation value in a coherent
+state gives the response $\Delta\langle K\rangle = \beta\,E$ of the ball to a
+probe. The table gives $\beta/2\pi\ell$, averaged over the phase of the
+oscillation of the probe, for spherical shells in a ball in $3+1$ dimensions.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \adjustbox{max width=\linewidth}{%
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-$r/\ell$ & $0.30$ & $0.44$ & $0.59$ & $0.74$ \\
+$r/\ell$ & $0.296$ & $0.444$ & $0.593$ & $0.741$ \\
 \midrule
 conformal weight, $(\ell^2-r^2)/2\ell^2$ & $0.456$ & $0.401$ & $0.324$ & $0.226$ \\
-half-space bound, $(\ell-r)/\ell$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
+tangent-wedge weight, $(\ell-r)/\ell$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
 \midrule
-lattice, $m\ell\simeq0$ & $0.478$ & $0.418$ & $0.335$ & $0.230$ \\
-lattice, $m\ell = 12$ & $0.690$ & $0.551$ & $0.405$ & $0.258$ \\
-lattice, $m\ell = 24$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
-lattice, $m\ell = 12$, angular momentum $6$ & $0.544$ & $0.476$ & $0.372$ & $0.247$ \\
+lattice, $m\ell = 0.04$ & $0.477$ & $0.416$ & $0.333$ & $0.229$ \\
+lattice, $m\ell = 6.1$ & $0.638$ & $0.531$ & $0.401$ & $0.258$ \\
+lattice, $m\ell = 12.2$ & $0.686$ & $0.550$ & $0.405$ & $0.258$ \\
+lattice, $m\ell = 24.3$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
+lattice, $m\ell = 24.3$, angular momentum $6$ & $0.606$ & $0.512$ & $0.387$ & $0.250$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
 
 \noindent
-A massless field follows the conformal weight. A massive field in a ball much
-larger than its Compton wavelength follows the half-space bound, to the accuracy
-of the lattice. In $1+1$ dimensions this behaviour is known: for a massive
-scalar the modular Hamiltonian of an interval tends, at large mass, to the
-half-line form near each end
-point~\cite{MinzTonni2025,AriasFondevila2026,He2026}, and our computation for an
-interval reproduces it (\texttt{b1\_ch6\_modular\_interval.py}). For the ball
-in $3+1$ dimensions no closed form is known; a numerical study at moderate
-mass found that the modular generator depends on the mass while staying close
-to a local form~\cite{BCM2023}. The limit of large mass for the ball, and its
-use in the trace law, are to our knowledge new. With angular momentum the excitation
-has a transverse momentum $\sqrt{l(l+1)}/r$; where this exceeds the mass the
-matter is relativistic and the weight returns towards the conformal one.
+The lightest field follows the conformal weight. A massive field in a ball much
+larger than its Compton wavelength follows the tangent-wedge weight. Four
+precisions are needed.
+\begin{itemize}
+\item \textbf{The residual is a lattice factor.} With probes several Compton
+  wavelengths wide, the ratio of the response to the tangent-wedge weight is
+  constant across the ball and equals, to $10^{-4}$, the coefficient of the
+  massive harmonic half-chain,
+  $c(ma) = (2/\pi)\,\mathrm{K}(-(ma)^2/4) = 1 - (ma)^2/16 + \dots$, with $a$ the
+  lattice spacing and $\mathrm{K}$ the complete elliptic integral. Its continuum
+  limit is one.
+\item \textbf{One dimension is known.} For a massive scalar the modular
+  Hamiltonian of an interval tends, at large mass, to the half-line form near
+  each end
+  point~\cite{MinzTonni2025,AriasFondevila2026,He2026}, and the computation for
+  an interval reproduces it (\texttt{b1\_ch6\_modular\_interval.py}). For the
+  ball in $3+1$ dimensions no closed form is known; a numerical study at
+  moderate mass found that the modular generator depends on the mass while
+  staying close to a local form~\cite{BCM2023}.
+\item \textbf{Momentum moves the response towards the conformal value.} With
+  angular momentum the excitation has a transverse momentum; where this is
+  comparable to the mass the response falls below the tangent-wedge weight.
+  Wave packets localised in three dimensions lie $3$ to $7$ per cent below it
+  for widths of two to four Compton wavelengths, and reach it, within
+  $2\times10^{-3}$, only by extrapolation to cold packets.
+\item \textbf{The whole ball.} The response of the entire ball to a uniform
+  momentum density can be measured directly. At $m\ell = 24$, extrapolated in
+  the lattice spacing, it is $1.249$ times the conformal value. The
+  tangent-wedge weight added point by point would give
+  $(D+1)/D = 5/4$.
+\end{itemize}
 
-\begin{keyresult}
-\textbf{Cold matter sees the nearest horizon.} For matter at rest in a diamond
-much larger than its Compton wavelength, the modular energy is
-$2\pi\int(\ell - r)\,T_{00}$ and not the conformal expression. For a uniform
-density it is larger by a factor
-\[
-  f = \frac54 .
-\]
-This is established here for a free scalar field in flat spacetime, numerically.
-We do not have a proof. In de Sitter space the bound $f\le5/4$ holds exactly
-and the lattice shows the same saturation up to a diamond of Hubble size (next
-subsection).
-\end{keyresult}
+\subsection{De Sitter space}
 
-\subsection{In an expanding universe}
+The bound~\eqref{eq:K-bound} used the half-spaces of flat spacetime, and the
+lattice computation was done in flat spacetime. Both can be repeated in de
+Sitter space of radius $L = 1/H$, up to a diamond of Hubble size.
 
-\emph{This subsection is new.} The bound~\eqref{eq:K-bound} used the half-spaces
-of flat spacetime, and the lattice computation was done in flat spacetime. Both
-can be repeated in de Sitter space of radius $L = 1/H$, up to a diamond of
-Hubble size.
-
-\paragraph{The bound, exactly.} In de Sitter space the regions with an exactly
+\paragraph{The geometric minimum.} In de Sitter space the regions with an exactly
 thermal vacuum are the static patches: in the Bunch--Davies state the modular
 Hamiltonian of a static patch is $2\pi L$ times its Killing
 energy~\cite{GibbonsHawking1977}, for any quantum field theory. Use conformal
@@ -454,7 +639,7 @@ $\mathbf{x}_1$, $\mathbf{x}_2$ of the future boundary $\eta = 0$: it is the
 interior of the past light cone of $\mathbf{x}_1$ outside the past light cone
 of $\mathbf{x}_2$. Its Killing vector is the conformal transformation of the
 boundary that contracts towards $\mathbf{x}_1$ and expands from $\mathbf{x}_2$.
-For dust at rest with respect to the clock only the $\eta$ component of that
+For a mass at rest with respect to the clock only the $\eta$ component of that
 vector matters, and one finds for a particle of mass $m$ at $\mathbf{x}$ on
 the slice
 \begin{equation}
@@ -467,21 +652,20 @@ the slice
 \end{equation}
 \emph{The weight of every static patch is an affine function on the slice of the
 clock.} For the patch centred on the origin ($\mathbf{x}_1 = 0$,
-$\mathbf{x}_2\to\infty$) it is the constant $mL$: this is the uniform weight
-of the maximal slice of Section~\ref{sec:dS}.
+$\mathbf{x}_2\to\infty$) it is the constant $mL$, the uniform weight of the
+maximal slice of Section~\ref{sec:dS}.
 
 Now take the diamond whose edge is the sphere $|\mathbf{x}| = R<L$ on the
 slice. Its tips are at $\eta = -L\pm R$ on the axis, and the patch contains the
-diamond exactly when $|\mathbf{x}_1|\le L-R$ and $|\mathbf{x}_2|\ge L+R$.
-Monotonicity of relative entropy gives $\Delta K\le2\pi L\,E_P$ for each such
-patch. Write $p = |\mathbf{x}_1|$, $q = |\mathbf{x}_2|$, $D = |\mathbf{d}|$,
+diamond exactly when $|\mathbf{x}_1|\le L-R$ and $|\mathbf{x}_2|\ge L+R$. Write
+$p = |\mathbf{x}_1|$, $q = |\mathbf{x}_2|$, $d = |\mathbf{d}|$,
 $r = |\mathbf{x}|$. Since
 $4\,\mathbf{x}_m\!\cdot\!\mathbf{d} = q^2-p^2$,
-$\mathbf{x}\!\cdot\!\mathbf{d}\le rD$ and $D\le(p+q)/2$,
+$\mathbf{x}\!\cdot\!\mathbf{d}\le rd$ and $d\le(p+q)/2$,
 \begin{align*}
   \frac{L\,E_P}{m}-(R-r)
-  &\ge\frac{1}{D^2}\left[\frac{L(q^2-p^2)}{4}-L\,r\,D-(R-r)D^2\right] \\
-  &\ge\frac{p+q}{4D^2}\Big[q\,(L-R+r)-p\,(L+R-r)-2Lr\Big]\ \ge\ 0 ,
+  &\ge\frac{1}{d^2}\left[\frac{L(q^2-p^2)}{4}-L\,r\,d-(R-r)\,d^2\right] \\
+  &\ge\frac{p+q}{4d^2}\Big[q\,(L-R+r)-p\,(L+R-r)-2Lr\Big]\ \ge\ 0 ,
 \end{align*}
 the last bracket being smallest at $q = L+R$, $p = L-R$, where it vanishes.
 Hence
@@ -492,74 +676,111 @@ Hence
 reached for $\mathbf{x}_1 = -(L-R)\,\hat{\mathbf{x}}$,
 $\mathbf{x}_2 = (L+R)\,\hat{\mathbf{x}}$, the patch whose horizon touches the
 edge of the diamond in the direction of the particle. This is the flat
-result~\eqref{eq:K-bound} with no correction in $R/L$. A numerical minimisation
-over all patches in the embedding space confirms it
-(\texttt{b1\_ch6\_desitter\_bound.py}). The bound $f\le5/4$ holds for the dust
-of the clock up to the Hubble radius.
+tangent-wedge weight with no correction in $R/L$, up to the Hubble radius. A
+numerical minimisation over all patches in the embedding space confirms it
+(\texttt{b1\_ch6\_desitter\_bound.py}). What the minimum implies is the same as
+in flat spacetime: by monotonicity it bounds the modular energy of a localised
+mass, and for an extended distribution a single patch gives
+$2\pi(RE-|\mathbf{M}|)$, not the integral of the pointwise minima.
 
-\paragraph{The saturation, on a lattice.} For a free massive scalar in the
+\paragraph{The lattice.} For a free massive scalar in the
 Bunch--Davies state, each mode of a comoving lattice is a Hankel function of
 imaginary order, and the state on a slice of the clock is Gaussian. The slice
 is not a moment of time symmetry, so the correlator of the field with its
 momentum does not vanish and the modular Hamiltonian has mixed terms; the
 general Gaussian formula handles them
-(\texttt{b1\_ch6\_modular\_desitter.py}). The table gives $\beta/2\pi R$ for
-shells at rest with respect to the clock, in a ball of radius $R$ on the slice.
+(\texttt{b1\_ch6\_modular\_desitter.py}). The table gives the phase-averaged
+$\beta/2\pi R$ for shells at rest with respect to the clock, in a ball of
+radius $R$ on the slice.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-$r/R$ & $0.30$ & $0.44$ & $0.59$ & $0.74$ \\
+$r/R$ & $0.296$ & $0.444$ & $0.593$ & $0.741$ \\
 \midrule
 conformal weight & $0.456$ & $0.401$ & $0.324$ & $0.226$ \\
-bound, $(R-r)/R$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
+tangent-wedge weight, $(R-r)/R$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
 \midrule
-flat spacetime, $mR = 24$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
-de Sitter, $R = L/2$, $mR = 24$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
-de Sitter, $R = 0.9\,L$, $mR = 24$ & $0.688$ & $0.546$ & $0.399$ & $0.254$ \\
-de Sitter, $R = L$ (Hubble), $mR = 24$ & $0.687$ & $0.546$ & $0.400$ & $0.254$ \\
-de Sitter, $R = L$ (Hubble), $mR = 12$ & $0.642$ & $0.538$ & $0.403$ & $0.258$ \\
+flat spacetime, $mR = 24.3$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
+de Sitter, $R = L/2$, $mR = 24.3$ & $0.688$ & $0.544$ & $0.399$ & $0.254$ \\
+de Sitter, $R = 0.9\,L$, $mR = 24.3$ & $0.688$ & $0.546$ & $0.399$ & $0.254$ \\
+de Sitter, $R = L$ (Hubble), $mL = 24.3$ & $0.687$ & $0.546$ & $0.400$ & $0.254$ \\
+de Sitter, $R = L$ (Hubble), $mL = 12.2$ & $0.642$ & $0.538$ & $0.403$ & $0.258$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
 
 \noindent
-The saturation persists up to the Hubble radius: for $mL = 24$ the weight of
-the Hubble diamond agrees with the flat one to better than one per cent, far
-from the conformal weight and far from the uniform weight of the static patch
-(which would read $1$ in every column). For the lighter field, $mL = 12$, the
-weight falls below the bound towards the centre. Most of that deficit comes
-from the wave packet used as a probe, which is too narrow to be at rest when
-the mass is small: with a wider packet it shrinks from $4.6\%$ to $1.9\%$ at
-$r/R = 0.4$. On a finer lattice and with packets several Compton wavelengths
-wide, the ratio of the weight to the bound is constant across the ball to four
-digits in flat spacetime, equal to $1-0.06\,(ma)^2$ with $a$ the lattice
-spacing, and extrapolates to $0.999$; for the Hubble diamond it lies between
-$0.980$ and $0.993$ on the same lattices. For any particle proposed as cold dark matter, $mL$ exceeds
-$10^{10}$ today.
+For $mL = 24$ the phase-averaged response of the Hubble diamond agrees with the
+flat one to better than one per cent, far from the conformal weight and far
+from the uniform weight of the static patch, which would read $1$ in every
+column. With wide probes the ratio to the tangent-wedge weight lies between
+$0.980$ and $0.992$ for $mL = 24$ and $36$. The response of the whole ball to a
+uniform momentum, at $mL = 24$, is $1.248$ times the conformal value.
 
-The limits of this result are the following. The computation is for a free
-scalar, for spherical shells, and in de Sitter space; the bound, by contrast,
-holds for any field theory. In a universe dominated by matter there is no
-static patch and neither argument applies as it stands. What can be said is
-that curvature of the order of the Hubble rate does not move the coefficient
-of cold matter away from $5/4$ in the one expanding spacetime where it can be
-computed.
+One feature is specific to de Sitter space. The response depends on the phase
+of the oscillation of the probe: at fixed phase it ranges from $0.934$ to
+$1.050$ times the tangent-wedge weight for $mL = 24$, and from $0.944$ to
+$1.023$ for $mL = 36$. The values above one do not contradict the minimum
+above, which concerns a mass at rest and not a shell with a radial flux. The
+amplitude is of relative order $1/mL$: the mixed coefficient is $3/(2\omega L)$
+times the momentum coefficient of the same probe, with $\omega$ the frequency,
+as expected for the cross term of the rescaled field $a^{3/2}\phi$. For any
+particle proposed as cold dark matter, $mL$ exceeds $10^{10}$ today.
 
-\subsection{Consequences for the trace law}
+\subsection{What is proved, computed and assumed}
 
-Let $f$ multiply the contribution of cold matter to the modular energy; $f = 1$
-is the conformal weight used so far and $f = 5/4$ the value just found.
-Radiation still drops out. The vacuum energy enters through the geometry (the
-Smarr relation of Section~\ref{sec:dS}) and is not affected by this argument. On
-the Hubble diamond,
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+\textbf{Proved} & for any quantum field theory: the
+bound~\eqref{eq:K-bound} with the first moment; in de Sitter space the
+minimum~\eqref{eq:dS-bound} of the Killing charge of a comoving mass.\\
+\textbf{Computed} & for a free scalar with minimal coupling, on a lattice:
+the phase-averaged response of spherical probes, equal to the tangent-wedge
+weight up to an identified lattice factor in flat spacetime and within two per
+cent for a Hubble-sized ball in de Sitter space; its dependence on the phase
+there; the response of the whole ball to a uniform momentum, $1.249$ and
+$1.248$ times the conformal value.\\
+\textbf{Assumed} & that the tangent-wedge weight applies additively to cold
+matter.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{keyresult}
+\textbf{Hypothesis (additive tangent-wedge weight).} The modular energy of
+nonrelativistic matter in a diamond much larger than its Compton wavelength is
+$2\pi\int(\ell-r)\,T_{00}\,dV$. Under this hypothesis a uniform density weighs
+\[
+  f = \frac{D+1}{D} = \frac54
+\]
+times its conformal value. The statement holds in a first law defined on a
+statistical family of localised excitations,
+$\rho(t) = (1-t)\,\sigma + t\,\tau$; for a coherent displacement of the vacuum
+the entropy does not change and the first law reads $0 = 0$. The hypothesis is
+supported by the computation for the whole ball and, for the radial mode, by an
+argument conditional on a result of~\cite{He2026}. It has not been derived for
+general states, nor on a background that evolves.
+\end{keyresult}
+
+\subsection{The variant of the trace ratio}
+
+Let $f$ multiply the contribution of cold matter to the weighted energy; $f = 1$
+is the conformal weight of the identity. The dust term still scales as
+$\rho_{\rm m}a^D\propto a$ along the flow, radiation still does not contribute,
+and the vacuum energy enters through the geometry and is not affected. At the
+Hubble radius,
 \begin{equation}
-  I = \frac{f\,\rho_{\rm m} + 4V}{10\,\rho_{\rm tot}}
-    = \frac{1-3w_{\rm tot}}{10} + (f-1)\,\frac{\Omega_{\rm m}(t)}{10} .
+  \mathcal{I}_f = \frac{f\,\rho_{\rm m} + 4V}{10\,\rho_{\rm tot}}
+    = \frac{1-3w_{\rm tot}}{10} + (f-1)\,\frac{\Omega_{\rm m}(t)}{10} ,
   \label{eq:I-f}
 \end{equation}
+where $\Omega_{\rm m}$ is the fraction of cold matter in the total density.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
@@ -568,47 +789,44 @@ the Hubble diamond,
 \toprule
  & $f = 1$ & $f = 5/4$ \\
 \midrule
-$I$ in the radiation era & $0$ & $0$ \\
-$I$ in the matter era & $1/10$ & $1/8$ \\
-$I$ today ($\Lambda$CDM) & $0.307$ & $0.315$ \\
-$I$ in de Sitter space & $2/5$ & $2/5$ \\
-identity $I = (1-q)/5 = R/30H^2$ & exact & corrected by $\Omega_{\rm m}/40$ \\
-bound $I\le2/5$ and no phantom & equivalent & equivalent, for any $f<4$ \\
+radiation era & $0$ & $0$ \\
+matter era & $1/10$ & $1/8$ \\
+today ($\Lambda$CDM) & $0.309$ & $0.317$ \\
+de Sitter space & $2/5$ & $2/5$ \\
+relation to $(1-q)/5 = R/30H^2$ & identity & shifted by $\Omega_{\rm m}/40$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
 
 \noindent
-The structure of the law is unchanged: only the trace enters, radiation
-decouples, de Sitter space is the endpoint. What changes is that the
-saturation is no longer a purely kinematic quantity. It is the curvature in
-Hubble units plus a term that counts cold matter.
-
-In the remainder of the book the formulas are written for $f = 1$, which keeps
-the identities~\eqref{eq:three} of the next chapter exact, and the effect of $f$
-is given where it matters. The reader should regard $f = 1$ as the reference
-case and $f = 5/4$ as the better supported one for cold matter, including the
-dust of the clock if it is the classical limit of a massive field
-(Chapter~\ref{ch:schrodinger}).
+The identity of Theorem~\ref{thm:trace} does not depend on $f$: it concerns the
+conformal Killing energy, and it is exact. The variant $\mathcal{I}_{5/4}$ is
+what the ratio would become if the weighted energy were replaced by the modular
+energy under the hypothesis above. In the remainder of the book the formulas
+are written with $\mathcal{I}$, and the effect of $f$ is given where it matters
+(Section~\ref{sec:data}).
 
 % -----------------------------------------------------------------------------
-\section{What the principle does not do}\label{sec:not}
+\section{What the identity and the principle do not do}\label{sec:not}
 
-\paragraph{It does not predict $\Lambda$.} The law relates the trace, a length and
-the number $I$. Applied to the Hubble diamond it trades the free potential $V(t)$
-of the clock for a free function $I(t)$. If $I$ were constant, $\Lambda$ would
-follow $H^2$, which the data exclude (\emph{Book Zero}, Chapter~9).
+\paragraph{They do not predict $\Lambda$.} The identity relates the trace, a
+length and a pure number, and is invariant under
+$(\Lambda,\ell)\to(\Lambda/b^2,b\ell)$. Applied to the Hubble diamond it rewrites
+$w_{\rm tot}$: it trades the free potential $V(t)$ of the clock for a free
+function $\mathcal{I}(t)$ (Chapter~\ref{ch:secondlaw}). A constant
+$\mathcal{I}$ would mean a constant $w_{\rm tot}$, a single power law for the
+expansion, which cannot describe a universe that passes from radiation to
+matter to acceleration.
 
-\paragraph{It does not determine $I$.} The saturation $I = S_{\rm ent}/S_{\rm BH}$
-depends on the ultraviolet completion and on the state. With the clock slice its
-cosmological values lie between $0$ and $2/5$: in equilibrium the entanglement
-entropy of a Hubble diamond is at most two fifths of its Bekenstein--Hawking
-entropy.
+\paragraph{They do not determine $I$.} The entanglement coefficient depends on
+the ultraviolet completion and on the state. Computations of the entanglement
+entropy of cosmological spheres give a constant coefficient, not one that
+follows $\mathcal{I}(t)$.
 
-\paragraph{It is not derived.} The principle extends entanglement equilibrium to
-the dilation, with the entanglement entropy in the place of $A/4G$ in the free
-conformal energy of Jacobson and Visser. It is motivated and well posed. It is
-not a theorem, and its completion by a choice of slice is part of the conjecture.
+\paragraph{The principle is not derived.} It extends entanglement equilibrium to
+the dilatation. It is motivated and well posed. It is not a theorem, and the
+identification of the trace ratio with a fraction of entanglement entropy is
+the conjecture of this book.
 
 % -----------------------------------------------------------------------------
 \Needspace{407pt}
@@ -618,30 +836,38 @@ not a theorem, and its completion by a choice of slice is part of the conjecture
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}p{0.65\linewidth}@{}}
 \toprule
-\textbf{Conjecture$^\dag$} & the principle of conformal equilibrium, completed by
-the clock slice.\\
-\textbf{Derived from it} & the trace law, exact in flat Friedmann universes; the
-decoupling of radiation; the holographic scaling of $\rho_\Lambda$;
-$I = (1-3w_{\rm tot})/10$ for the Hubble diamond, with $0\le I\le2/5$ exactly when
-that diamond fits in the spacetime.\\
-\textbf{Matter coefficient} & for cold matter in a large diamond the modular
-energy follows the nearest horizon: $f = 5/4$ (lattice, free scalar, flat
-spacetime and de Sitter space up to the Hubble radius), within the rigorous
-bound~\eqref{eq:K-bound}, which holds unchanged in de Sitter
-space~\eqref{eq:dS-bound}; the matter era
-then has $I = 1/8$.\\
-\textbf{Alternative} & the maximal slice: closed form~\eqref{eq:Phi-dS}, the
-function $I_{\rm max}(x)$, a unique stable equilibrium inside the horizon,
-$R_{\rm eq} = 0.877\,L$ for $I=1$.\\
-\textbf{Open} & which slice nature uses; the value of $I$; the maximal-slice law
-in a universe with matter.\\
-\textbf{Coincidence$^\ast$} & $\langle K\rangle_{\rm max} = S_{\rm GH}$ for the
-static patch, in four dimensions only.\\
+\textbf{Theorem} & the trace identity~\eqref{eq:tracelaw-flat} for comoving
+balls of any size and any content; no contribution of conserved radiation;
+$\mathcal{I} = (1-3w_{\rm tot})/10$ at the Hubble radius, with
+$0\le\mathcal{I}\le2/5$ exactly when the Hubble diamond fits in the spacetime;
+the form on curved slices; invariance under
+$(\Lambda,\ell)\to(\Lambda/b^2,b\ell)$.\\
+\textbf{De Sitter space} & the ratio equals one at $0.956\,L$ (closed slicing)
+and at $0.877\,L$ (edge displaced), and is $2/5$ for the horizon-sized ball in
+the flat slicing; the Smarr ratio is one on the horizon.\\
+\textbf{Conjecture$^\dag$} & the stationarity principle, equivalent to
+$I = \mathcal{I}$, with a pure area law of constant coefficient.\\
+\textbf{Under the principle} & a unique minimum for a pure vacuum; the
+holographic form of $\rho_\Lambda$ with $\ell$ not fixed; the
+relation~\eqref{eq:e2sigma}.\\
+\textbf{Matter with a mass} & proved: the bound~\eqref{eq:K-bound} and the de
+Sitter minimum~\eqref{eq:dS-bound}. Computed: spherical probes follow the
+tangent-wedge weight; the whole ball responds with $1.249$ (flat) and $1.248$
+(de Sitter) times the conformal value. Conditional: $f = 5/4$, and
+$\mathcal{I}_{5/4} = \mathcal{I} + \Omega_{\rm m}/40$.\\
+\textbf{Not derived} & the value of $\Lambda$; the value of $I$; a stationary
+point with $I = 1$ on the horizon; the modular energy of dust in a universe
+that contains it.\\
+\textbf{Coincidence$^\ast$} & $K_\Lambda = S_{\rm GH}$ for the static patch, in
+four dimensions only.\\
 \bottomrule
 \end{longtable}}
 
-\paragraph{How it can fail.} (a) A proof that the entropy relevant to the dilation
-has zero conformal weight: there would then be no equilibrium. (b) A
-first-principles computation of the entanglement of a cosmological diamond
-incompatible with both completions. (c) An observed expansion history that
-violates the law of the next chapter.
+\paragraph{How it can fail.} (a) The identity cannot fail for a solution of
+Einstein's equations. (b) A computation of the entanglement entropy of a
+comoving ball whose variation along the flow differs from $dK$ refutes the
+stationarity principle for that ball; the area-law results quoted above already
+restrict it to one size at each time. (c) If the entropy relevant to the
+dilatation had zero conformal weight there would be no stationary point at all.
+(d) An observed expansion history that violates the conjecture of the next
+chapter refutes that conjecture, and leaves the identity untouched.
