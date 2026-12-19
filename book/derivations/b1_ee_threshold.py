@@ -46,14 +46,14 @@ print('   neutrinos at the photon temperature: I_peak = %.4f (underestimate)'%I(
 wq=min(SS,key=lambda r:r[1]); print('   QCD:  w_min = %.4f at T = %.0f MeV -> I_peak = %.4f'%(wq[1],wq[0]*1e3,I(wq[1])))
 ew=[r for r in SS if r[0]>10]; we=min(ew,key=lambda r:r[1]); print('   EW :  w_min = %.4f at T = %.0f GeV -> I_peak = %.4f'%(we[1],we[0],I(we[1])))
 lo=[r for r in SS if 0.03<r[0]<0.11]; wl=min(lo,key=lambda r:r[1]); print('   muon/pion shoulder: w = %.4f at T = %.0f MeV -> I = %.4f'%(wl[1],wl[0]*1e3,I(wl[1])))
-ok(abs(I(wq[1])-0.0313)<0.0005,'QCD crossover: I_peak = 0.031, four times the e+e- peak')
+ok(abs(I(wq[1])-0.0313)<0.0005,'QCD crossover: I_peak = 0.031, about three times the e+e- peak')
 # decreases of I (violations of dI/dt >= 0) along decreasing T
 seq=[(r[0],I(r[1])) for r in sorted(SS,key=lambda r:-r[0])]+[(T,I(w)) for T,w in sorted(zip(Ts,ws),key=lambda r:-r[0]) if T<0.01]
 drops=0; tot=0; prev=seq[0][1]; peak=prev
 for T,i in seq[1:]:
     if i<prev: tot+=prev-i
     prev=i
-print('   total decrease of I in the radiation era (sum of falls): %.4f'%tot)
+print('   sum of the three falls of I in the radiation era: %.4f'%tot)
 # --- the f(w) weight of Chapter 3 for a free species: I_f = f(w_e) * Theta_e / (10 rho_tot), f = 1 + (1-3w)/4
 x=me/Ts[k]; re,pe=fd(x,1); we_=pe/re
 f=1+(1-3*we_)/4

@@ -106,13 +106,14 @@ term reversed.
 
 \subsection{The sign}
 
-For a homogeneous mode on a flat shape, $\sigma = \sigma(t)$ and
-$\hat g = \eta$, the Lagrangian density reduces to
+For a homogeneous mode on a flat shape, $\sigma = \sigma(t)$ with $t$ the
+conformal time and $\hat g = \eta$, the Lagrangian density reduces to
 \begin{equation}
   \mathcal L_\sigma = -\frac{3}{8\pi G}\,e^{2\sigma}\,\dot\sigma^2 ,
   \label{eq:L-sigma}
 \end{equation}
-whereas an ordinary scalar has $+\tfrac12\dot\chi^2$. The conformal mode has
+whereas an ordinary scalar on the same background has
+$+\tfrac12e^{2\sigma}\dot\chi^2$. The conformal mode has
 \emph{negative} kinetic energy. This is the conformal-factor problem, first met in
 the Euclidean path integral of gravity~\cite{GHP1978}, and recalled in
 \emph{Book Zero}, Chapter~2. It has been checked here by direct computation of the
@@ -130,9 +131,10 @@ Two consequences matter for this book.
 \end{enumerate}
 
 \noindent
-General relativity avoids the ghost because the conformal mode does not propagate
-at all: it is fixed by an equation without time derivatives of its own, as we now
-show.
+General relativity avoids the ghost because the conformal mode is not an
+independent degree of freedom: the constraints and the gauge symmetry of the
+theory fix it in terms of the other fields (Chapter~\ref{ch:constraints}). Its
+equation is the trace of Einstein's equations, as we now show.
 
 % -----------------------------------------------------------------------------
 \section{The conformal mode couples to the trace}\label{sec:trace}
@@ -230,7 +232,7 @@ area $A$, and $S_{\rm BH} = A/4G$ & $D-2$ & $2$ \\
 spatial volume $V$ & $D-1$ & $3$ \\
 spacetime volume $\sqrt{-g}\,d^Dx = e^{D\sigma}d^Dx$ & $D$ & $4$ \\
 energy density $\rho$ & $-(D-1)(1+w)$ & $-3(1+w)$ \\
-modular energy $K\sim\rho V\ell$, and $S_{\rm Bek} = 2\pi E\ell$ & $1-(D-1)w$ & $1-3w$ \\
+weighted energy $K\sim\rho V\ell$, and $S_{\rm Bek} = 2\pi E\ell$ & $1-(D-1)w$ & $1-3w$ \\
 area-law entanglement (physical cutoff) & $D-2$ & $2$ \\
 \bottomrule
 \end{tabular}}
@@ -252,7 +254,7 @@ ordinary form of matter. Chapter~\ref{ch:tracelaw} shows what the correct
 treatment of the weights leads to instead: an identity for a causal diamond as a
 whole, in which the ratio of the variations of the weighted energy and of the
 area is fixed by the trace. For the vacuum that ratio scales as $\ell^2$, the
-exponent $2$ being the difference between the weight $D$ of the vacuum modular
+exponent $2$ being the difference between the weight $D$ of the weighted vacuum
 energy and the weight $D-2$ of the area.
 
 % -----------------------------------------------------------------------------
@@ -280,8 +282,10 @@ the density of a pressureless dust. With a potential $V(\varphi)$, the clock giv
 dark matter and dark energy as two parts of one sector.
 
 \begin{keyresult}
-\textbf{Where the dark sector lives.} Both of these releases act only on the trace. The
-unimodular release produces $\Lambda$; the clock produces dust plus a potential.
+\textbf{Where the dark sector lives.} Both of these releases relax the trace
+equation and no other. The unimodular release produces $\Lambda$; the clock
+produces dust plus a potential. Once released, the dust gravitates like any
+matter and sources all ten equations.
 The dark sector of \emph{Book Zero} is the trace sector of geometry.
 \end{keyresult}
 

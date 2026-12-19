@@ -12,13 +12,13 @@ def ricci(g,X):
     return Ric
 X=[T,r,th,ph]
 for name,v2,lam in [('Schwarzschild',2*G*M/r,0),('de Sitter',r**2/L**2,3/L**2),('Schwarzschild-de Sitter',2*G*M/r+r**2/L**2,3/L**2)]:
-    v=sp.sqrt(v2)
+    v=-sp.sqrt(v2) if name=="de Sitter" else sp.sqrt(v2)
     g=sp.Matrix([[-1+v2,v,0,0],[v,1,0,0],[0,0,r**2,0],[0,0,0,r**2*sp.sin(th)**2]])   # ds^2 = -dT^2 + (dr + v dT)^2 + r^2 dOmega^2
     gi=g.inv()
     Ric=ricci(g,X)
     print('%-24s g^TT = %s ; R_ab - Lambda g_ab = 0: %s'%(name,sp.simplify(gi[0,0]),sp.simplify(Ric-lam*g)==sp.zeros(4,4)))
     # clock phi = T: u^mu = -g^{mu nu} d_nu T ; geodesic: u^a nabla_a u_b = 0 follows from u_b = -d_b phi with unit norm
-    u=[-gi[m,0] for m in range(4)]; print('   u^mu =',[sp.simplify(c) for c in u[:2]],' (dust falls with velocity -v; spatial slices T=const are flat)')
+    u=[-gi[m,0] for m in range(4)]; print('   u^mu =',[sp.simplify(c) for c in u[:2]],' (radial coordinate velocity -v; spatial slices T=const are flat)')
 # Cai-Kim: Clausius at the apparent horizon r_A = 1/H  ->  Hdot = -4 pi G (rho+p); with continuity -> H^2 = 8 pi G rho/3 + const
 t=sp.symbols('t'); H=sp.Function('H')(t); rho=sp.Function('rho')(t); p=sp.Function('p')(t)
 rA=1/H; dE=4*sp.pi*rA**3*H*(rho+p); TdS=(1/(2*sp.pi*rA))*sp.diff(sp.pi*rA**2/G,t)
@@ -31,4 +31,4 @@ G_,c,hb,Mpc=6.67430e-11,2.99792458e8,1.054571817e-34,3.0856775814e22; lP2=hb*G_/
 for h in [0.674,0.70,0.73]:
     RH=c/(100e3*h/Mpc); print('  h=%.3f: S(Hubble sphere) = %.3e ; ratio N/S = %.2f'%(h,math.pi*RH**2/lP2,N/(math.pi*RH**2/lP2)))
 # Page time
-print('Page time / evaporation time =',1-2**-1.5)
+print('half-entropy time / evaporation time (constant emission coefficient) =',1-2**-1.5)

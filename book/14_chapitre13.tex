@@ -143,8 +143,9 @@ $r$ & 0.0042 & 0.0035 & 0.0030 \\
 \midrule
 Planck 2018 & $0.9649\pm0.0042$ & \cite{Planck2018X} \\
 Planck + ACT DR6 & $0.9709\pm0.0038$ & \cite{ACT2025} \\
-Planck + ACT + lensing + DESI BAO & $0.9743\pm0.0034$ & \cite{ACT2025} \\
-SPT-3G + Planck + ACT & $0.9684\pm0.0030$ & \cite{SPT2025} \\
+Planck + ACT + lensing + DESI DR1 & $0.9743\pm0.0034$ & \cite{ACT2025} \\
+Planck + ACT + lensing + DESI DR2 & $0.9752\pm0.0030$ & \cite{ACT2025} \\
+SPT-3G + Planck + ACT & $0.9679\pm0.0033$ & \cite{SPT2025} \\
 \midrule
 tensors & $r<0.036$ (95\%) & \cite{BICEPKeck2021} \\
 \bottomrule
@@ -154,8 +155,10 @@ tensors & $r<0.036$ (95\%) & \cite{BICEPKeck2021} \\
 \noindent
 With the Planck data alone the agreement is excellent. The more recent
 combinations prefer a higher tilt, and when the baryon acoustic oscillations are
-included the model with $N\le55$ lies outside the 95\% region, a tension of about
-two standard deviations~\cite{ACT2025}. The combination that includes them is
+included the model with $N\le55$ lies outside the 95\% region~\cite{ACT2025}:
+for $N = 55$ the predicted tilt, $0.965$, is below the central values by about
+$2.7$ and $3.4$ of the quoted standard deviations with the first and the second
+DESI release. The combination that includes them is
 also the one that prefers evolving dark energy (\emph{Book Zero}, Chapter~3), so
 the value of $n_s$ is not independent of the question examined there. The
 decisive test is the tensor ratio: $r\simeq0.003$--$0.004$ is within reach of the
@@ -236,8 +239,11 @@ The restricted form of the conjecture fares better. The value $2/5$ during infla
 belongs to the scalaron. The share of the clock,
 $\mathcal{I}_{\rm clock} = (\varepsilon+4V)/10\rho_{\rm tot}$, is negligible during inflation,
 when the dust is erased and the potential is negligible against the energy of
-the scalaron, and it only grows afterwards. A monotonic growth of the share of
-the clock is not contradicted by inflation or by reheating.
+the scalaron. While a residual dust is being diluted its share decreases, so
+the restricted form holds during inflation only in the limit of an empty
+clock (Section~\ref{sec:fails}). From the end of inflation onwards the share
+only grows: a monotonic growth of the share of the clock is not contradicted
+by the scalaron oscillations or by reheating.
 
 % -----------------------------------------------------------------------------
 \section{Where does the dust come from?}\label{sec:origin-dust}
@@ -371,16 +377,18 @@ the potential may fall~\eqref{eq:Vdot-bound}. This has a direct consequence.
   It is the only potential that introduces no mass scale besides the Planck
   mass. The dust created is dominated by the earliest times: a decay starting at
   a temperature $T_i$ in the radiation era gives
-  $\varepsilon/\rho_{\rm rad} = 4f\,T_i/T$. If it starts at the end of inflation,
+  $\varepsilon/\rho_{\rm rad} = 4f\,(T_i/T-1)$. If it starts at the end of inflation,
   the phase of scalaron oscillations contributes a logarithm and
   $\rho_{\rm dm}/s\simeq60$--$80\;\alpha\,T_{\rm rh}$. The observed abundance then
   requires $\alpha\simeq2\times10^{-21}$ for $T_{\rm rh} = 3\times10^9$~GeV, and
   a value larger by about two orders of magnitude if the Higgs field is
   conformally coupled, in which case the scalaron decays through the anomaly and
   the reheating temperature is much lower~\cite{GorbunovTokareva2013}.
-\item \textbf{Not during inflation.} When $w_{\rm tot}\to-1$ the
-  bound~\eqref{eq:Vdot-bound} becomes $\dot V\ge H\varepsilon\ge0$: the potential
-  of the clock cannot decrease while the universe inflates.
+\item \textbf{Not during inflation.} In the de Sitter limit
+  $w_{\rm tot}\to-1$ the bound~\eqref{eq:Vdot-bound} becomes
+  $\dot V\ge H\varepsilon\ge0$: the potential of the clock cannot decrease, and
+  with a constant potential the bound holds only once the dust has been
+  erased.
 \end{itemize}
 
 \noindent

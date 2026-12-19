@@ -60,7 +60,7 @@ features distinguish this horizon from that of a black hole.
   title={\bfseries Box$^\ast$ --- A number}]
 The entropy of the Hubble sphere today, $\pi/(GH_0^2)$, is $2.3\times10^{122}$ for
 $H_0 = 67.4$ and $1.9\times10^{122}$ for $H_0 = 73$ km\,s$^{-1}$\,Mpc$^{-1}$. The
-integer expression $\tfrac32\cdot3^{256} = 2.09\times10^{122}$ falls in this
+expression $\tfrac32\cdot3^{256}\simeq2.09\times10^{122}$ falls in this
 range$^\ast$, and would match exactly for $H_0\simeq70$. Since the entropy varies
 as $H_0^{-2}$, and $H_0$ is not known to better than several per cent, any
 expression within twenty per cent of $2\times10^{122}$ would do as well. No
@@ -112,8 +112,8 @@ Painlev\'e--Gullstrand time~\cite{MartelPoisson2001}. In these coordinates
 \end{equation}
 the lapse is one, so $g^{TT} = -1$ and $\varphi = T$ is a clock field. Its flow lines
 are the geodesics of observers who fall from rest at infinity, with velocity
-$-\sqrt{2GM/r}$. With vanishing dust density this is an exact solution of the
-dark-clock equations.
+$-\sqrt{2GM/r}$. With vanishing dust density and vanishing potential this is an exact solution of
+the dark-clock equations.
 
 \begin{keyresult}
 \textbf{The clock of a black hole is the Painlev\'e--Gullstrand time.} Its slices
@@ -145,13 +145,20 @@ alternative.
 \subsection{Both at once}
 
 For a black hole in an expanding universe the dust must fall near the hole and
-recede far from it. No stationary clock does both: in
+recede far from it. No clock with flat slices does both: in
 Schwarzschild--de Sitter space the stationary solutions of the form~\eqref{eq:PG}
 have a flow velocity $\pm\sqrt{2GM/r + r^2/L^2}$ that never vanishes, so the flow
-is inward everywhere or outward everywhere. The physical clock is time dependent,
-with a turnaround radius that separates the collapsing region from the expanding
-one. This is the cosmological structure formation of \emph{Book Zero} seen from
-the point of view of the clock.
+is inward everywhere or outward everywhere. A stationary flow that does both
+exists, on slices that are not flat. With $F = 1 - 2GM/r - r^2/L^2$, radial
+geodesics of energy $E$ per unit mass obey $(u^r)^2 = E^2 - F$, and for
+$E^2 = \max F$ the right-hand side has a double zero at the static radius
+$r_0 = (GML^2)^{1/3}$, where the attraction of the hole balances the cosmic
+repulsion: the flow changes sign smoothly there, inward inside and outward
+outside. A test particle takes an infinite time to leave $r_0$, and this flow
+carries no dust density. With dust that gravitates the clock is time dependent,
+with a turnaround radius that moves and separates the collapsing region from the
+expanding one. This is the cosmological structure formation of \emph{Book Zero}
+seen from the point of view of the clock.
 
 \subsection{Entropy}
 
@@ -161,7 +168,7 @@ formula~\cite{Wald1993} then gives the same entropy as in general relativity,
 \begin{equation}
   S = \frac{A}{4G},
 \end{equation}
-for any horizon of the theory.
+for any stationary horizon of the theory.
 
 % -----------------------------------------------------------------------------
 \section{What the trace identity says at a horizon}\label{sec:trace-horizon}
@@ -190,11 +197,14 @@ entanglement is not established.
 A black hole radiates, loses mass, and its Bekenstein--Hawking entropy
 decreases. If the evaporation is unitary, the entanglement entropy of the
 radiation must first rise and then fall, following the Page
-curve~\cite{Page1993}; for a Schwarzschild black hole the turnover occurs when the
-horizon entropy has halved, at
+curve~\cite{Page1993}. For a Schwarzschild black hole that loses mass as
+$\dot M\propto-1/M^2$, the horizon entropy has halved at
 \begin{equation}
-  t_{\rm Page} = \big(1 - 2^{-3/2}\big)\,t_{\rm evap}\simeq0.646\,t_{\rm evap}.
+  t_{1/2} = \big(1 - 2^{-3/2}\big)\,t_{\rm evap}\simeq0.646\,t_{\rm evap}.
 \end{equation}
+The turnover comes earlier, because the radiation carries more entropy than the
+hole loses: for the emission of photons and gravitons Page finds it at
+$0.538\,t_{\rm evap}$~\cite{Page2013}.
 Hawking's original calculation gives instead an entropy that rises for ever: this
 is the information problem. Since 2019, semiclassical computations that include
 new saddles of the gravitational path integral reproduce the Page
@@ -227,7 +237,8 @@ principle$^\dag$ would read this ratio as a fraction of entanglement entropy.\\
 \textbf{Chapter 7} & The clock is closed by $\mathcal{I}(t)$, exactly. A
 monotonicity conjecture$^\dag$ for $\mathcal{I}$ is compatible with the data at
 $z\le2$ and is not tested by them at a significant level; it cannot hold at all
-epochs, but its restriction to the share of the clock can.\\
+epochs, but its restriction to the share of the clock can hold from the end of
+inflation onwards.\\
 \textbf{Chapter 8} & The Hubble horizon gives Friedmann's equations with the same
 gap. The clock crosses horizons smoothly. The trace identity is silent about
 black holes.\\

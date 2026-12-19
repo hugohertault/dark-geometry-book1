@@ -1,6 +1,6 @@
 # (c) Hugo Hertault 2026, MIT License
 """Modular Hamiltonian of a ball on a slice of the clock in de Sitter space, massive free scalar,
-Bunch-Davies state, angular momentum l = 0 (radial lattice, comoving, spacing 1 at a = 1).
+Bunch-Davies state, angular momentum l (default 0) (radial lattice, comoving, spacing 1 at a = 1).
 
 Each lattice mode of comoving wavenumber k evolves as a de Sitter mode,
     f_k(eta) ~ (-eta)^{3/2} H^{(1)}_nu(-k eta),  nu = sqrt(9/4 - m^2 L^2),
@@ -14,15 +14,16 @@ phase of the oscillation)  Delta K / E = beta = [b k_pp b / b.b + b k_ff b / b.W
 with W the matrix of squared frequencies of the lattice at a = 1.
 Compared with the conformal weight 2 pi (R^2 - r^2)/(2R), the bound 2 pi (R - r) and the
 central static patch 2 pi L.
-usage: n  m  R/L  dps  NT  s      (R/L = 0 gives flat spacetime)"""
+usage: n  m  R/L  dps  NT  s  [l]    (R/L = 0 gives flat spacetime)"""
 import sys
 from mpmath import mp, mpf, mpc, matrix, sqrt, pi, log, eigsy, exp, hankel1, re, im, conj
-n = int(sys.argv[1]); m = mpf(sys.argv[2]); x = mpf(sys.argv[3]); mp.dps = int(sys.argv[4]); NT = int(sys.argv[5]); s = mpf(sys.argv[6])
+mp.dps = int(sys.argv[4]); n = int(sys.argv[1]); m = mpf(sys.argv[2]); x = mpf(sys.argv[3]); NT = int(sys.argv[5]); s = mpf(sys.argv[6])
+ell = int(sys.argv[7]) if len(sys.argv) > 7 else 0
 R = mpf(n) + mpf(1)/2
 Km = matrix(NT, NT)
 for j in range(1, NT+1):
     i = j-1
-    Km[i, i] += (mpf(j)+mpf(1)/2)**2/mpf(j)**2
+    Km[i, i] += mpf(ell*(ell+1))/mpf(j)**2 + (mpf(j)+mpf(1)/2)**2/mpf(j)**2
     if j > 1: Km[i, i] += (mpf(j)-mpf(1)/2)**2/mpf(j)**2
     if j < NT: Km[i, i+1] = Km[i+1, i] = -(mpf(j)+mpf(1)/2)**2/(mpf(j)*(j+1))
 ek, Ok = eigsy(Km)

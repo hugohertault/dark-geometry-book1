@@ -15,7 +15,7 @@ print('(A1) S/delta =',sp.simplify(S),'  = -3 H_s  with H_s = 1/(2 t_s)')
 
 # ---------- (A2) numerical, smooth drop of width s
 def patch(delta,ts=1.0,s=0.05,DV=1e-6,tend=400.0):
-    Vp=lambda t:-DV/(2*s)/np.cosh((t-ts)/s)**2          # dV/dt, V = DV (1 - tanh((t-ts)/s))/2
+    Vp=lambda t:-DV/(2*s)*4*np.exp(-2*abs((t-ts)/s))/(1+np.exp(-2*abs((t-ts)/s)))**2          # dV/dt, V = DV (1 - tanh((t-ts)/s))/2
     H=lambda t:1/(2*(t-delta))
     f=lambda t,y:[-3*H(t)*y[0]-Vp(t)]
     sol=solve_ivp(f,[0.2,tend],[0.0],rtol=1e-11,atol=1e-30,max_step=0.01 if tend<5 else np.inf,dense_output=True,method='LSODA')
@@ -49,5 +49,5 @@ print('(B1) dx/dt - (3/rho)[V\' + H(w eps + 4(1+w)V)] =',sp.simplify(dx-3/r*(sp.
 # (B2) V = alpha/t^2 (M_P=1): kappa = -dlnV/dlna = 2/(H t): radiation 4, matter 3; bound kappa <= 4(1+w)
 for name,ww in [('radiation',sp.Rational(1,3)),('matter',0)]:
     Ht=sp.Rational(2,3)/(1+ww); print(f'(B2) {name}: kappa = {2/Ht}, allowed if <= {4*(1+ww)} (+ w eps/V)')
-# (B3) abundance from V = alpha/t^2 switched on at T_i in the radiation era: eps/rho_r = 4 f T_i/T, f = V/rho_r = 4 alpha/3
+# (B3) abundance from V = alpha/t^2 switched on at T_i in the radiation era: eps/rho_r = 4 f (T_i/T - 1), f = V/rho_r = 4 alpha/3
 print('(B3) required f*T_i = 0.58 eV/4 = %.3f eV ; for T_i = 3e9 GeV: f = %.1e'%(0.58/4,0.58/4/3e18))

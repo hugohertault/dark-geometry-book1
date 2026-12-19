@@ -7,7 +7,7 @@ Rindler bound 2 pi (R - r).
 usage: n  m  dps  NT  s  [l]      e.g.  12 1.0 60 60 1.5"""
 import sys
 from mpmath import mp, mpf, matrix, sqrt, pi, log, eigsy, exp
-n = int(sys.argv[1]); m = mpf(sys.argv[2]); mp.dps = int(sys.argv[3]); NT = int(sys.argv[4]); s = mpf(sys.argv[5]); ell = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+mp.dps = int(sys.argv[3]); n = int(sys.argv[1]); m = mpf(sys.argv[2]); NT = int(sys.argv[4]); s = mpf(sys.argv[5]); ell = int(sys.argv[6]) if len(sys.argv) > 6 else 0
 Km = matrix(NT, NT)
 for j in range(1, NT+1):
     i = j-1
@@ -30,6 +30,7 @@ def dg(v):
 Xh = Ox*dg([sqrt(e) for e in ex])*Ox.T
 e2, O = eigsy(Xh*P*Xh)
 nu = [sqrt(e) for e in e2]
+assert min(nu) > mpf(1)/2, 'increase precision or check the volume'
 print('min nu-1/2 =', mp.nstr(min(nu)-mpf(1)/2, 5))
 g = [log((v+mpf(1)/2)/(v-mpf(1)/2))/(2*v) for v in nu]
 N = Xh*O*dg(g)*O.T*Xh

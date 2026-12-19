@@ -119,7 +119,8 @@ Bekenstein--Hawking entropy of its edge is $S_{\rm BH} = A/4G$.
 
 \begin{theorem}[Trace identity]\label{thm:trace}
 Along the flow of a comoving ball in a spatially flat Friedmann solution of
-Einstein's equations in $D$ dimensions,
+Einstein's equations in $D>2$ dimensions, with $H\neq0$ and the cosmological
+constant counted in the total stress tensor,
 \begin{equation}
   \mathcal{I}\equiv\frac{dK}{dS_{\rm BH}}
   = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D^2-1)}
@@ -173,11 +174,19 @@ meaning.
 
 \noindent
 The Hubble radius is a choice of size, convenient because it turns $R$ into a
-pure number. There is a geometric reason for the range
+pure number. The order of the operations matters: the derivative is taken at
+fixed comoving radius, and the ball is given the Hubble radius afterwards. If
+one followed the Hubble sphere itself, Friedmann's equation would give
+$K = S_{\rm BH}/5$ at all times and the ratio of the variations would be $1/5$
+for every equation of state, except in de Sitter space where both variations
+vanish. That family carries no information about the trace.
+
+There is a geometric reason for the range
 of~\eqref{eq:I-w-exact}. For constant $w_{\rm tot}$ the Hubble sphere fits inside
 the particle horizon if and only if $w_{\rm tot}\le1/3$, and inside the event
 horizon if and only if $w_{\rm tot}\ge-1$. The Hubble diamond is therefore a
-genuine causal diamond, with both tips inside the spacetime, exactly when
+genuine causal diamond, with both tips in the spacetime or on its boundary,
+exactly when
 \begin{equation}
   0\le\mathcal{I}\le\frac25 .
 \end{equation}
@@ -193,8 +202,10 @@ dimensions,
   g_{+1} = 1 - \frac{3\cot\chi_0\,J(\chi_0)}{\sin^2\chi_0},
   \label{eq:curved}
 \end{equation}
-with $J(\chi) = \chi/2 - \sin(2\chi)/4$, and the analogous expression with
-hyperbolic functions for $k = -1$. In each case $g_k\to\chi_0^2/5$ for small
+with $J(\chi) = \chi/2 - \sin(2\chi)/4$, and for $k = -1$
+\[
+  g_{-1} = \frac{3\coth\chi_0\,(\sinh\chi_0\cosh\chi_0-\chi_0)}{2\sinh^2\chi_0} - 1 .
+\] In each case $g_k\to\chi_0^2/5$ for small
 balls and $\mathcal{I}\to R\ell^2/30$
 (\texttt{derivations/b1\_ch6\_identity.py}).
 
@@ -316,7 +327,7 @@ $R = 0.877\,L$, the radius at which $kV$ is maximal.
 \midrule
 comoving ball, flat slicing & theorem & none (formally $1.581$) & $2/5$\\
 comoving ball, closed slicing & theorem & $0.956$ & $2$\\
-edge displaced in the static patch & geometry & $0.877$ & none\\
+edge displaced in the static patch & geometry & $0.877$ & divergent\\
 \midrule
 Smarr ratio $\mathcal{I}_{\rm S}$ & identity & $1$ & $1$\\
 \bottomrule
@@ -374,7 +385,14 @@ By Theorem~\ref{thm:trace} the principle is equivalent to
   I = \mathcal{I} :
 \end{equation}
 for a given $I$ it selects the comoving balls, and the times, at which the trace
-ratio takes that value. It asks that the diamond be in equilibrium with respect
+ratio takes that value. The pure area law with a constant coefficient is
+essential here. If $S_{\rm ent} = I\,S_{\rm BH} + U$ with a coefficient that varies
+along the flow and a remainder $U$, stationarity gives instead
+\[
+  \mathcal{I} = I + S_{\rm BH}\,\frac{dI}{dS_{\rm BH}} + \frac{dU}{dS_{\rm BH}} ,
+\]
+and the coefficient cannot be read from the trace ratio unless the two extra
+terms are controlled. It asks that the diamond be in equilibrium with respect
 to its own size, the one direction that entanglement equilibrium at fixed volume
 (Section~\ref{sec:jacobson16}) does not probe.
 
@@ -446,18 +464,22 @@ a constant of the theory and does not follow $w_{\rm tot}$. With a constant $I$
 the principle then holds only for balls of one particular size at each time,
 $\ell^2 = 2(D^2-1)\,I/R$.
 
-\paragraph{A better-supported reading.} Macroscopic matter carries an entropy of
-order one per particle and a weighted energy much larger, so
+\paragraph{A reading in terms of relative entropy.} Macroscopic matter carries
+an entropy of order one per particle and a weighted energy much larger, so
 in~\eqref{eq:K-relent} $\langle\hat K\rangle$ is dominated by the relative
 entropy, in agreement with Casini's form of the Bekenstein bound
-(Section~\ref{sec:casini}). If the expansion is adiabatic, the identity reads
+(Section~\ref{sec:casini}). With $\Delta S = S(\rho)-S(\sigma)$, the identity
+reads
 \begin{equation}
-  \mathcal{I}\;dS_{\rm BH} = d\big[S(\rho\|\sigma) + K_\Lambda\big] :
+  \mathcal{I}\;dS_{\rm BH} = d\big[S(\rho\|\sigma) + \Delta S + K_\Lambda\big] .
 \end{equation}
-the trace ratio is the growth of the distinguishability of the content of the
-diamond from its vacuum, plus the growth of the vacuum term, per unit of
-horizon entropy. This holds to the extent that $K$ is the modular energy, which
-is established for conformal fields only. Section~\ref{sec:fmatter} takes up
+If the expansion is adiabatic and $\Delta S$ is the entropy of the matter in the
+comoving ball, the middle term is constant: the trace ratio is then the growth
+of the distinguishability of the content of the diamond from its vacuum, plus
+the growth of the vacuum term, per unit of horizon entropy. This holds to the
+extent that $K$, without its vacuum term, is the modular energy, which is
+established for conformal fields only, and that the reference state may be
+transported along the flow. Section~\ref{sec:fmatter} takes up
 the case of matter with a mass.
 
 % -----------------------------------------------------------------------------
@@ -780,7 +802,15 @@ Hubble radius,
     = \frac{1-3w_{\rm tot}}{10} + (f-1)\,\frac{\Omega_{\rm m}(t)}{10} ,
   \label{eq:I-f}
 \end{equation}
-where $\Omega_{\rm m}$ is the fraction of cold matter in the total density.
+where $\Omega_{\rm m}$ is the fraction of cold matter, baryons included, in the
+total density. The expression assumes matter that is conserved,
+$\rho_{\rm m}\propto a^{-3}$. If the weight is applied to the dust of the clock
+while it exchanges energy with the potential,
+$\rho_d' + 3\rho_d = -V'$ with $\rho_d = \rho_b+\varepsilon$ and a prime for
+$d/d\ln a$, the same derivative gives
+$\mathcal{I} + (f-1)(\rho_d - V')/10\rho_{\rm tot}$. The exchange term drops out
+for $f = 1$. The tests of Chapter~\ref{ch:secondlaw} use~\eqref{eq:I-f} with the
+conserved matter of the parametrisation.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
@@ -791,7 +821,7 @@ where $\Omega_{\rm m}$ is the fraction of cold matter in the total density.
 \midrule
 radiation era & $0$ & $0$ \\
 matter era & $1/10$ & $1/8$ \\
-today ($\Lambda$CDM) & $0.309$ & $0.317$ \\
+today ($\Lambda$CDM) & $0.309$ & $0.316$ \\
 de Sitter space & $2/5$ & $2/5$ \\
 relation to $(1-q)/5 = R/30H^2$ & identity & shifted by $\Omega_{\rm m}/40$ \\
 \bottomrule

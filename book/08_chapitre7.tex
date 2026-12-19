@@ -100,7 +100,7 @@ in Hubble units, and it measures acceleration:
 $z$ & $1100$ & $10$ & $2$ & $1$ & $0.783$ & $0.5$ & $0.2$ & $0$ & $-0.5$\\
 \midrule
 $\mathcal{I}$ ($\Lambda$CDM) & $0.076$ & $0.100$ & $0.123$ & $0.167$ & $0.186$ & $0.221$ & $0.271$ & $0.309$ & $0.384$\\
-$\mathcal{I}$ (CPL) & $0.076$ & $0.100$ & $0.122$ & $0.173$ & $0.194$ & $0.228$ & $0.263$ & $0.275$ & $0.177$\\
+$\mathcal{I}$ (CPL) & $0.076$ & $0.100$ & $0.122$ & $0.173$ & $0.194$ & $0.227$ & $0.262$ & $0.275$ & $0.177$\\
 \bottomrule
 \end{tabular}}
 \end{center}}
@@ -316,7 +316,9 @@ redshift of steepest decrease & $0.80$ & $0.71$ & $0.64$ \\
 \end{center}
 
 \noindent
-Monotonicity is required on $0\le z\le2$. The last two lines concern the
+Monotonicity is required on $0\le z\le2$, and tested on the derivative at
+$2001$ points. The fractions are those of $32\,000$ posterior samples per
+family. The last two lines concern the
 non-monotonic samples: the largest decrease of $\mathcal{I}$ in time, relative
 to its earlier maximum, and the redshift at which the decrease is steepest.
 $^{\star}$Fixed by the natural condition, not a result. For reference, flat
@@ -330,8 +332,9 @@ $\Lambda$CDM has $\chi^2_{\min} = 1422.03$ on the same data. Four conclusions.
   measure the interplay of the data with the prior on functions that each spline
   carries, and none of them is a probability for the conjecture. Flat priors on
   the nodes produce strongly oscillating histories, of which fewer than one in
-  two thousand is monotonic; the ratio of posterior to prior fractions reflects
-  this and is not a Bayes factor.
+  two thousand is monotonic. The ratio of posterior to prior fractions
+  therefore compares the monotonic histories with oscillating ones that nobody
+  proposes, and it is not a measure of support for the conjecture.
 \item \textbf{The departures are not located by the data.} The steepest decrease
   sits near $z = 0.80$, $0.71$ and $0.64$ in the three families: it moves with
   the nodes, to where the interpolation has the most freedom, and should not be
@@ -419,9 +422,9 @@ $e^\pm$ annihilation ($T\simeq m_e/3.2$) & $0.010$\\
 \bottomrule
 \end{tabular}
 \end{center}
-and the ratio returns towards zero after each episode, a total decrease of
-$0.045$ over the radiation era. These are small effects, but they are certain,
-and each one violates $d\mathcal{I}/dt\ge0$.
+and the ratio falls back after each episode; the three falls add up to about
+$0.045$. These are small effects, but they are certain, and each one violates
+$d\mathcal{I}/dt\ge0$.
 
 \subsection{Reheating}
 
@@ -444,12 +447,15 @@ weaker statements remain possible.
   due to the clock,
   \begin{equation}
     \mathcal{I}_{\rm clock} = \frac{\varepsilon + 4V}{10\,\rho_{\rm tot}}
-    = \mathcal{I} - \frac{\Omega_b}{10},
+    = \mathcal{I} - \frac{\rho_{\rm vis}-3p_{\rm vis}}{10\,\rho_{\rm tot}},
     \label{eq:Iclock-def}
   \end{equation}
-  never decrease. As long as the potential is negligible,
-  $d\ln(\varepsilon/\rho_{\rm tot})/d\ln a = 3w_{\rm tot}>0$, so this quantity
-  grows through every threshold of the radiation era.
+  never decrease. The subtracted term is the trace of visible matter; it
+  reduces to $\Omega_b/10$ when the baryons are pressureless and the radiation
+  traceless, which is the case at late times. As long as the potential is
+  negligible, $d\ln(\varepsilon/\rho_{\rm tot})/d\ln a = 3w_{\rm tot}$, which is
+  positive in the radiation era, so this quantity grows through every
+  threshold.
 
   With the exchange law, the derivative can be written exactly:
   \begin{equation}
@@ -468,7 +474,8 @@ weaker statements remain possible.
   radiation era and $a^{-4}$ in the matter era. Today, with
   $w_{\rm tot}\simeq-0.7$, the bound is $d\ln V/d\ln a\gtrsim-0.9$.
 
-  At late times the two forms are close. Since
+  At late times $\mathcal{I}_{\rm clock} = \mathcal{I}-\Omega_b/10$ and the two
+  forms are close. Since
   $\mathcal{I}_{\rm clock}' = \mathcal{I}' + \Omega_b\,(10\,\mathcal{I}-1)/10$,
   a history with $\mathcal{I}\ge1/10$ that satisfies the total form satisfies
   the restricted one, which therefore costs no more in $\chi^2$. On the three
@@ -485,13 +492,17 @@ weaker statements remain possible.
 \end{enumerate}
 Reheating is fatal to the conjecture for the total ratio as a statement about
 all epochs, and leaves the first statement what it says it is, a regularity of
-late times. It is not fatal to the second: if inflation is driven by another
-field and the clock is a spectator (Chapter~\ref{ch:inflation}), then
-$\mathcal{I}_{\rm clock}$ is negligible during inflation and at reheating, and
-grows from then on. The restricted form is, as far as we can tell, compatible
-with the whole history of the universe. It remains a conjecture$^\dag$, with no
-derivation, and the low-redshift expansion is where the data could contradict
-it.
+late times. The second needs a separate examination. If inflation is driven by
+another field and the clock is a spectator (Chapter~\ref{ch:inflation}), the
+bound~\eqref{eq:Vdot-bound} reads $\dot V\ge H\varepsilon$ while
+$w_{\rm tot}\simeq-1$: a dust that is present, however diluted, has a decreasing
+share, $d\ln(\varepsilon/\rho_{\rm tot})/d\ln a\simeq-3$, and the restricted form
+holds during inflation only in the limit in which the dust has been erased.
+From the end of inflation onwards nothing contradicts it: the share of the
+clock grows through the scalaron oscillations, reheating and the thresholds of
+the radiation era. The restricted form is thus a statement about the universe
+after inflation. It remains a conjecture$^\dag$, with no derivation, and the
+low-redshift expansion is where the data could contradict it.
 
 % -----------------------------------------------------------------------------
 \Needspace{373pt}
@@ -517,7 +528,8 @@ DR2 show no departure from concavity.\\
 \textbf{Refuted as universal} & $d\mathcal{I}/dt\ge0$ at all epochs: violated at
 every mass threshold of the radiation era, and at reheating.\\
 \textbf{Restricted form$^\dag$} & $d\mathcal{I}_{\rm clock}/dt\ge0$: survives
-the thresholds, inflation and reheating, is indistinguishable from the total
+reheating and the thresholds, holds during inflation only if the dust is absent,
+is indistinguishable from the total
 form on present late-time data, and is equivalent to the
 bound~\eqref{eq:Vdot-bound} on the fall of the potential.\\
 \textbf{Not obtained} & the value of $\Lambda$; a law for $\mathcal{I}(t)$; the
