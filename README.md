@@ -61,6 +61,7 @@ The summary quoted in the book is stored in `b1_ch7_iclock.json`.
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
 * Companion code for Chapter 6: [github.com/hugohertault/massive-modular-energy](https://github.com/hugohertault/massive-modular-energy)
 * Companion code for Chapter 7: [github.com/hugohertault/dark-clock-closure](https://github.com/hugohertault/dark-clock-closure)
+* Paperback edition: ISBN 9798155869887
 * This book on Zenodo (all versions): [doi:10.5281/zenodo.25543785](https://doi.org/10.5281/zenodo.25543785)
 * Previous volume, *Book Zero*, on Zenodo (all versions): [doi:10.5281/zenodo.25508673](https://doi.org/10.5281/zenodo.25508673)
 * The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
