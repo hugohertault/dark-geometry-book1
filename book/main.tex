@@ -12,10 +12,12 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,float}
+% text columns of tables: ragged right
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{graphicx}
 \usepackage{adjustbox}
 \usepackage[most]{tcolorbox}
-\tcbset{breakable,enhanced jigsaw}
+\tcbset{enhanced jigsaw}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \hypersetup{pdftitle={Dark Geometry, Book I: Informational Relativity},pdfauthor={Hugo Hertault},pdfsubject={The Conformal Mode and Information}}
 \usepackage{xurl}
@@ -32,6 +34,20 @@
 \newcommand{\Sent}{S_{\text{ent}}}
 \newcommand{\Sbek}{S_{\text{Bek}}}
 
+% headings: ragged right, never hyphenated; same rule in the contents
+\usepackage{sectsty}
+\allsectionsfont{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 }
+\partfont{\centering}
+% chapter openings: less space above and below the title
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@makechapterhead}{\vspace*{50\p@}}{\vspace*{16\p@}}{}{\errmessage{patch}}
+\patchcmd{\@makechapterhead}{\vskip 40\p@}{\vskip 28\p@}{}{\errmessage{patch}}
+\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{\vspace*{16\p@}}{}{\errmessage{patch}}
+\patchcmd{\@makeschapterhead}{\vskip 40\p@}{\vskip 28\p@}{}{\errmessage{patch}}
+\makeatother
+\makeatletter\renewcommand{\@tocrmarg}{3em plus 1fil}\makeatother
+
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -46,6 +62,10 @@
 \fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
 \renewcommand{\headrulewidth}{0pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+% blank pages carry neither header nor number
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\thispagestyle{empty}\newpage\fi\fi}
+\makeatother
 \makeatletter\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\if@mainmatter\thechapter.\ \fi #1}}{}}\makeatother
 
 
@@ -73,8 +93,9 @@ License.\\[1em]
 \normalsize
 \cleardoublepage
 \input{00_frontmatter}
-\tableofcontents
+{\hyphenpenalty=10000\tableofcontents}
 \mainmatter
+\cleardoublepage
 \part{Volume and Information}
 \partintro{The four chapters of this part assemble the tools. Chapter~\ref{ch:trace} splits the
 metric into volume and shape and shows that the conformal mode is the variable of
@@ -87,6 +108,7 @@ established.}
 \input{03_chapitre2}
 \input{04_chapitre3}
 \input{05_chapitre4}
+\cleardoublepage
 \part{The Thermodynamics of Spacetime}
 \partintro{This part is the core of the book. Chapter~\ref{ch:thermo} recalls how Einstein's
 equations follow from the thermodynamics of horizons and of causal diamonds, and
@@ -100,6 +122,7 @@ to horizons and finds the clock of a black hole.}
 \input{07_chapitre6}
 \input{08_chapitre7}
 \input{09_chapitre8}
+\cleardoublepage
 \part{Time}
 \partintro{The clock was introduced as a source of gravity. This part takes it as a time.
 Chapter~\ref{ch:time} states the problem of time and shows how the clock answers
@@ -112,6 +135,7 @@ seen it.}
 \input{11_chapitre10}
 \input{12_chapitre11}
 
+\cleardoublepage
 \part{Quantum Theory and Origins}
 \partintro{This part tests the framework where it is most exposed. Chapter~\ref{ch:quantum}
 examines the claim that constraining the conformal mode improves quantum gravity,
@@ -125,6 +149,7 @@ what could be detected instead.}
 \input{15_chapitre14}
 \input{16_chapitre15}
 
+\cleardoublepage
 \part{Perspectives}
 \partintro{The last part steps back. Chapter~\ref{ch:comparison} places the book among the
 approaches from which it borrows. Chapter~\ref{ch:philosophy} asks what the results
@@ -140,4 +165,6 @@ Chapter~\ref{ch:open} lists what is not known, and how the book could be wrong.}
 \backmatter
 \phantomsection\addcontentsline{toc}{chapter}{References}
 \input{99_bibliography}
+% even number of pages
+\clearpage\ifodd\value{page}\else\thispagestyle{empty}\null\newpage\fi
 \end{document}

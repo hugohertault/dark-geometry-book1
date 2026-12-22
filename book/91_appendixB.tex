@@ -14,10 +14,11 @@ in the corresponding chapter.
 
 {\renewcommand{\arraystretch}{1.25}
 \small\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
-\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+\begin{longtable}{@{}lP{0.42\linewidth}P{0.39\linewidth}@{}}
 \toprule
 \textbf{Chapter} & \textbf{Script} & \textbf{What it checks} \\
 \midrule
+\endhead
 \ref{ch:trace} & \texttt{b1\_conformal\_kinetic.py}\newline \texttt{b1\_weights.py} &
  sign and coefficient of the kinetic term of $\sigma$; conformal weights \\
 \ref{ch:constraints} & \texttt{b1\_ch2\_dirac.py} & counting of degrees of
